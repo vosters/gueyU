@@ -81,29 +81,40 @@ function uniqueRules(pairs: Pair[], limit: number): string[] {
   return rules
 }
 
-function overviewBody(meta: LessonMeta, def: LessonDef): string {
-  const lines = [
-    "Can-do: " + meta.canDo,
-    "",
-    "Grammar focus: " + meta.grammar,
-    "",
-    def.grammarRule,
-  ]
-  const focus = def.focusNotes || []
-  if (focus.length > 0) {
-    lines.push("", "Watch for:")
-    for (let i = 0; i < focus.length; i++) {
-      lines.push("• " + focus[i])
-    }
+function normalizeKey(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[¿?¡!.,;:"""'`´]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+}
+
+/** Prefer the pair/grammar line’s own rule over the lesson-wide blurb. */
+function ruleForPair(def: LessonDef, pair: Pair): string | undefined {
+  if (pair.rule && pair.rule.trim()) return pair.rule.trim()
+  const key = normalizeKey(pair.es)
+  for (let i = 0; i < def.pairs.length; i++) {
+    const other = def.pairs[i]
+    if (!other.rule) continue
+    if (normalizeKey(other.es) === key) return other.rule.trim()
+    // Share idiom tips when the same lead pattern appears (se ve que…, parece que…).
+    const lead = normalizeKey(other.es).split(" ").slice(0, 3).join(" ")
+    if (lead && key.indexOf(lead) === 0 && other.rule) return other.rule.trim()
   }
-  const rules = uniqueRules(def.pairs, 6)
-  if (rules.length > 0) {
-    lines.push("", "Patterns in this theme:")
-    for (let i = 0; i < rules.length; i++) {
-      lines.push("• " + rules[i])
-    }
+  return undefined
+}
+
+function buildOverview(meta: LessonMeta, def: LessonDef) {
+  return {
+    theme: meta.theme,
+    canDo: meta.canDo,
+    grammarFocus: meta.grammar,
+    grammarRule: def.grammarRule,
+    watchFor: def.focusNotes && def.focusNotes.length > 0 ? def.focusNotes : undefined,
+    patterns: uniqueRules(def.pairs, 8),
   }
-  return lines.join("\n")
 }
 
 export function buildLessonNodes(lessonNumber: number): LessonNode[] {
@@ -129,8 +140,8 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
       {
         id: lessonNumber + "-overview",
         kind: "note",
-        prompt: meta.theme + " · what you’ll learn",
-        spanish: overviewBody(meta, def),
+        prompt: meta.theme,
+        overview: buildOverview(meta, def),
         rule: "Skim once. Next you’ll hear the phrases, then produce them with conjugations and idioms.",
       },
     ],
@@ -184,14 +195,23 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
       prompt: def.grammar[0].en,
       spanish: def.grammar[0].es,
       accept: [def.grammar[0].es],
+      rule: ruleForPair(def, def.grammar[0]),
     },
     {
       id: lessonNumber + "-g-rule",
       kind: "note",
       prompt: meta.grammar,
       spanish:
-        def.grammar[0].es + "\n" + (def.grammar[1] ? def.grammar[1].es : ""),
-      rule: def.grammarRule,
+        def.grammarRule +
+        (def.focusNotes && def.focusNotes.length
+          ? "\n\n" +
+            def.focusNotes
+              .map(function (note) {
+                return "• " + note
+              })
+              .join("\n")
+          : ""),
+      rule: "These are the patterns this theme drills. Idioms below matter as much as the core verbs.",
     },
   ]
   for (let i = 1; i < def.grammar.length; i++) {
@@ -201,7 +221,7 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
       prompt: def.grammar[i].en,
       spanish: def.grammar[i].es,
       accept: [def.grammar[i].es],
-      rule: def.grammar[i].rule || def.grammarRule,
+      rule: ruleForPair(def, def.grammar[i]),
     })
   }
   nodes.push({

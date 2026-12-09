@@ -15,6 +15,7 @@ interface ModelGrade {
   verdict: Verdict
   score: number
   expected: string
+  english: string
   tip: string
 }
 
@@ -118,8 +119,9 @@ export async function POST(request: Request) {
             "Mark partial when the idea is there but grammar/meaning is shaky or only half the prompt is covered.",
             "Mark correct when the learner answered the prompt in understandable Spanish, even if wording differs from samples.",
             "tip: short, concrete coaching in English (1–3 sentences). Say what worked and one improvement if needed.",
-            "expected: one natural Mexican Spanish rewrite that fits the prompt (not 'the only answer').",
-            "Return JSON only with keys: verdict, score, expected, tip.",
+            "expected: one natural Mexican Spanish rewrite that fits the prompt (not 'the only answer'). Prefer one short sentence when possible.",
+            "english: natural English meaning of `expected` only — a flashcard front (short). Not a translation of the whole prompt.",
+            "Return JSON only with keys: verdict, score, expected, english, tip.",
             "verdict must be correct | partial | incorrect.",
             "score must be 1 for correct, 0.5 for partial, 0 for incorrect.",
           ].join(" "),
@@ -146,6 +148,7 @@ export async function POST(request: Request) {
       score: normalizeScore(verdict, parsed.score),
       expected:
         asString(parsed.expected) || samples[0] || answer,
+      english: asString(parsed.english) || undefined,
       tip:
         asString(parsed.tip) ||
         (verdict === "correct"

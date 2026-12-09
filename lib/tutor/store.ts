@@ -1,12 +1,13 @@
 import { initialState } from "./progress"
 import type { TutorState } from "./types"
 
-const KEY = "guey-tutor-v4"
+const KEY = "guey-tutor-v5"
 const LEGACY_KEYS = [
   "spanish-tutor-v1",
   "guey-tutor-v1",
   "guey-tutor-v2",
   "guey-tutor-v3",
+  "guey-tutor-v4",
 ]
 
 function backfillOverview(completedNodes: string[]): string[] {
@@ -20,17 +21,31 @@ function backfillOverview(completedNodes: string[]): string[] {
   return Array.from(next)
 }
 
-function migrateState(parsed: TutorState): TutorState | null {
-  if (!parsed || !parsed.mastery) return null
-  if (parsed.version === 4) return parsed
-  if (parsed.version === 3) {
-    return {
-      ...parsed,
-      version: 4,
-      completedNodes: backfillOverview(parsed.completedNodes || []),
-    }
+function migrateState(parsed: Record<string, unknown>): TutorState | null {
+  if (!parsed || typeof parsed !== "object" || !parsed.mastery) return null
+
+  let version = typeof parsed.version === "number" ? parsed.version : 0
+  let completedNodes = Array.isArray(parsed.completedNodes)
+    ? (parsed.completedNodes as string[])
+    : []
+  let extraBank = Array.isArray(parsed.extraBank) ? parsed.extraBank : []
+
+  if (version === 3) {
+    completedNodes = backfillOverview(completedNodes)
+    version = 4
   }
-  return null
+  if (version === 4) {
+    version = 5
+    if (!Array.isArray(extraBank)) extraBank = []
+  }
+  if (version !== 5) return null
+
+  return {
+    ...(parsed as unknown as TutorState),
+    version: 5,
+    completedNodes,
+    extraBank: extraBank as TutorState["extraBank"],
+  }
 }
 
 export function loadState(): TutorState {
@@ -41,7 +56,7 @@ export function loadState(): TutorState {
       const legacyRaw = window.localStorage.getItem(LEGACY_KEYS[i])
       if (legacyRaw) {
         try {
-          const legacy = JSON.parse(legacyRaw) as TutorState
+          const legacy = JSON.parse(legacyRaw) as Record<string, unknown>
           const migrated = migrateState(legacy)
           if (migrated) {
             saveState(migrated)
@@ -59,14 +74,14 @@ export function loadState(): TutorState {
     return fresh
   }
   try {
-    const parsed = JSON.parse(raw) as TutorState
+    const parsed = JSON.parse(raw) as Record<string, unknown>
     const migrated = migrateState(parsed)
     if (!migrated) {
       const fresh = initialState()
       saveState(fresh)
       return fresh
     }
-    if (migrated !== parsed) saveState(migrated)
+    saveState(migrated)
     return migrated
   } catch {
     const fresh = initialState()

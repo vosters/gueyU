@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { Shell } from "./Shell"
 import { speakSpanish, stopSpeaking } from "./speak"
 import { playGradeSound } from "./sounds"
@@ -10,10 +10,15 @@ import { useTutor } from "./useTutor"
 import { gradeAnswer, gradeChoice } from "@/lib/tutor/grade"
 import { gradeTalkAnswer } from "@/lib/tutor/grade-talk"
 import { getNode } from "@/lib/tutor/nodes"
-import { completeNode, lessonProductionScore, recordAttempt } from "@/lib/tutor/progress"
+import {
+  completeNode,
+  lessonProductionScore,
+  maybeCaptureTalkGrade,
+  recordAttempt,
+} from "@/lib/tutor/progress"
 import { buildReview } from "@/lib/tutor/review"
 import { getLessonMeta, NODE_LABELS } from "@/lib/tutor/curriculum"
-import type { Exercise, Grade, NodeKind } from "@/lib/tutor/types"
+import type { Exercise, Grade, NodeKind, OverviewContent } from "@/lib/tutor/types"
 import { diffAnswer, type DiffPart } from "@/lib/tutor/diff"
 import { correctionTip } from "@/lib/tutor/tips"
 import {
@@ -273,9 +278,31 @@ export function SessionPlayer({
           hint && result.score > 0.5
             ? { ...result, score: 0.5, verdict: "partial" as const }
             : result
-        playGradeSound(capped.verdict)
-        setGrade(capped)
-        saveAttempt(exercise, capped, answer)
+        const current = latest.current
+        if (!current) return
+        const captured = maybeCaptureTalkGrade(
+          current,
+          capped,
+          exercise.rule
+        )
+        commit(
+          recordAttempt(captured.state, {
+            id: exercise.id + "-" + Date.now(),
+            at: new Date().toISOString(),
+            lessonNumber: lessonNumber || null,
+            nodeKind: nodeKind || "conversation",
+            exerciseId: exercise.id,
+            prompt: exercise.prompt,
+            answer,
+            expected: captured.grade.expected,
+            verdict: captured.grade.verdict,
+            score: captured.grade.score,
+            bankId: captured.bankId,
+            countsTowardScore: true,
+          })
+        )
+        playGradeSound(captured.grade.verdict)
+        setGrade(captured.grade)
       } finally {
         setGrading(false)
       }
@@ -434,7 +461,7 @@ export function SessionPlayer({
         />
         <FeedbackCard item={item} answer={answer} result={result} />
         <Button
-          className="mt-6"
+          className="mt-4"
           size="full"
           onClick={function () {
             if (resultIndex + 1 >= exercises.length) finish()
@@ -513,7 +540,7 @@ export function SessionPlayer({
       ) : grade && !review ? (
         <div>
           <FeedbackCard item={exercise} answer={draft} result={grade} />
-          <Button className="mt-6" size="full" onClick={goNext}>
+          <Button className="mt-4" size="full" onClick={goNext}>
             <EnterActionLabel>Continue</EnterActionLabel>
           </Button>
           <StepBackButton onBack={stepBack} />
@@ -701,6 +728,111 @@ function StepBackButton({ onBack }: { onBack?: () => void }) {
   )
 }
 
+function OverviewSection({
+  title,
+  children,
+}: {
+  title: string
+  children: ReactNode
+}) {
+  return (
+    <section className="space-y-1.5">
+      <Headline level={4} className="mb-0">
+        {title}
+      </Headline>
+      {children}
+    </section>
+  )
+}
+
+function OverviewNote({
+  overview,
+  footer,
+  onNext,
+  onBack,
+}: {
+  overview: OverviewContent
+  footer?: string
+  onNext: () => void
+  onBack?: () => void
+}) {
+  const patterns =
+    overview.patterns && overview.patterns.length > 0
+      ? overview.patterns
+      : null
+  const watchFor =
+    overview.watchFor && overview.watchFor.length > 0
+      ? overview.watchFor
+      : null
+
+  return (
+    <Card spacing="none">
+      <Overline className="mb-1">What you’ll learn</Overline>
+      <Headline level={2} className="mb-0">
+        {overview.theme}
+      </Headline>
+
+      <div className="mt-5 space-y-5">
+        <OverviewSection title="Can-do">
+          <Paragraph className="mb-0 text-foreground">{overview.canDo}</Paragraph>
+        </OverviewSection>
+
+        <OverviewSection title="Grammar focus">
+          <Paragraph className="mb-1 font-medium text-foreground">
+            {overview.grammarFocus}
+          </Paragraph>
+          <Paragraph size="small" className="mb-0">
+            {overview.grammarRule}
+          </Paragraph>
+        </OverviewSection>
+
+        {watchFor ? (
+          <OverviewSection title="Watch for">
+            <ul className="list-disc space-y-1.5 pl-5">
+              {watchFor.map(function (item) {
+                return (
+                  <li key={item}>
+                    <Paragraph size="small" className="mb-0">
+                      {item}
+                    </Paragraph>
+                  </li>
+                )
+              })}
+            </ul>
+          </OverviewSection>
+        ) : null}
+
+        {patterns ? (
+          <OverviewSection title="Patterns in this theme">
+            <ul className="list-disc space-y-1.5 pl-5">
+              {patterns.map(function (item) {
+                return (
+                  <li key={item}>
+                    <Paragraph size="small" className="mb-0">
+                      {item}
+                    </Paragraph>
+                  </li>
+                )
+              })}
+            </ul>
+          </OverviewSection>
+        ) : null}
+      </div>
+
+      {footer ? (
+        <Muted as="p" className="mt-5 mb-0">
+          {footer}
+        </Muted>
+      ) : null}
+
+      <Button className="mt-6" size="full" onClick={onNext}>
+        <EnterActionLabel>Continue</EnterActionLabel>
+      </Button>
+      <StepBackButton onBack={onBack} />
+    </Card>
+  )
+}
+
 function Passive({
   exercise,
   onNext,
@@ -710,6 +842,17 @@ function Passive({
   onNext: () => void
   onBack?: () => void
 }) {
+  if (exercise.overview) {
+    return (
+      <OverviewNote
+        overview={exercise.overview}
+        footer={exercise.rule}
+        onNext={onNext}
+        onBack={onBack}
+      />
+    )
+  }
+
   return (
     <Card spacing="none">
       <Paragraph size="large" className="mb-4 font-medium text-foreground">
@@ -876,15 +1019,26 @@ function FeedbackCard({
           ) : null}
         </div>
       </Card>
-      {tip ? (
-        <Alert
-          variant="info"
-          title={openTalk ? "Feedback" : "Why"}
-          description={tip}
-        />
-      ) : null}
-      {result.verdict === "partial" ? (
-        <StatusText type="warning">Partial credit · 0.5</StatusText>
+      {tip || result.verdict === "partial" || result.queuedForReview ? (
+        <div className="space-y-2">
+          {tip ? (
+            <Alert
+              variant="info"
+              title={openTalk ? "Feedback" : "Why"}
+              description={tip}
+            />
+          ) : null}
+          {result.verdict === "partial" ? (
+            <StatusText type="warning" as="p" className="mb-0">
+              Partial credit · 0.5
+            </StatusText>
+          ) : null}
+          {result.queuedForReview ? (
+            <StatusText type="info" as="p" className="mb-0">
+              Added the correction to Review
+            </StatusText>
+          ) : null}
+        </div>
       ) : null}
     </div>
   )

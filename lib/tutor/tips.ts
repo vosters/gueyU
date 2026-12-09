@@ -37,6 +37,13 @@ export function correctionTip(
     return parts.length ? parts.join(" ") : null
   }
 
+  const idiomTip = idiomPatternTip(typed, target)
+  if (idiomTip && parts.indexOf(idiomTip) === -1) {
+    const ruleAlready =
+      rule && normalize(rule).indexOf(normalize(idiomTip).slice(0, 24)) !== -1
+    if (!ruleAlready) parts.push(idiomTip)
+  }
+
   const articleTip = articlePatternTip(typed, target)
   if (articleTip && parts.indexOf(articleTip) === -1) {
     // Avoid duplicating if the rule already covers articles heavily
@@ -55,6 +62,22 @@ export function correctionTip(
     return "Compare the highlighted words. Match the correction’s wording and grammar on the next try."
   }
   return parts.join(" ")
+}
+
+function idiomPatternTip(typed: string, target: string): string | null {
+  if (/\bse ve que\b/.test(target) && /\bes obvio\b/.test(typed)) {
+    return "Se ve que… is the usual idiom for “it’s obvious that…” / “you can tell that…,” not a literal es obvio que."
+  }
+  if (/\bparece que\b/.test(target) && /\bse ve que\b/.test(typed)) {
+    return "Parece que… is “it seems / looks like….” Se ve que… is stronger: “it’s obvious that….”"
+  }
+  if (/\bparece mentira\b/.test(target) && /\bparece que\b/.test(typed)) {
+    return "Parece mentira que… means “it seems unreal that…,” not the same as parece que…"
+  }
+  if (/\bse parece a\b/.test(target) && /\bse ve\b/.test(typed) && !/\bse parece\b/.test(typed)) {
+    return "Parecerse a is resemblance to a person. Se ve is how someone looks (or se ve que = it’s obvious)."
+  }
+  return null
 }
 
 function articlePatternTip(typed: string, target: string): string | null {

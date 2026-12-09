@@ -33,6 +33,15 @@ export interface LessonMeta {
   assessment?: boolean
 }
 
+export interface OverviewContent {
+  theme: string
+  canDo: string
+  grammarFocus: string
+  grammarRule: string
+  watchFor?: string[]
+  patterns?: string[]
+}
+
 export interface Exercise {
   id: string
   kind: ExerciseKind
@@ -44,6 +53,8 @@ export interface Exercise {
   rule?: string
   speak?: string
   bankId?: string
+  /** Structured lesson opener (rendered with proper headings). */
+  overview?: OverviewContent
 }
 
 export interface LessonNode {
@@ -60,10 +71,14 @@ export interface Grade {
   verdict: Verdict
   score: number
   expected: string
+  /** English gloss of `expected` — used when queuing a review card from talk. */
+  english?: string
   /** Learner-facing explanation (especially for open talk turns). */
   tip?: string
   /** local = phrase match; ai = open conversation grading */
   source?: "local" | "ai"
+  /** Set after a talk miss/partial is saved into the review bank. */
+  queuedForReview?: boolean
 }
 
 export interface BankItem {
@@ -103,11 +118,13 @@ export interface StudySession {
 }
 
 export interface TutorState {
-  version: 4
+  version: 5
   completedNodes: string[]
   attempts: AttemptRecord[]
   sessions: StudySession[]
   mastery: Record<string, MasteryState>
+  /** Phrases captured from conversation corrections (merged into review). */
+  extraBank: BankItem[]
   accomplished: Record<number, string>
   weakRecaps: Record<number, number>
   unlockedThrough: number

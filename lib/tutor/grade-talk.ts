@@ -28,6 +28,7 @@ export async function gradeTalkAnswer(input: {
       verdict: data.verdict,
       score: data.score,
       expected: data.expected || samples[0] || "",
+      english: data.english,
       tip: data.tip,
       source: "ai",
     }

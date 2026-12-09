@@ -1,6 +1,15 @@
 import { BANK } from "./bank"
 import { getLessonMeta, LESSONS, NODE_ORDER } from "./curriculum"
-import type { AttemptRecord, LessonStatus, MasteryState, NodeKind, TutorState, Verdict } from "./types"
+import type {
+  AttemptRecord,
+  BankItem,
+  Grade,
+  LessonStatus,
+  MasteryState,
+  NodeKind,
+  TutorState,
+  Verdict,
+} from "./types"
 
 const LADDER = [0, 1, 3, 7, 14, 30]
 const DAY = 24 * 60 * 60 * 1000
@@ -29,14 +38,158 @@ export function seedMastery(now = new Date()): Record<string, MasteryState> {
 
 export function initialState(now = new Date()): TutorState {
   return {
-    version: 4,
+    version: 5,
     completedNodes: [],
     attempts: [],
     sessions: [],
     mastery: seedMastery(now),
+    extraBank: [],
     accomplished: {},
     weakRecaps: {},
     unlockedThrough: 1,
+  }
+}
+
+export function allBankItems(state: TutorState): BankItem[] {
+  const extra = state.extraBank || []
+  if (extra.length === 0) return BANK
+  return BANK.concat(extra)
+}
+
+function normalizeBankSpanish(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[¿?¡!.,;:"""'`´]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+}
+
+function hashPhrase(value: string): string {
+  let hash = 0
+  for (let i = 0; i < value.length; i++) {
+    hash = (hash * 31 + value.charCodeAt(i)) >>> 0
+  }
+  return hash.toString(36)
+}
+
+function trimReviewPhrase(spanish: string): string {
+  const cleaned = spanish.replace(/\s+/g, " ").trim()
+  if (!cleaned) return ""
+  const parts = cleaned.split(/(?<=[.!?…])\s+/)
+  const first = parts[0] || cleaned
+  if (first.length <= 140) return first
+  return first.slice(0, 137).trim() + "…"
+}
+
+function findBankItemBySpanish(
+  state: TutorState,
+  spanish: string
+): BankItem | undefined {
+  const key = normalizeBankSpanish(spanish)
+  if (!key) return undefined
+  const items = allBankItems(state)
+  for (let i = 0; i < items.length; i++) {
+    if (normalizeBankSpanish(items[i].spanish) === key) return items[i]
+  }
+  return undefined
+}
+
+/**
+ * Queue a short corrected talk phrase for Review (SRS).
+ * Dedupes against the curated bank + prior captures; due immediately.
+ */
+export function captureTalkCorrection(
+  state: TutorState,
+  input: {
+    spanish: string
+    english: string
+    rule?: string
+  },
+  now = new Date()
+): { state: TutorState; captured: boolean; item?: BankItem } {
+  const spanish = trimReviewPhrase(input.spanish)
+  const english = input.english.replace(/\s+/g, " ").trim()
+  if (spanish.length < 8 || english.length < 3) {
+    return { state, captured: false }
+  }
+
+  const existing = findBankItemBySpanish(state, spanish)
+  if (existing) {
+    const mastery = { ...state.mastery }
+    const current = mastery[existing.id] || {
+      level: 2 as const,
+      intervalIndex: 0,
+      nextReviewAt: now.toISOString(),
+    }
+    mastery[existing.id] = {
+      ...current,
+      intervalIndex: 0,
+      nextReviewAt: now.toISOString(),
+    }
+    return {
+      state: { ...state, mastery },
+      captured: true,
+      item: existing,
+    }
+  }
+
+  const item: BankItem = {
+    id: "talk-" + hashPhrase(normalizeBankSpanish(spanish)),
+    english,
+    spanish,
+    level: 2,
+    rule: input.rule,
+  }
+  const mastery = { ...state.mastery }
+  mastery[item.id] = {
+    level: 2,
+    intervalIndex: 0,
+    nextReviewAt: now.toISOString(),
+  }
+  return {
+    state: {
+      ...state,
+      extraBank: (state.extraBank || []).concat([item]),
+      mastery,
+    },
+    captured: true,
+    item,
+  }
+}
+
+/** After a talk miss/partial, save a review card from the correction when possible. */
+export function maybeCaptureTalkGrade(
+  state: TutorState,
+  result: Grade,
+  fallbackRule?: string,
+  now = new Date()
+): { state: TutorState; grade: Grade; bankId?: string } {
+  if (result.verdict !== "partial" && result.verdict !== "incorrect") {
+    return { state, grade: result }
+  }
+  const spanish = (result.expected || "").trim()
+  const english = (result.english || "").trim()
+  if (!spanish || !english) {
+    return { state, grade: result }
+  }
+  const captured = captureTalkCorrection(
+    state,
+    {
+      spanish,
+      english,
+      rule: fallbackRule || result.tip,
+    },
+    now
+  )
+  if (!captured.captured || !captured.item) {
+    return { state, grade: result }
+  }
+  return {
+    state: captured.state,
+    grade: { ...result, queuedForReview: true },
+    bankId: captured.item.id,
   }
 }
 
@@ -68,15 +221,17 @@ export function scheduleMastery(
 }
 
 export function dueBankItems(state: TutorState, now = new Date()) {
-  return BANK.filter(function (item) {
-    const mastery = state.mastery[item.id]
-    if (!mastery) return true
-    return new Date(mastery.nextReviewAt).getTime() <= now.getTime()
-  }).sort(function (a, b) {
-    const left = state.mastery[a.id] ? state.mastery[a.id].level : 1
-    const right = state.mastery[b.id] ? state.mastery[b.id].level : 1
-    return left - right
-  })
+  return allBankItems(state)
+    .filter(function (item) {
+      const mastery = state.mastery[item.id]
+      if (!mastery) return true
+      return new Date(mastery.nextReviewAt).getTime() <= now.getTime()
+    })
+    .sort(function (a, b) {
+      const left = state.mastery[a.id] ? state.mastery[a.id].level : 1
+      const right = state.mastery[b.id] ? state.mastery[b.id].level : 1
+      return left - right
+    })
 }
 
 export function nodeId(lessonNumber: number, kind: NodeKind): string {
