@@ -1,4 +1,4 @@
-import { Lesson, VocabularyEntry, Workbook } from '@/types'
+import { Lesson, Workbook } from '@/types'
 import fs from 'fs'
 import path from 'path'
 
@@ -18,22 +18,6 @@ export function getLessons(): Lesson[] {
 export function getLesson(lessonNumber: number): Lesson | null {
   const lessons = getLessons()
   return lessons.find(l => l.lessonNumber === lessonNumber) || null
-}
-
-export function getVocabulary(): VocabularyEntry[] {
-  try {
-    const filePath = path.join(DATA_DIR, 'vocabulary.json')
-    const fileContents = fs.readFileSync(filePath, 'utf8')
-    return JSON.parse(fileContents)
-  } catch (error) {
-    console.error('Error reading vocabulary:', error)
-    return []
-  }
-}
-
-export function getVocabularyByLesson(lessonNumber: number): VocabularyEntry[] {
-  const vocabulary = getVocabulary()
-  return vocabulary.filter(v => v.lesson === lessonNumber)
 }
 
 export function getWorkbooks(): Workbook[] {

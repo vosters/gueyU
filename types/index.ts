@@ -12,14 +12,6 @@ export interface LessonSection {
   type?: 'text' | 'grammar' | 'vocabulary' | 'exercise'
 }
 
-export interface VocabularyEntry {
-  spanish: string
-  english: string
-  category?: string
-  lesson?: number
-  context?: string
-}
-
 export interface Workbook {
   lessonNumber: number
   title: string

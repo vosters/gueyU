@@ -12,8 +12,11 @@ const shortcutKeyVariants = cva(
       },
       tone: {
         default: "bg-muted font-semibold text-muted-foreground",
-        /** On filled primary buttons — white glyph. */
-        onPrimary: "bg-transparent font-semibold text-white",
+        /** On filled primary buttons — theme foreground glyph. */
+        onPrimary: "bg-transparent font-semibold text-primary-foreground",
+        /** On filled primary — darker/lighter green for readable ↵ hints. */
+        onPrimaryTonal:
+          "bg-transparent font-semibold text-[hsl(89_55%_18%)] dark:text-[hsl(89_40%_14%)]",
       },
       bordered: {
         true: "",
@@ -29,7 +32,13 @@ const shortcutKeyVariants = cva(
       {
         tone: "onPrimary",
         bordered: true,
-        class: "border-2 border-white",
+        class: "border-2 border-primary-foreground",
+      },
+      {
+        tone: "onPrimaryTonal",
+        bordered: true,
+        class:
+          "border-2 border-[hsl(89_55%_18%)] dark:border-[hsl(89_40%_14%)]",
       },
       {
         bordered: false,
@@ -78,16 +87,18 @@ export function ShortcutKey({
 export function EnterActionLabel({
   children,
   size = "md",
+  tone = "onPrimaryTonal",
 }: {
   children: ReactNode
   size?: "sm" | "md"
+  tone?: "onPrimary" | "onPrimaryTonal"
 }) {
   return (
     <span className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2">
       <span aria-hidden="true" />
       <span className="text-center">{children}</span>
       <span className="justify-self-end">
-        <ShortcutKey tone="onPrimary" bordered={false} size={size}>
+        <ShortcutKey tone={tone} bordered={false} size={size}>
           ↵
         </ShortcutKey>
       </span>

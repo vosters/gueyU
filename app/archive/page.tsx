@@ -17,9 +17,8 @@ export default function ArchivePage() {
       <Card className="mt-6" spacing="none" title="What the tutor uses">
         <Paragraph size="small" className="mb-0">
           Review and lessons pull from the phrase bank and theme packs in the
-          app. Long dictionary, dialogue, and workbook prose from the course
-          files stays in this archive unless we deliberately lift a phrase into
-          the bank later.
+          app. Long lesson and workbook prose from the course files stays here
+          unless we deliberately lift a phrase into the bank later.
         </Paragraph>
       </Card>
       <div className="mt-6 space-y-3">
@@ -27,11 +26,6 @@ export default function ArchivePage() {
           href="/lessons"
           title="Lesson PDFs (extracted)"
           description="Full Accelerated Spanish lesson text"
-        />
-        <LinkCard
-          href="/vocabulary"
-          title="Dictionary extract"
-          description="Raw vocabulary dump — not the tutor review bank"
         />
         <LinkCard
           href="/workbooks"

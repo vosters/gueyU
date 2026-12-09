@@ -129,6 +129,7 @@ export function TutorHome() {
           </Muted>
         ) : null}
         <ul className="space-y-2">
+          <Check done={checks.overview} label="Overview" />
           <Check done={checks.vocab} label="Vocabulary waves" />
           <Check done={checks.grammar} label="Grammar production" />
           <Check done={checks.listening} label="Listening attempted" />

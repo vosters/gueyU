@@ -65,6 +65,7 @@ export function SessionPlayer({
   const latest = useRef(state)
   const advanceRef = useRef<(() => void) | null>(null)
   const backRef = useRef<(() => void) | null>(null)
+  const hintRef = useRef<(() => void) | null>(null)
   const choiceSelectRef = useRef<((letterIndex: number) => void) | null>(null)
   useEffect(
     function () {
@@ -106,6 +107,11 @@ export function SessionPlayer({
         }
 
         const letter = event.key.length === 1 ? event.key.toLowerCase() : ""
+        if (letter === "h" && hintRef.current) {
+          event.preventDefault()
+          hintRef.current()
+          return
+        }
         if (
           choiceSelectRef.current &&
           letter >= "a" &&
@@ -203,7 +209,7 @@ export function SessionPlayer({
       ? "Review"
       : getLessonMeta(lessonNumber || 1).theme +
         " · " +
-        NODE_LABELS[nodeKind || "chunks_a"]
+        NODE_LABELS[nodeKind || "overview"]
 
   function minutesSpent() {
     const raw = Math.round((Date.now() - startedAt) / 60000)
@@ -238,7 +244,7 @@ export function SessionPlayer({
         id: item.id + "-" + Date.now(),
         at: new Date().toISOString(),
         lessonNumber: mode === "review" ? null : lessonNumber || null,
-        nodeKind: mode === "review" ? "review" : nodeKind || "chunks_a",
+        nodeKind: mode === "review" ? "review" : nodeKind || "overview",
         exerciseId: item.id,
         prompt: item.prompt,
         answer,
@@ -373,6 +379,7 @@ export function SessionPlayer({
   if (summary) {
     choiceSelectRef.current = null
     backRef.current = null
+    hintRef.current = null
     advanceRef.current = function () {
       router.push("/")
     }
@@ -409,6 +416,7 @@ export function SessionPlayer({
 
   if (batchGrades && review) {
     choiceSelectRef.current = null
+    hintRef.current = null
     const item = exercises[resultIndex]
     const result = batchGrades[resultIndex]
     const answer = batchAnswers[resultIndex] || ""
@@ -423,7 +431,6 @@ export function SessionPlayer({
           title={title}
           index={resultIndex}
           total={exercises.length}
-          onBack={canGoBack() ? goBack : undefined}
         />
         <FeedbackCard item={item} answer={answer} result={result} />
         <Button
@@ -440,6 +447,9 @@ export function SessionPlayer({
               : "Next result"}
           </EnterActionLabel>
         </Button>
+        <StepBackButton
+          onBack={canGoBack() ? goBack : undefined}
+        />
       </Shell>
     )
   }
@@ -448,6 +458,7 @@ export function SessionPlayer({
     choiceSelectRef.current = null
     advanceRef.current = null
     backRef.current = null
+    hintRef.current = null
     return null
   }
 
@@ -455,12 +466,15 @@ export function SessionPlayer({
 
   if (exercise.kind === "listen" || exercise.kind === "note") {
     choiceSelectRef.current = null
+    hintRef.current = null
     advanceRef.current = goNext
   } else if (grade && !review) {
     choiceSelectRef.current = null
+    hintRef.current = null
     advanceRef.current = goNext
   } else if (exercise.kind === "recognize" || exercise.kind === "choice") {
     advanceRef.current = null
+    hintRef.current = null
     choiceSelectRef.current = function (letterIndex) {
       const choices = exercise.choices || []
       if (letterIndex < 0 || letterIndex >= choices.length) return
@@ -470,11 +484,18 @@ export function SessionPlayer({
     }
   } else {
     choiceSelectRef.current = null
+    hintRef.current = grading
+      ? null
+      : function () {
+          setHint(true)
+        }
     advanceRef.current = function () {
       if (review) storeBatchAnswer()
       else checkCurrent(draft)
     }
   }
+
+  const stepBack = canGoBack() ? goBack : undefined
 
   return (
     <Shell>
@@ -482,16 +503,20 @@ export function SessionPlayer({
         title={title}
         index={index}
         total={exercises.length}
-        onBack={canGoBack() ? goBack : undefined}
       />
       {exercise.kind === "listen" || exercise.kind === "note" ? (
-        <Passive exercise={exercise} onNext={goNext} />
+        <Passive
+          exercise={exercise}
+          onNext={goNext}
+          onBack={stepBack}
+        />
       ) : grade && !review ? (
         <div>
           <FeedbackCard item={exercise} answer={draft} result={grade} />
           <Button className="mt-6" size="full" onClick={goNext}>
             <EnterActionLabel>Continue</EnterActionLabel>
           </Button>
+          <StepBackButton onBack={stepBack} />
         </div>
       ) : exercise.kind === "recognize" || exercise.kind === "choice" ? (
         <Card spacing="none">
@@ -519,6 +544,7 @@ export function SessionPlayer({
               )
             })}
           </div>
+          <StepBackButton onBack={stepBack} />
         </Card>
       ) : (
         <Card spacing="none">
@@ -598,12 +624,13 @@ export function SessionPlayer({
           <div className="mt-4 flex gap-2">
             <Button
               variant="outline"
-              className="flex-1"
+              className="flex-1 gap-2"
               disabled={grading}
               onClick={function () {
                 setHint(true)
               }}
             >
+              <ShortcutKey size="sm">H</ShortcutKey>
               Hint
             </Button>
             <Button
@@ -625,6 +652,7 @@ export function SessionPlayer({
               </EnterActionLabel>
             </Button>
           </div>
+          <StepBackButton onBack={stepBack} />
         </Card>
       )}
     </Shell>
@@ -635,27 +663,13 @@ function SessionChrome({
   title,
   index,
   total,
-  onBack,
 }: {
   title: string
   index: number
   total: number
-  onBack?: () => void
 }) {
   return (
     <div className="mb-5">
-      {onBack ? (
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="mb-3 h-8 gap-2 px-2 text-muted-foreground"
-          onClick={onBack}
-        >
-          <ShortcutKey size="sm">←</ShortcutKey>
-          Back
-        </Button>
-      ) : null}
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <Overline className="mb-0">{title}</Overline>
         <Muted as="span">
@@ -671,12 +685,30 @@ function SessionChrome({
   )
 }
 
+function StepBackButton({ onBack }: { onBack?: () => void }) {
+  if (!onBack) return null
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="sm"
+      className="mt-3 h-9 w-full gap-2 text-muted-foreground"
+      onClick={onBack}
+    >
+      <ShortcutKey size="sm">←</ShortcutKey>
+      Back
+    </Button>
+  )
+}
+
 function Passive({
   exercise,
   onNext,
+  onBack,
 }: {
   exercise: Exercise
   onNext: () => void
+  onBack?: () => void
 }) {
   return (
     <Card spacing="none">
@@ -702,6 +734,7 @@ function Passive({
       <Button className="mt-6" size="full" onClick={onNext}>
         <EnterActionLabel>Continue</EnterActionLabel>
       </Button>
+      <StepBackButton onBack={onBack} />
     </Card>
   )
 }

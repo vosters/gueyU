@@ -29,7 +29,7 @@ export function seedMastery(now = new Date()): Record<string, MasteryState> {
 
 export function initialState(now = new Date()): TutorState {
   return {
-    version: 3,
+    version: 4,
     completedNodes: [],
     attempts: [],
     sessions: [],
@@ -109,17 +109,12 @@ export function canOpenLesson(state: TutorState, lessonNumber: number): boolean 
 
 export function canOpenNode(state: TutorState, lessonNumber: number, kind: NodeKind): boolean {
   if (!canOpenLesson(state, lessonNumber)) return false
-  if (kind === "chunks_a") return true
-  if (kind === "chunks_b" || kind === "grammar") {
-    return isNodeComplete(state, lessonNumber, "chunks_a") && (kind === "chunks_b" || isNodeComplete(state, lessonNumber, "chunks_b"))
+  const index = NODE_ORDER.indexOf(kind)
+  if (index <= 0) return true
+  for (let i = 0; i < index; i++) {
+    if (!isNodeComplete(state, lessonNumber, NODE_ORDER[i])) return false
   }
-  if (kind === "listening") {
-    return isNodeComplete(state, lessonNumber, "chunks_a") && isNodeComplete(state, lessonNumber, "chunks_b")
-  }
-  if (kind === "conversation") {
-    return isNodeComplete(state, lessonNumber, "grammar")
-  }
-  return isNodeComplete(state, lessonNumber, "conversation")
+  return true
 }
 
 export function nextLessonNode(state: TutorState): { lessonNumber: number; kind: NodeKind } | null {
@@ -151,6 +146,7 @@ export function lessonProductionScore(state: TutorState, lessonNumber: number): 
 
 export function lessonChecklist(state: TutorState, lessonNumber: number) {
   return {
+    overview: isNodeComplete(state, lessonNumber, "overview"),
     vocab: isNodeComplete(state, lessonNumber, "chunks_a") && isNodeComplete(state, lessonNumber, "chunks_b"),
     grammar: isNodeComplete(state, lessonNumber, "grammar"),
     listening: isNodeComplete(state, lessonNumber, "listening"),
@@ -160,7 +156,13 @@ export function lessonChecklist(state: TutorState, lessonNumber: number) {
 
 export function checklistComplete(state: TutorState, lessonNumber: number): boolean {
   const list = lessonChecklist(state, lessonNumber)
-  return list.vocab && list.grammar && list.listening && list.conversation
+  return (
+    list.overview &&
+    list.vocab &&
+    list.grammar &&
+    list.listening &&
+    list.conversation
+  )
 }
 
 export function displayStatus(state: TutorState, lessonNumber: number): LessonStatus {

@@ -6,6 +6,7 @@ export type LessonStatus =
   | "accomplished"
 
 export type NodeKind =
+  | "overview"
   | "chunks_a"
   | "chunks_b"
   | "grammar"
@@ -102,7 +103,7 @@ export interface StudySession {
 }
 
 export interface TutorState {
-  version: 3
+  version: 4
   completedNodes: string[]
   attempts: AttemptRecord[]
   sessions: StudySession[]

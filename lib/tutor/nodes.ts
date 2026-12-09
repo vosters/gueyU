@@ -1,6 +1,7 @@
 import { getLessonMeta, NODE_LABELS, NODE_ORDER } from "./curriculum"
 import { LESSON_DEFS } from "./lesson-data"
-import type { Exercise, LessonNode, NodeKind } from "./types"
+import type { LessonDef } from "./lesson-types"
+import type { Exercise, LessonMeta, LessonNode, NodeKind } from "./types"
 import type { Pair } from "./lesson-types"
 
 function shuffle(items: string[], seed: string): string[] {
@@ -30,7 +31,12 @@ function recognizeChoices(correct: string, pool: string[], seed: string): string
   return shuffle(choices, seed)
 }
 
-function pairExercises(lessonNumber: number, kind: NodeKind, pairs: Pair[], pool: string[]): Exercise[] {
+function pairExercises(
+  lessonNumber: number,
+  kind: NodeKind,
+  pairs: Pair[],
+  pool: string[]
+): Exercise[] {
   const exercises: Exercise[] = []
   for (let i = 0; i < pairs.length; i++) {
     const pair = pairs[i]
@@ -47,7 +53,7 @@ function pairExercises(lessonNumber: number, kind: NodeKind, pairs: Pair[], pool
       prompt: pair.es,
       speak: pair.es,
       spanish: pair.es,
-        choices: recognizeChoices(pair.en, pool, lessonNumber + "-" + kind + "-" + i),
+      choices: recognizeChoices(pair.en, pool, lessonNumber + "-" + kind + "-" + i),
       answer: pair.en,
       rule: pair.rule,
     })
@@ -63,6 +69,43 @@ function pairExercises(lessonNumber: number, kind: NodeKind, pairs: Pair[], pool
   return exercises
 }
 
+function uniqueRules(pairs: Pair[], limit: number): string[] {
+  const seen: Record<string, boolean> = {}
+  const rules: string[] = []
+  for (let i = 0; i < pairs.length && rules.length < limit; i++) {
+    const rule = (pairs[i].rule || "").trim()
+    if (!rule || seen[rule]) continue
+    seen[rule] = true
+    rules.push(rule)
+  }
+  return rules
+}
+
+function overviewBody(meta: LessonMeta, def: LessonDef): string {
+  const lines = [
+    "Can-do: " + meta.canDo,
+    "",
+    "Grammar focus: " + meta.grammar,
+    "",
+    def.grammarRule,
+  ]
+  const focus = def.focusNotes || []
+  if (focus.length > 0) {
+    lines.push("", "Watch for:")
+    for (let i = 0; i < focus.length; i++) {
+      lines.push("• " + focus[i])
+    }
+  }
+  const rules = uniqueRules(def.pairs, 6)
+  if (rules.length > 0) {
+    lines.push("", "Patterns in this theme:")
+    for (let i = 0; i < rules.length; i++) {
+      lines.push("• " + rules[i])
+    }
+  }
+  return lines.join("\n")
+}
+
 export function buildLessonNodes(lessonNumber: number): LessonNode[] {
   const meta = getLessonMeta(lessonNumber)
   const def = LESSON_DEFS[lessonNumber]
@@ -72,9 +115,26 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
   const pool = def.pairs.map(function (pair) {
     return pair.en
   })
-  const first = def.pairs.slice(0, 3)
-  const second = def.pairs.slice(3, 6)
+  const mid = Math.max(1, Math.ceil(def.pairs.length / 2))
+  const first = def.pairs.slice(0, mid)
+  const second = def.pairs.slice(mid)
   const nodes: LessonNode[] = []
+
+  nodes.push({
+    id: lessonNumber + ":overview",
+    lessonNumber,
+    kind: "overview",
+    title: "Overview",
+    exercises: [
+      {
+        id: lessonNumber + "-overview",
+        kind: "note",
+        prompt: meta.theme + " · what you’ll learn",
+        spanish: overviewBody(meta, def),
+        rule: "Skim once. Next you’ll hear the phrases, then produce them with conjugations and idioms.",
+      },
+    ],
+  })
 
   nodes.push({
     id: lessonNumber + ":chunks_a",
@@ -100,7 +160,12 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
     kind: "chunks_b",
     title: "Chunks B",
     exercises: [
-      ...pairExercises(lessonNumber, "chunks_b", second, pool),
+      ...pairExercises(
+        lessonNumber,
+        "chunks_b",
+        second.length > 0 ? second : first.slice(0, 1),
+        pool
+      ),
       {
         id: lessonNumber + "-recall",
         kind: "produce",
@@ -124,7 +189,8 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
       id: lessonNumber + "-g-rule",
       kind: "note",
       prompt: meta.grammar,
-      spanish: def.grammar[0].es + "\n" + (def.grammar[1] ? def.grammar[1].es : ""),
+      spanish:
+        def.grammar[0].es + "\n" + (def.grammar[1] ? def.grammar[1].es : ""),
       rule: def.grammarRule,
     },
   ]
@@ -155,7 +221,8 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
       {
         id: lessonNumber + "-listen-again",
         kind: "listen",
-        prompt: "The same conversation, one more time. Answer before you open the text.",
+        prompt:
+          "The same conversation, one more time. Answer before you open the text.",
         spanish: def.dialogue,
         speak: def.dialogue,
       },
@@ -203,12 +270,13 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
     }),
   })
 
+  const recapCount = Math.min(6, def.pairs.length)
   nodes.push({
     id: lessonNumber + ":recap",
     lessonNumber,
     kind: "recap",
     title: "Recap",
-    exercises: def.pairs.slice(0, 4).map(function (pair, index) {
+    exercises: def.pairs.slice(0, recapCount).map(function (pair, index) {
       return {
         id: lessonNumber + "-recap-" + index,
         kind: "produce" as const,

@@ -7,6 +7,7 @@ export const MODULE_LABELS: Record<1 | 2 | 3, string> = {
 }
 
 export const NODE_ORDER = [
+  "overview",
   "chunks_a",
   "chunks_b",
   "grammar",
@@ -16,6 +17,7 @@ export const NODE_ORDER = [
 ] as const
 
 export const NODE_LABELS: Record<(typeof NODE_ORDER)[number], string> = {
+  overview: "Overview",
   chunks_a: "Chunks A",
   chunks_b: "Chunks B",
   grammar: "Grammar",
