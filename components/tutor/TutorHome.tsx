@@ -53,6 +53,7 @@ export function TutorHome() {
   useEffect(
     function () {
       if (!continueHref) return
+      const href = continueHref
       function onKeyDown(event: KeyboardEvent) {
         if (event.key !== "Enter" || event.repeat) return
         if (event.metaKey || event.ctrlKey || event.altKey) return
@@ -63,7 +64,7 @@ export function TutorHome() {
           if (target.isContentEditable) return
         }
         event.preventDefault()
-        router.push(continueHref)
+        router.push(href)
       }
       window.addEventListener("keydown", onKeyDown)
       return function () {
