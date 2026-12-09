@@ -102,7 +102,7 @@ export interface StudySession {
 }
 
 export interface TutorState {
-  version: 1
+  version: 3
   completedNodes: string[]
   attempts: AttemptRecord[]
   sessions: StudySession[]
