@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ThemeToggle } from "@/components/atoms"
 import { cn } from "@/lib/utils"
 import { Muted } from "@/components/ui/typography"
 
@@ -44,9 +45,12 @@ export function Shell({
         {children}
       </main>
       <footer className="mx-auto max-w-lg px-4 pb-8">
-        <Muted as="p" className="mb-0 text-center text-xs">
-          Mexican Spanish · Duolingo-bright green
-        </Muted>
+        <div className="flex flex-col items-center gap-3">
+          <ThemeToggle />
+          <Muted as="p" className="mb-0 text-center text-xs">
+            Mexican Spanish
+          </Muted>
+        </div>
       </footer>
     </div>
   )

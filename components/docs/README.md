@@ -2,7 +2,7 @@
 
 Patterns follow Matinee’s atoms/ui kit (`Card`, `Headline`, `Paragraph`, `Button`, `Alert`, `BackLink`, `ProgressBar`), with a palette for Mexican Spanish study.
 
-Coursework is the tutor path and phrase bank only. Accelerated Spanish PDFs/extracts stay under **Archive** — browseable, not deleted, not the daily course.
+Coursework is the tutor path and phrase bank only. Each theme starts with an **Overview** note (can-do, grammar, idioms/patterns), then chunks → grammar → listening → conversation → recap. Missed conversation turns queue the AI’s short corrected phrase into **Review** (not the whole freestyle prompt). Accelerated Spanish PDFs/extracts stay under **Archive** — browseable, not deleted, not the daily course.
 
 ## Palette
 
@@ -23,6 +23,8 @@ import { Button } from "@/components/ui/button"
 import { Headline, Paragraph, Muted } from "@/components/ui/typography"
 ```
 
-Use `ShortcutKey` for Typeform-style hints (`A`/`B` on choices, `↵` on Continue). Wire the real key handlers in the screen — the badge is visual only.
+Use `ShortcutKey` for choice letters (`A`/`B`), replay (`P`), hint (`H`), and back (`←`). Pass `bordered={false}` for a borderless glyph (used by `EnterActionLabel` for `↵` on Continue/Check). Tone options: `default`, `onPrimary`, `onPrimaryTonal` (deep green on the lime button — default for Enter). Session steps show a **Back** control under the primary CTA when prior history exists (`←` also works). `H` is ignored while focus is in the answer field so you can still type Spanish words with *h*. Wire the real key handlers in the screen — the badge is visual only.
+
+Theme uses `next-themes` like Matinee (`attribute="class"`, `defaultTheme="system"`, `enableSystem`). Toggle with `ThemeToggle` (Light / Dark / System) in the shell footer.
 
 Do not hand-roll `bg-red-50` boxes, raw `h1` styles, or one-off `hover:bg-gray-50` cards.

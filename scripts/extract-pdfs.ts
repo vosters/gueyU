@@ -17,14 +17,6 @@ interface LessonSection {
   type?: 'text' | 'grammar' | 'vocabulary' | 'exercise'
 }
 
-interface VocabularyEntry {
-  spanish: string
-  english: string
-  category?: string
-  lesson?: number
-  context?: string
-}
-
 interface Workbook {
   lessonNumber: number
   title: string
@@ -116,34 +108,6 @@ function inferSectionType(title: string): LessonSection['type'] {
   return 'text'
 }
 
-function extractVocabulary(content: string): VocabularyEntry[] {
-  const entries: VocabularyEntry[] = []
-  const lines = content.split('\n')
-  
-  // Look for patterns like "Spanish - English" or "Spanish: English" or "Spanish / English"
-  for (const line of lines) {
-    const patterns = [
-      /^([^—–-]+)[—–-]\s*(.+)$/,  // Spanish — English
-      /^([^:]+):\s*(.+)$/,          // Spanish: English
-      /^([^/]+)\/\s*(.+)$/,         // Spanish / English
-      /^(.+?)\s*\((.+?)\)$/,        // Spanish (English)
-    ]
-    
-    for (const pattern of patterns) {
-      const match = line.match(pattern)
-      if (match && match[1].trim() && match[2].trim()) {
-        entries.push({
-          spanish: match[1].trim(),
-          english: match[2].trim()
-        })
-        break
-      }
-    }
-  }
-  
-  return entries
-}
-
 async function extractLessons() {
   console.log('Extracting lessons...')
   const lessonsDir = path.join(PDFS_DIR, 'lessons')
@@ -166,42 +130,6 @@ async function extractLessons() {
   }
   
   return lessons
-}
-
-async function extractDictionary() {
-  console.log('Extracting dictionary...')
-  const dictPath = path.join(PDFS_DIR, 'lessons', 'Volume 1 Dictionary of Vocabulary and Idioms.pdf')
-  
-  try {
-    const content = await extractPDF(dictPath)
-    const vocabulary = extractVocabulary(content)
-    
-    // Also try to parse structured dictionary entries
-    const lines = content.split('\n').map(l => l.trim())
-    for (const line of lines) {
-      // Additional patterns for dictionary format
-      const dictPatterns = [
-        /^([A-ZÁÉÍÓÚÑ][^—–-]+)[—–-]\s*(.+)$/i,
-      ]
-      
-      for (const pattern of dictPatterns) {
-        const match = line.match(pattern)
-        if (match && match[1].trim() && match[2].trim() && 
-            !vocabulary.find(v => v.spanish === match[1].trim())) {
-          vocabulary.push({
-            spanish: match[1].trim(),
-            english: match[2].trim(),
-            category: 'dictionary'
-          })
-        }
-      }
-    }
-    
-    return vocabulary
-  } catch (error) {
-    console.error('Error extracting dictionary:', error)
-    return []
-  }
 }
 
 async function extractWorkbooks() {
@@ -272,14 +200,8 @@ async function main() {
   )
   console.log(`Extracted ${lessons.length} lessons`)
   
-  // Extract dictionary
-  const vocabulary = await extractDictionary()
-  await fs.writeFile(
-    path.join(OUTPUT_DIR, 'vocabulary.json'),
-    JSON.stringify(vocabulary, null, 2)
-  )
-  console.log(`Extracted ${vocabulary.length} vocabulary entries`)
-  
+  // Dictionary PDF parse was noisy junk — skip it. Phrase bank is curated in-app.
+
   // Extract workbooks
   const workbooks = await extractWorkbooks()
   await fs.writeFile(
@@ -292,7 +214,6 @@ async function main() {
   const summary = {
     extractedAt: new Date().toISOString(),
     lessonsCount: lessons.length,
-    vocabularyCount: vocabulary.length,
     workbooksCount: workbooks.length
   }
   

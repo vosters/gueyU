@@ -1,11 +1,14 @@
 "use client"
 
 import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { useEffect } from "react"
 import { Shell } from "./Shell"
 import { useTutor } from "./useTutor"
 import { getLessonMeta, NODE_LABELS } from "@/lib/tutor/curriculum"
 import {
   accomplishedCount,
+  currentLessonNumber,
   displayStatus,
   dueBankItems,
   lessonChecklist,
@@ -15,7 +18,13 @@ import {
   nextLessonNode,
   streak,
 } from "@/lib/tutor/progress"
-import { Card, LinkCard, ProgressBar, StatCard } from "@/components/atoms"
+import {
+  Card,
+  EnterActionLabel,
+  LinkCard,
+  ProgressBar,
+  StatCard,
+} from "@/components/atoms"
 import { Button } from "@/components/ui/button"
 import {
   Headline,
@@ -34,7 +43,37 @@ const STATUS_LABEL: Record<string, string> = {
 }
 
 export function TutorHome() {
+  const router = useRouter()
   const { state } = useTutor()
+  const next = state ? nextLessonNode(state) : null
+  const continueHref = next
+    ? "/session?lesson=" + next.lessonNumber + "&node=" + next.kind
+    : null
+
+  useEffect(
+    function () {
+      if (!continueHref) return
+      const href = continueHref
+      function onKeyDown(event: KeyboardEvent) {
+        if (event.key !== "Enter" || event.repeat) return
+        if (event.metaKey || event.ctrlKey || event.altKey) return
+        const target = event.target as HTMLElement | null
+        if (target) {
+          const tag = target.tagName
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return
+          if (target.isContentEditable) return
+        }
+        event.preventDefault()
+        router.push(href)
+      }
+      window.addEventListener("keydown", onKeyDown)
+      return function () {
+        window.removeEventListener("keydown", onKeyDown)
+      }
+    },
+    [continueHref, router]
+  )
+
   if (!state) {
     return (
       <Shell>
@@ -46,11 +85,10 @@ export function TutorHome() {
   const today = mexicoCityDay(new Date())
   const minutes = minutesOnDay(state, today)
   const due = dueBankItems(state).length
-  const lesson = getLessonMeta(state.unlockedThrough)
+  const lesson = getLessonMeta(currentLessonNumber(state))
   const status = displayStatus(state, lesson.number)
   const checks = lessonChecklist(state, lesson.number)
   const score = lessonProductionScore(state, lesson.number)
-  const next = nextLessonNode(state)
   const previous = lesson.number > 1 ? getLessonMeta(lesson.number - 1) : null
   const following = lesson.number < 42 ? getLessonMeta(lesson.number + 1) : null
 
@@ -91,6 +129,7 @@ export function TutorHome() {
           </Muted>
         ) : null}
         <ul className="space-y-2">
+          <Check done={checks.overview} label="Overview" />
           <Check done={checks.vocab} label="Vocabulary waves" />
           <Check done={checks.grammar} label="Grammar production" />
           <Check done={checks.listening} label="Listening attempted" />
@@ -99,21 +138,12 @@ export function TutorHome() {
       </Card>
 
       <div className="mt-5 flex flex-col gap-3">
-        {due > 0 ? (
+        {continueHref && next ? (
           <Button asChild size="full">
-            <Link href="/session?mode=review">Review due</Link>
-          </Button>
-        ) : (
-          <Card spacing="none" className="text-center">
-            <Muted as="p" className="mb-0">
-              Nothing is due. Continue the theme.
-            </Muted>
-          </Card>
-        )}
-        {next ? (
-          <Button asChild variant="outline" size="full">
-            <Link href={"/session?lesson=" + next.lessonNumber + "&node=" + next.kind}>
-              Continue · {NODE_LABELS[next.kind]}
+            <Link href={continueHref}>
+              <EnterActionLabel>
+                Continue · {NODE_LABELS[next.kind]}
+              </EnterActionLabel>
             </Link>
           </Button>
         ) : (
@@ -121,6 +151,11 @@ export function TutorHome() {
             This theme’s nodes are finished. Open the path for the result.
           </Muted>
         )}
+        {due > 0 ? (
+          <Button asChild variant="outline" size="full">
+            <Link href="/session?mode=review">Review due · {due}</Link>
+          </Button>
+        ) : null}
       </div>
 
       <Overline className="mt-8 mb-3">On the path</Overline>

@@ -7,6 +7,7 @@ export const MODULE_LABELS: Record<1 | 2 | 3, string> = {
 }
 
 export const NODE_ORDER = [
+  "overview",
   "chunks_a",
   "chunks_b",
   "grammar",
@@ -16,6 +17,7 @@ export const NODE_ORDER = [
 ] as const
 
 export const NODE_LABELS: Record<(typeof NODE_ORDER)[number], string> = {
+  overview: "Overview",
   chunks_a: "Chunks A",
   chunks_b: "Chunks B",
   grammar: "Grammar",
@@ -25,12 +27,12 @@ export const NODE_LABELS: Record<(typeof NODE_ORDER)[number], string> = {
 }
 
 export const LESSONS: LessonMeta[] = [
-  { number: 1, module: 1, theme: "Appearance", grammar: "Parecer, verse, parecerse", canDo: "Describe how someone looks and how they seem.", seedStatus: "practiced_earlier" },
-  { number: 2, module: 1, theme: "Housing and moving", grammar: "Quise vs. quería", canDo: "Talk about finding a place and what you wanted.", seedStatus: "practiced_earlier" },
-  { number: 3, module: 1, theme: "Business", grammar: "Verb + infinitive", canDo: "Talk about decisions in your company.", seedStatus: "practiced_earlier" },
-  { number: 4, module: 1, theme: "Dating and relationships", grammar: "Object pronouns", canDo: "Ask someone out and say what you want in a partner.", seedStatus: "in_progress" },
-  { number: 5, module: 1, theme: "Emotions", grammar: "Subjunctive after emotions", canDo: "Say how you feel and what you hope.", seedStatus: "introduced" },
-  { number: 6, module: 1, theme: "Daily life", grammar: "Preterite vs. imperfect", canDo: "Tell what happened and what you used to do.", seedStatus: "practiced_earlier" },
+  { number: 1, module: 1, theme: "Appearance", grammar: "Parecer, verse, parecerse", canDo: "Describe how someone looks and how they seem.", seedStatus: "not_started" },
+  { number: 2, module: 1, theme: "Housing and moving", grammar: "Quise vs. quería", canDo: "Talk about finding a place and what you wanted.", seedStatus: "not_started" },
+  { number: 3, module: 1, theme: "Business", grammar: "Verb + infinitive", canDo: "Talk about decisions in your company.", seedStatus: "not_started" },
+  { number: 4, module: 1, theme: "Dating and relationships", grammar: "Object pronouns", canDo: "Ask someone out and say what you want in a partner.", seedStatus: "not_started" },
+  { number: 5, module: 1, theme: "Emotions", grammar: "Subjunctive after emotions", canDo: "Say how you feel and what you hope.", seedStatus: "not_started" },
+  { number: 6, module: 1, theme: "Daily life", grammar: "Preterite vs. imperfect", canDo: "Tell what happened and what you used to do.", seedStatus: "not_started" },
   { number: 7, module: 1, theme: "Cumulative review", grammar: "Conversation and assessment", canDo: "Hold a conversation with the language from lessons 1–6.", seedStatus: "not_started", assessment: true },
   { number: 8, module: 1, theme: "Travel", grammar: "Narrating experiences", canDo: "Tell a short story about a trip.", seedStatus: "not_started" },
   { number: 9, module: 1, theme: "Food and restaurants", grammar: "Requests and commands", canDo: "Order, ask for something, and handle the bill.", seedStatus: "not_started" },

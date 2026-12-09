@@ -36,9 +36,6 @@ export default function LessonsPage() {
       )}
 
       <div className="mt-6 flex gap-4 text-sm">
-        <Link href="/vocabulary" className="text-secondary underline-offset-2 hover:underline">
-          Vocabulary
-        </Link>
         <Link href="/workbooks" className="text-secondary underline-offset-2 hover:underline">
           Workbooks
         </Link>

@@ -2,10 +2,10 @@
 
 import { Shell } from "./Shell"
 import { useTutor } from "./useTutor"
-import { BANK } from "@/lib/tutor/bank"
 import { resetState } from "@/lib/tutor/store"
 import {
   accomplishedCount,
+  allBankItems,
   recentMisses,
   streak,
   totalMinutes,
@@ -61,7 +61,7 @@ export function ProgressView() {
 
       <Overline className="mt-8 mb-3">Skill map</Overline>
       {levels.map(function (level) {
-        const items = BANK.filter(function (item) {
+        const items = allBankItems(state).filter(function (item) {
           const mastery = state.mastery[item.id]
           return mastery && mastery.level === level
         })

@@ -23,4 +23,6 @@ export interface LessonDef {
   grammarRule: string
   grammar: Pair[]
   talk: TalkTurn[]
+  /** Extra overview bullets (idioms, conjugations, watch-outs). */
+  focusNotes?: string[]
 }

@@ -4,7 +4,7 @@ Personalized Mexican Spanish practice for Michael. Daily study runs on short les
 
 ## What is coursework
 
-- Tutor path: 42 themes with chunk / grammar / listening / conversation nodes
+- Tutor path: 42 themes with overview / chunk / grammar / listening / conversation / recap nodes
 - Review: curated English → Spanish phrases with spaced repetition
 - Dialogues in theme packs are short, purpose-built practice — not imported lesson prose
 
@@ -16,7 +16,7 @@ Keep these on disk for reference or later phrase mining. They are **not** assign
 - `data/extracted/` — JSON from `npm run extract-pdfs`
 - In-app **Archive** (`/archive`) — browse extracts without treating them as the path
 
-Do not delete those source files. Do not import `data/extracted/vocabulary.json` into the review bank without curating phrases first.
+Do not delete those source PDFs. Dictionary auto-extract was removed (parse junk); add phrases only via the curated tutor bank.
 
 ## Setup
 
