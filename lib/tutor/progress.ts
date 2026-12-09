@@ -15,15 +15,13 @@ function addDays(from: Date, days: number): string {
 
 export function seedMastery(now = new Date()): Record<string, MasteryState> {
   const mastery: Record<string, MasteryState> = {}
-  const strongDue = ["vale-la-pena", "darse-cuenta", "aunque-fracase"]
   for (let i = 0; i < BANK.length; i++) {
     const item = BANK[i]
-    const intervalIndex = item.level <= 2 ? 1 : item.level === 3 ? 2 : 3
-    const dueNow = item.level <= 3 || strongDue.indexOf(item.id) !== -1
     mastery[item.id] = {
       level: item.level,
-      intervalIndex,
-      nextReviewAt: dueNow ? now.toISOString() : addDays(now, 7),
+      intervalIndex: Math.min(3, Math.max(1, item.level)),
+      // Fresh installs start with an empty review queue until items are practiced.
+      nextReviewAt: addDays(now, 30),
     }
   }
   return mastery
@@ -31,14 +29,14 @@ export function seedMastery(now = new Date()): Record<string, MasteryState> {
 
 export function initialState(now = new Date()): TutorState {
   return {
-    version: 1,
+    version: 3,
     completedNodes: [],
     attempts: [],
     sessions: [],
     mastery: seedMastery(now),
     accomplished: {},
     weakRecaps: {},
-    unlockedThrough: 4,
+    unlockedThrough: 1,
   }
 }
 
@@ -89,9 +87,23 @@ export function isNodeComplete(state: TutorState, lessonNumber: number, kind: No
   return state.completedNodes.indexOf(nodeId(lessonNumber, kind)) !== -1
 }
 
+export function lessonIsComplete(state: TutorState, lessonNumber: number): boolean {
+  if (state.accomplished[lessonNumber]) return true
+  for (let i = 0; i < NODE_ORDER.length; i++) {
+    if (!isNodeComplete(state, lessonNumber, NODE_ORDER[i])) return false
+  }
+  return true
+}
+
+/** Earliest lesson that still has unfinished nodes (or isn’t marked accomplished). */
+export function currentLessonNumber(state: TutorState): number {
+  for (let number = 1; number <= 42; number++) {
+    if (!lessonIsComplete(state, number)) return number
+  }
+  return 42
+}
+
 export function canOpenLesson(state: TutorState, lessonNumber: number): boolean {
-  const meta = getLessonMeta(lessonNumber)
-  if (meta.seedStatus === "practiced_earlier") return true
   return lessonNumber <= state.unlockedThrough
 }
 
@@ -111,7 +123,7 @@ export function canOpenNode(state: TutorState, lessonNumber: number, kind: NodeK
 }
 
 export function nextLessonNode(state: TutorState): { lessonNumber: number; kind: NodeKind } | null {
-  const lessonNumber = state.unlockedThrough
+  const lessonNumber = currentLessonNumber(state)
   for (let i = 0; i < NODE_ORDER.length; i++) {
     const kind = NODE_ORDER[i]
     if (!isNodeComplete(state, lessonNumber, kind)) {
@@ -152,22 +164,18 @@ export function checklistComplete(state: TutorState, lessonNumber: number): bool
 }
 
 export function displayStatus(state: TutorState, lessonNumber: number): LessonStatus {
-  if (state.accomplished[lessonNumber]) return "accomplished"
+  if (state.accomplished[lessonNumber] || lessonIsComplete(state, lessonNumber)) {
+    return "accomplished"
+  }
   const started = state.completedNodes.some(function (id) {
     return id.indexOf(lessonNumber + ":") === 0
   })
   if (started) return "in_progress"
-  return getLessonMeta(lessonNumber).seedStatus
+  return "not_started"
 }
 
 function nextUnlockTarget(fromLesson: number): number {
-  let next = fromLesson + 1
-  while (next <= 42) {
-    const meta = getLessonMeta(next)
-    if (meta.seedStatus !== "practiced_earlier") return next
-    next += 1
-  }
-  return 42
+  return Math.min(42, fromLesson + 1)
 }
 
 export function completeNode(state: TutorState, id: string, minutes: number, now = new Date()): TutorState {

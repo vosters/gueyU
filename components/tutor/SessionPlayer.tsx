@@ -5,24 +5,29 @@ import { useRouter } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Shell } from "./Shell"
 import { speakSpanish, stopSpeaking } from "./speak"
+import { playGradeSound } from "./sounds"
 import { useTutor } from "./useTutor"
 import { gradeAnswer, gradeChoice } from "@/lib/tutor/grade"
+import { gradeTalkAnswer } from "@/lib/tutor/grade-talk"
 import { getNode } from "@/lib/tutor/nodes"
 import { completeNode, lessonProductionScore, recordAttempt } from "@/lib/tutor/progress"
 import { buildReview } from "@/lib/tutor/review"
 import { getLessonMeta, NODE_LABELS } from "@/lib/tutor/curriculum"
 import type { Exercise, Grade, NodeKind } from "@/lib/tutor/types"
 import { diffAnswer, type DiffPart } from "@/lib/tutor/diff"
+import { correctionTip } from "@/lib/tutor/tips"
 import {
   Alert,
   BackLink,
   Card,
   ProgressBar,
+  EnterActionLabel,
   ShortcutKey,
   choiceShortcutLabel,
 } from "@/components/atoms"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
 import {
   Headline,
   Muted,
@@ -59,6 +64,7 @@ export function SessionPlayer({
   const { state, update } = useTutor()
   const latest = useRef(state)
   const advanceRef = useRef<(() => void) | null>(null)
+  const backRef = useRef<(() => void) | null>(null)
   const choiceSelectRef = useRef<((letterIndex: number) => void) | null>(null)
   useEffect(
     function () {
@@ -71,6 +77,7 @@ export function SessionPlayer({
   const [draft, setDraft] = useState("")
   const [hint, setHint] = useState(false)
   const [grade, setGrade] = useState<Grade | null>(null)
+  const [grading, setGrading] = useState(false)
   const [batchAnswers, setBatchAnswers] = useState<string[]>([])
   const [batchGrades, setBatchGrades] = useState<Grade[] | null>(null)
   const [resultIndex, setResultIndex] = useState(0)
@@ -89,6 +96,13 @@ export function SessionPlayer({
           const tag = target.tagName
           if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return
           if (target.isContentEditable) return
+        }
+
+        if (event.key === "ArrowLeft") {
+          if (!backRef.current) return
+          event.preventDefault()
+          backRef.current()
+          return
         }
 
         const letter = event.key.length === 1 ? event.key.toLowerCase() : ""
@@ -165,6 +179,7 @@ export function SessionPlayer({
 
   if (exercises.length === 0) {
     choiceSelectRef.current = null
+    backRef.current = null
     advanceRef.current = function () {
       router.push("/")
     }
@@ -236,8 +251,31 @@ export function SessionPlayer({
     )
   }
 
-  function checkCurrent(answer: string) {
-    if (!exercise) return
+  async function checkCurrent(answer: string) {
+    if (!exercise || grading) return
+
+    if (exercise.kind === "talk") {
+      setGrading(true)
+      try {
+        const result = await gradeTalkAnswer({
+          prompt: exercise.prompt,
+          answer,
+          rule: exercise.rule,
+          samples: exercise.accept || [],
+        })
+        const capped =
+          hint && result.score > 0.5
+            ? { ...result, score: 0.5, verdict: "partial" as const }
+            : result
+        playGradeSound(capped.verdict)
+        setGrade(capped)
+        saveAttempt(exercise, capped, answer)
+      } finally {
+        setGrading(false)
+      }
+      return
+    }
+
     const result =
       exercise.kind === "recognize" || exercise.kind === "choice"
         ? gradeChoice(answer, exercise.answer || "")
@@ -246,6 +284,7 @@ export function SessionPlayer({
       hint && result.score > 0.5
         ? { ...result, score: 0.5, verdict: "partial" as const }
         : result
+    playGradeSound(capped.verdict)
     setGrade(capped)
     saveAttempt(exercise, capped, answer)
   }
@@ -254,8 +293,42 @@ export function SessionPlayer({
     setDraft("")
     setHint(false)
     setGrade(null)
+    setGrading(false)
     if (index + 1 >= exercises.length) finish()
     else setIndex(index + 1)
+  }
+
+  function goBack() {
+    stopSpeaking()
+    if (summary) return
+    if (batchGrades) {
+      if (resultIndex > 0) setResultIndex(resultIndex - 1)
+      return
+    }
+    if (index > 0) {
+      setGrade(null)
+      setHint(false)
+      if (review && batchAnswers.length > 0) {
+        const restored = batchAnswers[batchAnswers.length - 1] || ""
+        setBatchAnswers(batchAnswers.slice(0, -1))
+        setDraft(restored)
+      } else {
+        setDraft("")
+      }
+      setIndex(index - 1)
+      return
+    }
+    if (grade) {
+      setGrade(null)
+      setHint(false)
+    }
+  }
+
+  function canGoBack() {
+    if (summary) return false
+    if (batchGrades) return resultIndex > 0
+    if (index > 0) return true
+    return Boolean(grade)
   }
 
   function storeBatchAnswer() {
@@ -299,6 +372,7 @@ export function SessionPlayer({
 
   if (summary) {
     choiceSelectRef.current = null
+    backRef.current = null
     advanceRef.current = function () {
       router.push("/")
     }
@@ -324,12 +398,9 @@ export function SessionPlayer({
                 : "70% is the line for accomplished.")
             : ""}
         </Paragraph>
-        <Button asChild size="full" className="relative mt-4 justify-center">
+        <Button asChild size="full" className="mt-4">
           <Link href="/">
-            <ShortcutKey className="absolute left-4 top-1/2 -translate-y-1/2">
-              ↵
-            </ShortcutKey>
-            Back to today
+            <EnterActionLabel>Back to today</EnterActionLabel>
           </Link>
         </Button>
       </Shell>
@@ -338,33 +409,36 @@ export function SessionPlayer({
 
   if (batchGrades && review) {
     choiceSelectRef.current = null
+    const item = exercises[resultIndex]
+    const result = batchGrades[resultIndex]
+    const answer = batchAnswers[resultIndex] || ""
+    backRef.current = canGoBack() ? goBack : null
     advanceRef.current = function () {
       if (resultIndex + 1 >= exercises.length) finish()
       else setResultIndex(resultIndex + 1)
     }
-    const item = exercises[resultIndex]
-    const result = batchGrades[resultIndex]
-    const answer = batchAnswers[resultIndex] || ""
     return (
       <Shell>
         <SessionChrome
           title={title}
           index={resultIndex}
           total={exercises.length}
+          onBack={canGoBack() ? goBack : undefined}
         />
         <FeedbackCard item={item} answer={answer} result={result} />
         <Button
-          className="relative mt-6 justify-center"
+          className="mt-6"
           size="full"
           onClick={function () {
             if (resultIndex + 1 >= exercises.length) finish()
             else setResultIndex(resultIndex + 1)
           }}
         >
-          <ShortcutKey className="absolute left-4 top-1/2 -translate-y-1/2">
-            ↵
-          </ShortcutKey>
-          {resultIndex + 1 >= exercises.length ? "Finish review" : "Next result"}
+          <EnterActionLabel>
+            {resultIndex + 1 >= exercises.length
+              ? "Finish review"
+              : "Next result"}
+          </EnterActionLabel>
         </Button>
       </Shell>
     )
@@ -373,8 +447,11 @@ export function SessionPlayer({
   if (!exercise) {
     choiceSelectRef.current = null
     advanceRef.current = null
+    backRef.current = null
     return null
   }
+
+  backRef.current = canGoBack() ? goBack : null
 
   if (exercise.kind === "listen" || exercise.kind === "note") {
     choiceSelectRef.current = null
@@ -401,17 +478,19 @@ export function SessionPlayer({
 
   return (
     <Shell>
-      <SessionChrome title={title} index={index} total={exercises.length} />
+      <SessionChrome
+        title={title}
+        index={index}
+        total={exercises.length}
+        onBack={canGoBack() ? goBack : undefined}
+      />
       {exercise.kind === "listen" || exercise.kind === "note" ? (
         <Passive exercise={exercise} onNext={goNext} />
       ) : grade && !review ? (
         <div>
           <FeedbackCard item={exercise} answer={draft} result={grade} />
-          <Button className="relative mt-6 justify-center" size="full" onClick={goNext}>
-            <ShortcutKey className="absolute left-4 top-1/2 -translate-y-1/2">
-              ↵
-            </ShortcutKey>
-            Continue
+          <Button className="mt-6" size="full" onClick={goNext}>
+            <EnterActionLabel>Continue</EnterActionLabel>
           </Button>
         </div>
       ) : exercise.kind === "recognize" || exercise.kind === "choice" ? (
@@ -447,7 +526,7 @@ export function SessionPlayer({
             {review
               ? "Translate. No hints unless you ask."
               : exercise.kind === "talk"
-                ? "Answer in Spanish."
+                ? "Answer in Spanish however fits the situation. There isn’t one scripted reply."
                 : exercise.kind === "dictation"
                   ? "Type what you hear."
                   : "Translate into Spanish."}
@@ -456,32 +535,53 @@ export function SessionPlayer({
             {exercise.prompt}
           </Paragraph>
           {exercise.kind === "dictation" ? (
-            <Button
-              variant="link"
-              className="mb-3 h-auto p-0"
-              onClick={function () {
+            <PlayAgainButton
+              className="mb-3"
+              onPlay={function () {
                 speakSpanish(exercise.speak || "")
               }}
-            >
-              Play again
-            </Button>
+            />
           ) : null}
-          <Input
-            value={draft}
-            onChange={function (event) {
-              setDraft(event.target.value)
-            }}
-            onKeyDown={function (event) {
-              if (event.key !== "Enter") return
-              event.preventDefault()
-              if (review) storeBatchAnswer()
-              else checkCurrent(draft)
-            }}
-            placeholder="Spanish"
-            autoComplete="off"
-            autoCorrect="off"
-            spellCheck={false}
-          />
+          {exercise.kind === "talk" ? (
+            <Textarea
+              key={exercise.id}
+              value={draft}
+              onChange={function (event) {
+                setDraft(event.target.value)
+              }}
+              onKeyDown={function (event) {
+                if (event.key !== "Enter" || event.shiftKey) return
+                event.preventDefault()
+                void checkCurrent(draft)
+              }}
+              placeholder="Spanish"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              autoFocus
+              disabled={grading}
+            />
+          ) : (
+            <Input
+              key={exercise.id}
+              value={draft}
+              onChange={function (event) {
+                setDraft(event.target.value)
+              }}
+              onKeyDown={function (event) {
+                if (event.key !== "Enter") return
+                event.preventDefault()
+                if (review) storeBatchAnswer()
+                else void checkCurrent(draft)
+              }}
+              placeholder="Spanish"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              autoFocus
+              disabled={grading}
+            />
+          )}
           {hint && exercise.rule ? (
             <Alert
               className="mt-3"
@@ -490,10 +590,16 @@ export function SessionPlayer({
               description={exercise.rule}
             />
           ) : null}
+          {grading ? (
+            <Muted as="p" className="mt-3 mb-0">
+              Grading your reply…
+            </Muted>
+          ) : null}
           <div className="mt-4 flex gap-2">
             <Button
               variant="outline"
               className="flex-1"
+              disabled={grading}
               onClick={function () {
                 setHint(true)
               }}
@@ -501,19 +607,22 @@ export function SessionPlayer({
               Hint
             </Button>
             <Button
-              className="relative flex-1 justify-center"
+              className="flex-1"
+              disabled={grading}
+              isLoading={grading}
+              loadingText="Grading"
               onClick={function () {
-                review ? storeBatchAnswer() : checkCurrent(draft)
+                if (review) storeBatchAnswer()
+                else void checkCurrent(draft)
               }}
             >
-              <ShortcutKey className="absolute left-3 top-1/2 -translate-y-1/2" size="sm">
-                ↵
-              </ShortcutKey>
-              {review
-                ? index + 1 >= exercises.length
-                  ? "Submit batch"
-                  : "Next"
-                : "Check"}
+              <EnterActionLabel size="sm">
+                {review
+                  ? index + 1 >= exercises.length
+                    ? "Submit batch"
+                    : "Next"
+                  : "Check"}
+              </EnterActionLabel>
             </Button>
           </div>
         </Card>
@@ -526,13 +635,27 @@ function SessionChrome({
   title,
   index,
   total,
+  onBack,
 }: {
   title: string
   index: number
   total: number
+  onBack?: () => void
 }) {
   return (
     <div className="mb-5">
+      {onBack ? (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="mb-3 h-8 gap-2 px-2 text-muted-foreground"
+          onClick={onBack}
+        >
+          <ShortcutKey size="sm">←</ShortcutKey>
+          Back
+        </Button>
+      ) : null}
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <Overline className="mb-0">{title}</Overline>
         <Muted as="span">
@@ -570,23 +693,61 @@ function Passive({
           </Paragraph>
         </div>
       ) : (
-        <Button
-          variant="link"
-          className="h-auto p-0"
-          onClick={function () {
+        <PlayAgainButton
+          onPlay={function () {
             speakSpanish(exercise.speak || exercise.spanish || "")
           }}
-        >
-          Play again
-        </Button>
+        />
       )}
-      <Button className="relative mt-6 justify-center" size="full" onClick={onNext}>
-        <ShortcutKey className="absolute left-4 top-1/2 -translate-y-1/2">
-          ↵
-        </ShortcutKey>
-        Continue
+      <Button className="mt-6" size="full" onClick={onNext}>
+        <EnterActionLabel>Continue</EnterActionLabel>
       </Button>
     </Card>
+  )
+}
+
+function PlayAgainButton({
+  onPlay,
+  className,
+  label = "Play again",
+}: {
+  onPlay: () => void
+  className?: string
+  label?: string
+}) {
+  const onPlayRef = useRef(onPlay)
+  onPlayRef.current = onPlay
+
+  useEffect(
+    function () {
+      function onKeyDown(event: KeyboardEvent) {
+        if (event.repeat) return
+        if (event.metaKey || event.ctrlKey || event.altKey) return
+        const isP =
+          event.code === "KeyP" ||
+          (event.key.length === 1 && event.key.toLowerCase() === "p")
+        if (!isP) return
+        event.preventDefault()
+        event.stopPropagation()
+        onPlayRef.current()
+      }
+      window.addEventListener("keydown", onKeyDown, true)
+      return function () {
+        window.removeEventListener("keydown", onKeyDown, true)
+      }
+    },
+    []
+  )
+
+  return (
+    <Button
+      variant="link"
+      className={cn("h-auto gap-2 p-0", className)}
+      onClick={onPlay}
+    >
+      <ShortcutKey size="sm">P</ShortcutKey>
+      {label}
+    </Button>
   )
 }
 
@@ -628,9 +789,17 @@ function FeedbackCard({
   result: Grade
 }) {
   const correct = result.verdict === "correct"
-  const parts = correct
-    ? null
-    : diffAnswer(answer || "", result.expected)
+  const openTalk = item.kind === "talk" || result.source === "ai"
+  const parts =
+    correct || openTalk ? null : diffAnswer(answer || "", result.expected)
+  const tip = openTalk
+    ? result.tip ||
+      (correct
+        ? null
+        : correctionTip(answer || "", result.expected, item.rule))
+    : correct
+      ? null
+      : correctionTip(answer || "", result.expected, item.rule)
 
   return (
     <div className="space-y-4">
@@ -650,9 +819,11 @@ function FeedbackCard({
               </Paragraph>
             )}
           </div>
-          {!correct ? (
+          {!correct && result.expected ? (
             <div className="border-t border-border pt-4">
-              <Overline className="mb-2">Correction</Overline>
+              <Overline className="mb-2">
+                {openTalk ? "One natural version" : "Correction"}
+              </Overline>
               {parts ? (
                 <DiffText parts={parts.expected} mode="expected" />
               ) : (
@@ -660,26 +831,25 @@ function FeedbackCard({
                   {result.expected}
                 </Paragraph>
               )}
-              {item.rule ? (
-                <Paragraph size="small" className="mt-3 mb-0">
-                  {item.rule}
-                </Paragraph>
-              ) : null}
             </div>
           ) : null}
           {item.speak ? (
-            <Button
-              variant="link"
-              className="h-auto p-0"
-              onClick={function () {
+            <PlayAgainButton
+              label="Hear it"
+              onPlay={function () {
                 speakSpanish(result.expected)
               }}
-            >
-              Hear it
-            </Button>
+            />
           ) : null}
         </div>
       </Card>
+      {tip ? (
+        <Alert
+          variant="info"
+          title={openTalk ? "Feedback" : "Why"}
+          description={tip}
+        />
+      ) : null}
       {result.verdict === "partial" ? (
         <StatusText type="warning">Partial credit · 0.5</StatusText>
       ) : null}

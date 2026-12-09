@@ -23,6 +23,8 @@ import { Button } from "@/components/ui/button"
 import { Headline, Paragraph, Muted } from "@/components/ui/typography"
 ```
 
-Use `ShortcutKey` for Typeform-style hints (`A`/`B` on choices, `↵` on Continue). Wire the real key handlers in the screen — the badge is visual only.
+Use `ShortcutKey` for choice letters (`A`/`B`), replay (`P`), and back (`←`). Pass `bordered={false}` for a borderless glyph (used by `EnterActionLabel` for `↵` on Continue/Check). Wire the real key handlers in the screen — the badge is visual only.
+
+Theme uses `next-themes` like Matinee (`attribute="class"`, `defaultTheme="system"`, `enableSystem`). Toggle with `ThemeToggle` (Light / Dark / System) in the shell footer.
 
 Do not hand-roll `bg-red-50` boxes, raw `h1` styles, or one-off `hover:bg-gray-50` cards.

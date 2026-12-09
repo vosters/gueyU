@@ -15,9 +15,21 @@ export const MODULE_1: Record<number, LessonDef> = {
       { es: "Te ves cansado.", en: "You look tired.", rule: "Verse: appearance." },
       { es: "Pareces más joven.", en: "You seem younger.", rule: "Parecer: impression." },
       { es: "Te pareces a tu mamá.", en: "You look like your mom.", rule: "Parecerse a." },
-      { es: "Me veo distinto con barba.", en: "I look different with a beard." },
-      { es: "Parece que va a llover.", en: "It looks like it's going to rain." },
-      { es: "No te pareces nada a tu hermano.", en: "You don't look anything like your brother." },
+      {
+        es: "Me veo distinto con barba.",
+        en: "I look different with a beard.",
+        rule: "After con, Spanish often skips the article for looks/features: con barba, con gafas, con pelo corto. Use una barba only if you mean one specific beard.",
+      },
+      {
+        es: "Parece que va a llover.",
+        en: "It looks like it's going to rain.",
+        rule: "Parece que + clause for “it seems that…”.",
+      },
+      {
+        es: "No te pareces nada a tu hermano.",
+        en: "You don't look anything like your brother.",
+        rule: "Parecerse a + person. Nada intensifies the contrast.",
+      },
     ],
     grammar: [
       { es: "Te ves bien hoy.", en: "You look good today." },

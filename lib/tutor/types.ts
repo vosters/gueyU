@@ -59,6 +59,10 @@ export interface Grade {
   verdict: Verdict
   score: number
   expected: string
+  /** Learner-facing explanation (especially for open talk turns). */
+  tip?: string
+  /** local = phrase match; ai = open conversation grading */
+  source?: "local" | "ai"
 }
 
 export interface BankItem {

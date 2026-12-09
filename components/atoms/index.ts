@@ -4,4 +4,10 @@ export { ProgressBar } from "./ProgressBar"
 export { Alert } from "./Alert"
 export { LinkCard } from "./LinkCard"
 export { StatCard } from "./StatCard"
-export { ShortcutKey, choiceShortcutLabel } from "./ShortcutKey"
+export {
+  ShortcutKey,
+  EnterActionLabel,
+  choiceShortcutLabel,
+} from "./ShortcutKey"
+export { SegmentedControl } from "./SegmentedControl"
+export { ThemeToggle } from "./ThemeToggle"

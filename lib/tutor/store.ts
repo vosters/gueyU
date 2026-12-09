@@ -1,18 +1,32 @@
 import { initialState } from "./progress"
 import type { TutorState } from "./types"
 
-const KEY = "spanish-tutor-v1"
+const KEY = "guey-tutor-v3"
+const LEGACY_KEYS = ["spanish-tutor-v1", "guey-tutor-v1", "guey-tutor-v2"]
 
 export function loadState(): TutorState {
   if (typeof window === "undefined") return initialState()
   const raw = window.localStorage.getItem(KEY)
-  if (!raw) return initialState()
+  if (!raw) {
+    for (let i = 0; i < LEGACY_KEYS.length; i++) {
+      window.localStorage.removeItem(LEGACY_KEYS[i])
+    }
+    const fresh = initialState()
+    saveState(fresh)
+    return fresh
+  }
   try {
     const parsed = JSON.parse(raw) as TutorState
-    if (!parsed || parsed.version !== 1 || !parsed.mastery) return initialState()
+    if (!parsed || parsed.version !== 3 || !parsed.mastery) {
+      const fresh = initialState()
+      saveState(fresh)
+      return fresh
+    }
     return parsed
   } catch {
-    return initialState()
+    const fresh = initialState()
+    saveState(fresh)
+    return fresh
   }
 }
 
