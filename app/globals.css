@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Duolingo-inspired: bright lime, sky blue, streak gold */
+  --background: 0 0% 97%;
+  --foreground: 0 0% 24%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 24%;
+  --primary: 89 98% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 199 92% 54%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 45%;
+  --accent: 46 100% 50%;
+  --accent-foreground: 0 0% 20%;
+  --destructive: 0 100% 65%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 89 98% 40%;
+  --warning: 46 100% 45%;
+  --border: 0 0% 88%;
+  --input: 0 0% 88%;
+  --ring: 89 98% 40%;
+  --surface-hover: 0 0% 94%;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: 0 0% 10%;
+  --foreground: 0 0% 96%;
+  --card: 0 0% 14%;
+  --card-foreground: 0 0% 96%;
+  --primary: 89 90% 48%;
+  --primary-foreground: 0 0% 10%;
+  --secondary: 199 92% 58%;
+  --secondary-foreground: 0 0% 10%;
+  --muted: 0 0% 18%;
+  --muted-foreground: 0 0% 68%;
+  --accent: 46 100% 52%;
+  --accent-foreground: 0 0% 10%;
+  --destructive: 0 90% 62%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 89 90% 48%;
+  --warning: 46 100% 52%;
+  --border: 0 0% 24%;
+  --input: 0 0% 24%;
+  --ring: 89 90% 48%;
+  --surface-hover: 0 0% 18%;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 100% -20%, hsl(89 80% 88% / 0.7), transparent),
+      radial-gradient(ellipse 60% 40% at 0% 100%, hsl(199 80% 90% / 0.55), transparent);
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 100% -20%, hsl(89 50% 20% / 0.45), transparent),
+      radial-gradient(ellipse 60% 40% at 0% 100%, hsl(199 40% 18% / 0.4), transparent);
+  }
+}
+
+@layer components {
+  .btn-tutor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 150ms, background-color 150ms, border-color 150ms;
+  }
+
+  .btn-tutor:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
+  }
+
+  .btn-tutor:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .btn-tutor-primary {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .btn-tutor-primary:hover {
+    background: hsl(var(--primary) / 0.9);
+  }
+
+  .btn-tutor-secondary {
+    background: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+  }
+
+  .btn-tutor-secondary:hover {
+    background: hsl(var(--secondary) / 0.9);
+  }
+
+  .btn-tutor-outline {
+    border: 1px solid hsl(var(--input));
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+  }
+
+  .btn-tutor-outline:hover {
+    background: hsl(var(--surface-hover));
+  }
+
+  .btn-tutor-ghost {
+    background: transparent;
+    color: hsl(var(--foreground));
+  }
+
+  .btn-tutor-ghost:hover {
+    background: hsl(var(--surface-hover));
+  }
+}

@@ -1,0 +1,171 @@
+"use client"
+
+import Link from "next/link"
+import { Shell } from "./Shell"
+import { useTutor } from "./useTutor"
+import { getLessonMeta, NODE_LABELS } from "@/lib/tutor/curriculum"
+import {
+  accomplishedCount,
+  displayStatus,
+  dueBankItems,
+  lessonChecklist,
+  lessonProductionScore,
+  mexicoCityDay,
+  minutesOnDay,
+  nextLessonNode,
+  streak,
+} from "@/lib/tutor/progress"
+import { Card, LinkCard, ProgressBar, StatCard } from "@/components/atoms"
+import { Button } from "@/components/ui/button"
+import {
+  Headline,
+  Muted,
+  Overline,
+  Paragraph,
+  Subtle,
+} from "@/components/ui/typography"
+
+const STATUS_LABEL: Record<string, string> = {
+  not_started: "Not started",
+  introduced: "Introduced",
+  in_progress: "In progress",
+  practiced_earlier: "Practiced earlier",
+  accomplished: "Accomplished",
+}
+
+export function TutorHome() {
+  const { state } = useTutor()
+  if (!state) {
+    return (
+      <Shell>
+        <Muted>Loading your progress…</Muted>
+      </Shell>
+    )
+  }
+
+  const today = mexicoCityDay(new Date())
+  const minutes = minutesOnDay(state, today)
+  const due = dueBankItems(state).length
+  const lesson = getLessonMeta(state.unlockedThrough)
+  const status = displayStatus(state, lesson.number)
+  const checks = lessonChecklist(state, lesson.number)
+  const score = lessonProductionScore(state, lesson.number)
+  const next = nextLessonNode(state)
+  const previous = lesson.number > 1 ? getLessonMeta(lesson.number - 1) : null
+  const following = lesson.number < 42 ? getLessonMeta(lesson.number + 1) : null
+
+  return (
+    <Shell>
+      <Subtle>Michael · Mexico City</Subtle>
+      <Headline level={1} className="mt-1 mb-0">
+        Today
+      </Headline>
+      <Paragraph size="small" className="mt-2 mb-0">
+        Informal level: A2+ approaching B1. Listening is the weak skill.{" "}
+        {accomplishedCount(state)} themes accomplished in the app.
+      </Paragraph>
+
+      <div className="mt-5 grid grid-cols-3 gap-3">
+        <StatCard label="Streak" value={String(streak(state))} detail="days" />
+        <StatCard label="Today" value={String(minutes)} detail="of 60 min" />
+        <StatCard label="Due" value={String(due)} detail="to review" />
+      </div>
+      <ProgressBar
+        className="mt-3"
+        value={(minutes / 60) * 100}
+        size="sm"
+        variant="accent"
+        aria-label="Minutes toward the daily target"
+      />
+
+      <Card
+        className="mt-6"
+        spacing="none"
+        title={`${lesson.number}. ${lesson.theme}`}
+        titleRight={STATUS_LABEL[status]}
+        description={lesson.canDo}
+      >
+        {score !== null ? (
+          <Muted as="p" className="mb-3">
+            Production {Math.round(score * 100)}%
+          </Muted>
+        ) : null}
+        <ul className="space-y-2">
+          <Check done={checks.vocab} label="Vocabulary waves" />
+          <Check done={checks.grammar} label="Grammar production" />
+          <Check done={checks.listening} label="Listening attempted" />
+          <Check done={checks.conversation} label="Conversation" />
+        </ul>
+      </Card>
+
+      <div className="mt-5 flex flex-col gap-3">
+        {due > 0 ? (
+          <Button asChild size="full">
+            <Link href="/session?mode=review">Review due</Link>
+          </Button>
+        ) : (
+          <Card spacing="none" className="text-center">
+            <Muted as="p" className="mb-0">
+              Nothing is due. Continue the theme.
+            </Muted>
+          </Card>
+        )}
+        {next ? (
+          <Button asChild variant="outline" size="full">
+            <Link href={"/session?lesson=" + next.lessonNumber + "&node=" + next.kind}>
+              Continue · {NODE_LABELS[next.kind]}
+            </Link>
+          </Button>
+        ) : (
+          <Muted as="p" className="text-center">
+            This theme’s nodes are finished. Open the path for the result.
+          </Muted>
+        )}
+      </div>
+
+      <Overline className="mt-8 mb-3">On the path</Overline>
+      <div className="space-y-3">
+        {previous ? (
+          <LinkCard
+            href={"/curriculum#" + previous.number}
+            title={`${previous.number}. ${previous.theme}`}
+            description="Previous"
+          />
+        ) : null}
+        <LinkCard
+          href={"/curriculum#" + lesson.number}
+          title={`${lesson.number}. ${lesson.theme}`}
+          description="Now"
+          className="border-primary/40"
+        />
+        {following ? (
+          <LinkCard
+            href={"/curriculum#" + following.number}
+            title={`${following.number}. ${following.theme}`}
+            description="Next"
+          />
+        ) : null}
+      </div>
+    </Shell>
+  )
+}
+
+function Check({ done, label }: { done: boolean; label: string }) {
+  return (
+    <li className="flex items-center gap-2 text-sm">
+      <span
+        className={
+          done
+            ? "inline-flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground"
+            : "inline-flex h-5 w-5 rounded-full border border-border"
+        }
+        aria-hidden
+      >
+        {done ? "✓" : ""}
+      </span>
+      <span className={done ? "text-foreground" : "text-muted-foreground"}>
+        {label}
+      </span>
+    </li>
+  )
+}

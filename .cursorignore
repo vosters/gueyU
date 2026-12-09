@@ -1,0 +1,4 @@
+# Environment / secrets — never index or send to the model
+.env
+.env.*
+!.env.example

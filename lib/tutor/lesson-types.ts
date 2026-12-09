@@ -1,0 +1,26 @@
+export interface Pair {
+  es: string
+  en: string
+  rule?: string
+}
+
+export interface TalkTurn {
+  prompt: string
+  accept: string[]
+  rule?: string
+}
+
+export interface LessonDef {
+  dialogue: string
+  dialogueEn: string
+  gist: string
+  gistAnswer: string
+  gistChoices: string[]
+  detail: string
+  detailAnswer: string
+  detailChoices: string[]
+  pairs: Pair[]
+  grammarRule: string
+  grammar: Pair[]
+  talk: TalkTurn[]
+}
