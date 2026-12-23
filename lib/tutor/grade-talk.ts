@@ -30,6 +30,7 @@ export async function gradeTalkAnswer(input: {
       expected: data.expected || samples[0] || "",
       english: data.english,
       tip: data.tip,
+      mistakes: Array.isArray(data.mistakes) ? data.mistakes : undefined,
       source: "ai",
     }
   } catch {

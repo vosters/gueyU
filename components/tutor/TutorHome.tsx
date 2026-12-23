@@ -7,11 +7,12 @@ import { useEffect } from "react"
 import { Shell } from "./Shell"
 import { useTutor } from "./useTutor"
 import { getLessonMeta, NODE_LABELS } from "@/lib/tutor/curriculum"
+import { reviewConceptCount } from "@/lib/tutor/review"
+import { TodaysMastery } from "./TodaysMastery"
 import {
   accomplishedCount,
   currentLessonNumber,
   displayStatus,
-  dueBankItems,
   lessonChecklist,
   lessonProductionScore,
   mexicoCityDay,
@@ -83,7 +84,7 @@ export function TutorHome() {
 
   const today = mexicoCityDay(new Date())
   const minutes = minutesOnDay(state, today)
-  const due = dueBankItems(state).length
+  const due = reviewConceptCount(state)
   const lesson = getLessonMeta(currentLessonNumber(state))
   const status = displayStatus(state, lesson.number)
   const checks = lessonChecklist(state, lesson.number)
@@ -159,6 +160,8 @@ export function TutorHome() {
           </Button>
         ) : null}
       </div>
+
+      <TodaysMastery state={state} />
 
       <Headline level={2} className="mt-8 mb-3 text-xl">
         On the path

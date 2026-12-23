@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Shell } from "./Shell"
 import { speakSpanish, stopSpeaking } from "./speak"
-import { playGradeSound } from "./sounds"
+import { playCelebrationSound, playGradeSound } from "./sounds"
+import { lessonStepsDone, SessionCelebration } from "./SessionCelebration"
 import { useTutor } from "./useTutor"
 import { gradeAnswer, gradeChoice } from "@/lib/tutor/grade"
 import { gradeTalkAnswer } from "@/lib/tutor/grade-talk"
@@ -17,9 +18,13 @@ import {
   recordAttempt,
 } from "@/lib/tutor/progress"
 import { buildReview } from "@/lib/tutor/review"
+import { introduceConcepts } from "@/lib/tutor/concept-mastery"
+import { getConcept } from "@/lib/tutor/concepts"
+import { TodaysMastery } from "./TodaysMastery"
 import { getLessonMeta, NODE_LABELS } from "@/lib/tutor/curriculum"
-import type { Exercise, Grade, NodeKind } from "@/lib/tutor/types"
+import type { ConceptStatus, Exercise, Grade, NodeKind } from "@/lib/tutor/types"
 import { OverviewLesson } from "./OverviewLesson"
+import { ListeningExercise, ListeningFeedbackTranscript } from "./ListeningExercise"
 import { diffAnswer, type DiffPart } from "@/lib/tutor/diff"
 import { correctionTip } from "@/lib/tutor/tips"
 import {
@@ -61,10 +66,14 @@ export function SessionPlayer({
   mode,
   lessonNumber,
   nodeKind,
+  concept,
+  status,
 }: {
   mode: "review" | "lesson"
   lessonNumber?: number
   nodeKind?: NodeKind
+  concept?: string | null
+  status?: ConceptStatus | null
 }) {
   const router = useRouter()
   const { state, update } = useTutor()
@@ -83,12 +92,15 @@ export function SessionPlayer({
   const [index, setIndex] = useState(0)
   const [draft, setDraft] = useState("")
   const [hint, setHint] = useState(false)
+  const [showConcepts, setShowConcepts] = useState(false)
   const [grade, setGrade] = useState<Grade | null>(null)
   const [grading, setGrading] = useState(false)
   const [batchAnswers, setBatchAnswers] = useState<string[]>([])
+  const [batchHints, setBatchHints] = useState<boolean[]>([])
   const [batchGrades, setBatchGrades] = useState<Grade[] | null>(null)
   const [resultIndex, setResultIndex] = useState(0)
   const [summary, setSummary] = useState(false)
+  const [previousLessonSteps, setPreviousLessonSteps] = useState(0)
   const [startedAt] = useState(function () {
     return Date.now()
   })
@@ -141,14 +153,23 @@ export function SessionPlayer({
     []
   )
 
+  const reviewQueue = useRef<Exercise[] | null>(null)
+  const reviewKey = useRef("")
   const exercises = useMemo(
     function () {
       if (!state) return []
-      if (mode === "review") return buildReview(state)
+      if (mode === "review") {
+        const key = (concept || "") + "|" + (status || "")
+        if (!reviewQueue.current || reviewKey.current !== key) {
+          reviewQueue.current = buildReview(state, 8, { concept, status })
+          reviewKey.current = key
+        }
+        return reviewQueue.current
+      }
       if (!lessonNumber || !nodeKind) return []
       return getNode(lessonNumber, nodeKind).exercises
     },
-    [state, mode, lessonNumber, nodeKind]
+    [state, mode, lessonNumber, nodeKind, concept, status]
   )
 
   const exercise = exercises[index]
@@ -168,6 +189,7 @@ export function SessionPlayer({
       if (!exercise) return
       if (
         exercise.speak &&
+        !exercise.listening &&
         (exercise.kind === "listen" ||
           exercise.kind === "dictation" ||
           exercise.kind === "choice")
@@ -210,9 +232,14 @@ export function SessionPlayer({
     )
   }
 
+  const focus = concept ? getConcept(concept) : undefined
   const title =
     mode === "review"
-      ? "Review"
+      ? focus
+        ? "Review · " + focus.label
+        : status
+          ? "Review · " + status
+          : "Review"
       : getLessonMeta(lessonNumber || 1).theme +
         " · " +
         NODE_LABELS[nodeKind || "overview"]
@@ -234,7 +261,11 @@ export function SessionPlayer({
     if (!current) return
     const nodeId =
       mode === "review" ? "review" : (lessonNumber || 0) + ":" + nodeKind
+    if (mode === "lesson" && lessonNumber) {
+      setPreviousLessonSteps(lessonStepsDone(current, lessonNumber))
+    }
     commit(completeNode(current, nodeId, minutesSpent()))
+    playCelebrationSound()
     setSummary(true)
   }
 
@@ -258,6 +289,9 @@ export function SessionPlayer({
         verdict: result.verdict,
         score: result.score,
         bankId: item.bankId,
+        conceptIds: item.conceptIds,
+        exerciseKind: item.kind,
+        hinted: hint,
         countsTowardScore: counts,
       })
     )
@@ -284,7 +318,9 @@ export function SessionPlayer({
         const captured = maybeCaptureTalkGrade(
           current,
           capped,
-          exercise.rule
+          exercise.rule,
+          new Date(),
+          exercise.conceptIds
         )
         commit(
           recordAttempt(captured.state, {
@@ -299,6 +335,9 @@ export function SessionPlayer({
             verdict: captured.grade.verdict,
             score: captured.grade.score,
             bankId: captured.bankId,
+            conceptIds: exercise.conceptIds,
+            exerciseKind: exercise.kind,
+            hinted: hint,
             countsTowardScore: true,
           })
         )
@@ -324,8 +363,18 @@ export function SessionPlayer({
   }
 
   function goNext() {
+    if (exercise && (exercise.kind === "listen" || exercise.kind === "note") && exercise.conceptIds) {
+      const current = latest.current
+      if (current) {
+        const conceptMastery = introduceConcepts(current.conceptMastery || {}, exercise.conceptIds)
+        if (conceptMastery !== current.conceptMastery) {
+          commit({ ...current, conceptMastery })
+        }
+      }
+    }
     setDraft("")
     setHint(false)
+    setShowConcepts(false)
     setGrade(null)
     setGrading(false)
     if (index + 1 >= exercises.length) finish()
@@ -339,13 +388,25 @@ export function SessionPlayer({
       if (resultIndex > 0) setResultIndex(resultIndex - 1)
       return
     }
+    if (index === 0 && !grade) {
+      if (mode === "review") {
+        router.push("/")
+      } else if (lessonNumber) {
+        router.push("/curriculum#" + lessonNumber)
+      } else {
+        router.push("/curriculum")
+      }
+      return
+    }
     if (index > 0) {
       setGrade(null)
       setHint(false)
+      setShowConcepts(false)
       if (review && batchAnswers.length > 0) {
         const restored = batchAnswers[batchAnswers.length - 1] || ""
-        setBatchAnswers(batchAnswers.slice(0, -1))
-        setDraft(restored)
+          setBatchAnswers(batchAnswers.slice(0, -1))
+          setBatchHints(batchHints.slice(0, -1))
+          setDraft(restored)
       } else {
         setDraft("")
       }
@@ -361,17 +422,22 @@ export function SessionPlayer({
   function canGoBack() {
     if (summary) return false
     if (batchGrades) return resultIndex > 0
-    if (index > 0) return true
-    return Boolean(grade)
+    return true
   }
 
   function storeBatchAnswer() {
     const next = batchAnswers.concat([draft])
+    const hints = batchHints.concat([hint])
+    setBatchHints(hints)
     setDraft("")
     setHint(false)
     if (index + 1 >= exercises.length) {
       const grades = exercises.map(function (item, itemIndex) {
-        return gradeAnswer(next[itemIndex] || "", item.accept || [])
+        const graded = gradeAnswer(next[itemIndex] || "", item.accept || [])
+        if (hints[itemIndex] && graded.score > 0.5) {
+          return { ...graded, score: 0.5, verdict: "partial" as const }
+        }
+        return graded
       })
       let current = latest.current
       if (current) {
@@ -390,6 +456,9 @@ export function SessionPlayer({
             verdict: result.verdict,
             score: result.score,
             bankId: item.bankId,
+            conceptIds: item.conceptIds,
+            exerciseKind: item.kind,
+            hinted: hints[itemIndex],
             countsTowardScore: false,
           })
         }
@@ -418,23 +487,28 @@ export function SessionPlayer({
     const passed = score !== null && score >= 0.7
     return (
       <Shell>
-        <Muted as="p" className="mb-0 font-medium">
+        <Muted as="p" className="mb-3 font-medium">
           {title}
         </Muted>
-        <Headline level={1} className="mt-1 mb-0">
-          Saved
-        </Headline>
-        <Paragraph className="mt-3">
-          {minutesSpent()} minutes recorded.
-          {nodeKind === "recap" && score !== null
-            ? " Theme production is " +
-              Math.round(score * 100) +
-              "%. " +
-              (passed
-                ? "That clears 70%."
-                : "70% is the line for accomplished.")
-            : ""}
-        </Paragraph>
+        {latest.current ? (
+          <SessionCelebration
+            state={latest.current}
+            minutes={minutesSpent()}
+            lessonNumber={mode === "lesson" ? lessonNumber || null : null}
+            previousLessonSteps={previousLessonSteps}
+            detail={
+              nodeKind === "recap" && score !== null
+                ? "Theme production is " +
+                  Math.round(score * 100) +
+                  "%. " +
+                  (passed
+                    ? "That clears 70%."
+                    : "70% is the line for accomplished.")
+                : undefined
+            }
+          />
+        ) : null}
+        {latest.current ? <TodaysMastery state={latest.current} /> : null}
         <Button asChild size="full" className="mt-4">
           <Link href="/">
             <EnterActionLabel>Back to today</EnterActionLabel>
@@ -517,7 +591,9 @@ export function SessionPlayer({
     hintRef.current = grading
       ? null
       : function () {
-          setHint(true)
+          setHint(function (open) {
+            return !open
+          })
         }
     advanceRef.current = function () {
       if (review) storeBatchAnswer()
@@ -534,7 +610,33 @@ export function SessionPlayer({
         index={index}
         total={exercises.length}
       />
-      {exercise.kind === "listen" || exercise.kind === "note" ? (
+      {exercise.listening && !(grade && !review) ? (
+        <ListeningExercise
+          exercise={exercise}
+          draft={draft}
+          onDraft={setDraft}
+          onChoose={function (choice) {
+            setDraft(choice)
+            void checkCurrent(choice)
+          }}
+          onCheck={function () {
+            void checkCurrent(draft)
+          }}
+          onContinue={goNext}
+          onBack={stepBack}
+          onHint={function () {
+            setHint(function (open) {
+              return !open
+            })
+          }}
+          hint={hint}
+          grading={grading}
+        >
+          {hint && exercise.rule ? (
+            <Alert className="mt-3" variant="info" title="Hint" description={exercise.rule} />
+          ) : null}
+        </ListeningExercise>
+      ) : exercise.kind === "listen" || exercise.kind === "note" ? (
         <Passive
           exercise={exercise}
           onNext={goNext}
@@ -577,19 +679,73 @@ export function SessionPlayer({
           <StepBackButton onBack={stepBack} />
         </Card>
       ) : (
-        <Card spacing="none">
-          <Muted as="p" className="mb-2">
-            {review
-              ? "Translate. No hints unless you ask."
-              : exercise.kind === "talk"
-                ? "Answer in Spanish however fits the situation. There isn’t one scripted reply."
-                : exercise.kind === "dictation"
-                  ? "Type what you hear."
-                  : "Translate into Spanish."}
-          </Muted>
-          <Paragraph size="large" className="mb-4 font-medium text-foreground">
-            {exercise.prompt}
-          </Paragraph>
+        <Card
+          spacing="none"
+          className={
+            !review && nodeKind === "grammar"
+              ? "overflow-hidden p-0 md:p-0"
+              : undefined
+          }
+        >
+          {!review && nodeKind === "grammar" ? (
+            <div className="mb-4 border-b border-border px-5 py-4">
+              <div className="mb-1 flex items-center justify-between gap-3">
+                <Muted as="p" className="mb-0">
+                  Translate into Spanish.
+                </Muted>
+                {exercise.conceptIds && exercise.conceptIds.length > 0 ? (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-7 shrink-0 px-2 text-xs text-muted-foreground"
+                    aria-expanded={showConcepts}
+                    onClick={function () {
+                      setShowConcepts(!showConcepts)
+                    }}
+                  >
+                    {showConcepts ? "Hide concept" : "See concept"}
+                  </Button>
+                ) : null}
+              </div>
+              <Headline level={2} className="mb-0 text-2xl">
+                {exercise.prompt}
+              </Headline>
+              {showConcepts && exercise.conceptIds && exercise.conceptIds.length > 0 ? (
+                <ul className="mt-2 flex flex-wrap gap-2" aria-label="Concepts in this drill">
+                  {exercise.conceptIds.map(function (id) {
+                    const concept = getConcept(id)
+                    if (!concept) return null
+                    return (
+                      <li key={id}>
+                        <Link
+                          href={"/concepts/" + concept.id}
+                          className="inline-flex min-h-8 items-center rounded-full border border-border bg-card px-2.5 text-sm font-medium text-foreground hover:bg-[hsl(var(--surface-hover))]"
+                        >
+                          {concept.label}
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ul>
+              ) : null}
+            </div>
+          ) : (
+            <>
+              <Muted as="p" className="mb-2">
+                {review
+                  ? "Translate. No hints unless you ask."
+                  : exercise.kind === "talk"
+                    ? "Answer in Spanish however fits the situation. There isn’t one scripted reply."
+                    : exercise.kind === "dictation"
+                      ? "Type what you hear."
+                      : "Translate into Spanish."}
+              </Muted>
+              <Paragraph size="large" className="mb-4 font-medium text-foreground">
+                {exercise.prompt}
+              </Paragraph>
+            </>
+          )}
+          <div className={!review && nodeKind === "grammar" ? "px-5 pb-4" : undefined}>
           {exercise.kind === "dictation" ? (
             <PlayAgainButton
               className="mb-3"
@@ -658,8 +814,11 @@ export function SessionPlayer({
               variant="outline"
               className="flex-1 gap-2"
               disabled={grading}
+              aria-expanded={hint}
               onClick={function () {
-                setHint(true)
+                setHint(function (open) {
+                  return !open
+                })
               }}
             >
               <ShortcutKey size="sm">H</ShortcutKey>
@@ -685,6 +844,7 @@ export function SessionPlayer({
             </Button>
           </div>
           <StepBackButton onBack={stepBack} />
+          </div>
         </Card>
       )}
     </Shell>
@@ -868,8 +1028,7 @@ function FeedbackCard({
 }) {
   const correct = result.verdict === "correct"
   const openTalk = item.kind === "talk" || result.source === "ai"
-  const parts =
-    correct || openTalk ? null : diffAnswer(answer || "", result.expected)
+  const parts = correct && !openTalk ? null : diffAnswer(answer || "", result.expected)
   const tip = openTalk
     ? result.tip ||
       (correct
@@ -897,10 +1056,10 @@ function FeedbackCard({
               </Paragraph>
             )}
           </div>
-          {!correct && result.expected ? (
+          {(openTalk || !correct) && result.expected ? (
             <div className="border-t border-border pt-4">
               <Overline className="mb-2">
-                {openTalk ? "One natural version" : "Correction"}
+                {openTalk ? "Your sentence, corrected" : "Correction"}
               </Overline>
               {parts ? (
                 <DiffText parts={parts.expected} mode="expected" />
@@ -909,9 +1068,17 @@ function FeedbackCard({
                   {result.expected}
                 </Paragraph>
               )}
+              {openTalk && result.english ? (
+                <Muted as="p" className="mt-2 mb-0">
+                  {result.english}
+                </Muted>
+              ) : null}
             </div>
           ) : null}
-          {item.speak ? (
+          {item.listening && item.listening.transcript === "after" ? (
+            <ListeningFeedbackTranscript scene={item.listening.scene} />
+          ) : null}
+          {item.speak && !item.listening ? (
             <PlayAgainButton
               label="Hear it"
               onPlay={function () {
@@ -926,8 +1093,21 @@ function FeedbackCard({
           {tip ? (
             <Alert
               variant="info"
-              title={openTalk ? "Feedback" : "Why"}
+              title="Why"
               description={tip}
+            />
+          ) : null}
+          {openTalk && result.mistakes && result.mistakes.length > 0 ? (
+            <Alert
+              variant="warning"
+              title="Language mistakes"
+              description={
+                <ul className="mb-0 list-disc space-y-1 pl-5">
+                  {result.mistakes.map(function (mistake) {
+                    return <li key={mistake}>{mistake}</li>
+                  })}
+                </ul>
+              }
             />
           ) : null}
           {result.verdict === "partial" ? (

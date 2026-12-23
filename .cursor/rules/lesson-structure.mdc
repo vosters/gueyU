@@ -14,15 +14,33 @@ When the user changes how a lesson is built, what a section shows, or how a word
 | What | Where |
 | --- | --- |
 | Theme, grammar label, can-do, assessment flag | `lib/tutor/curriculum.ts` |
+| Concept catalog and stable concept ids | `lib/tutor/concepts.ts` |
+| Concept mastery engine | `lib/tutor/concept-mastery.ts` |
 | Dialogue, pairs, grammar drills, talk turns | `lib/tutor/packs/module1.ts`, `module2.ts`, `module3.ts` |
+| Listening scenes | `lib/tutor/listening.ts` |
 | Overview word blocks | `lib/tutor/overviews.ts` |
 | Types for pairs, talk, overview words | `lib/tutor/lesson-types.ts` |
 | Node order and exercise assembly | `lib/tutor/nodes.ts` |
 | Overview UI | `components/tutor/OverviewLesson.tsx` |
-| Exercise UI | `components/tutor/SessionPlayer.tsx` |
+| Exercise UI | `components/tutor/SessionPlayer.tsx`, `components/tutor/ListeningExercise.tsx` |
 | Example table | `components/atoms/PhraseTable.tsx` |
 
 Every lesson number needs a curriculum row, a pack `LessonDef`, and a `LESSON_OVERVIEWS` entry.
+
+## Concepts
+
+Every overview word and every related form points at a stable `conceptId` from `lib/tutor/concepts.ts`. Reuse an existing concept when the same word, phrase, or pattern already exists. Do not create a second id for the same idea in a later lesson.
+
+A concept is one word, phrase, pattern, or contrast that can be practiced on its own. Related idioms that can stand alone become their own concepts with `parentId`. Conjugations stay examples of the parent.
+
+Every graded practice item must carry authored `conceptIds: string[]`:
+
+- `Pair` in chunks, grammar, and recap
+- `TalkTurn`
+- `BankItem`
+- Listening questions and dictation in `LISTENING_SCENES`
+
+One sentence can tag several concepts. `Acabo de enterarme de que está soltera` tags both `acabar-de` and `enterarse-de`. Tags are written in the lesson data. `lib/tutor/nodes.ts` copies those ids onto the exercises it builds. Do not infer tags at runtime.
 
 ## Node order
 
@@ -36,7 +54,7 @@ Show the theme and can-do above the word entries, then one separate `Card` per w
 
 Each word card, in this order:
 
-1. A header band: the Spanish word or pattern as a large heading, then the short meaning gloss on the next line. Do not put the word and its definition on the same line unless they are in separate columns or otherwise clearly differentiated by alignment or styling.
+1. A header band: the Spanish word or pattern as a large heading, then the short meaning gloss on the next line. The block's `conceptId` names the catalog concept. Do not put the word and its definition on the same line unless they are in separate columns or otherwise clearly differentiated by alignment or styling.
 2. An optional `note` under that header: one or two anecdotal explanation sentences when the gloss is not enough. Use this for contrasts, false friends, register, and idioms that are easy to take literally. Keep the note visually quieter than the gloss.
 3. A bordered Spanish / English example table (`PhraseTable`).
 4. A shaded Related forms section. Each related idiom, conjugation, or reflexive form gets its own form, meaning gloss, optional `note`, and examples, separated from the next related form.
@@ -69,13 +87,11 @@ Assessment overviews review earlier words. Keep the same block shape.
 ## Pack fields (`LessonDef`)
 
 - `dialogue` / `dialogueEn`: a short scene that uses the theme language. Mexican Spanish, natural, not textbook prose.
-- `gist` / `gistAnswer` / `gistChoices`: listening comprehension of the scene.
-- `detail` / `detailAnswer` / `detailChoices`: one fact from the scene.
-- `pairs`: the chunk phrases. Each pair needs `es`, `en`, and a `rule` the learner can use after a miss.
+- `pairs`: the chunk phrases. Each pair needs `es`, `en`, a `rule` the learner can use after a miss, and `conceptIds`.
 - `grammarRule`: one or two sentences naming the core contrast. The overview, not this string, is where words are taught one by one.
-- `grammar`: production drills for the core patterns and the idioms that matter.
-- `talk`: conversation turns. `prompt` is the situation, `accept` is the allowed answers, `rule` is the tip after a miss.
-- `focusNotes`: extra watch-outs used on the grammar note step. Keep them short. Do not repeat the whole overview.
+- `grammar`: production drills for the core patterns and the idioms that matter. Each drill needs `conceptIds`.
+- `talk`: conversation turns. `prompt` is the situation, `accept` is the allowed answers, `rule` is the tip after a miss, and `conceptIds` names the concepts the turn practices.
+- `focusNotes`: extra watch-outs shown on the overview. Keep them short. Do not repeat the whole overview.
 
 Idioms listed anywhere in the lesson must have a meaning. Never leave a form like `parece mentira que…` unexplained.
 
@@ -87,15 +103,30 @@ Each pair becomes three exercises: listen (text hidden), recognize the English m
 
 ## Grammar
 
-Start with one production try, then a note with `grammarRule` and `focusNotes`, then the rest of `grammar` as production. Prefer the pair’s own `rule` over the lesson-wide blurb.
+The overview stays at the front of the lesson and is where the words and patterns are explained. The grammar node is drills only: production of every `grammar` pair, with no explanatory note step. Prefer the pair’s own `rule` over the lesson-wide blurb. `grammarRule` and `focusNotes` are shown on the overview.
 
 ## Listening
 
-Play the same dialogue again, then gist, detail, and dictation of the first pair. The learner answers before opening the text.
+Use a new two-speaker scene from `lib/tutor/listening.ts`. Do not replay the Chunks dialogue. The scene is a longer conversation at a natural pace, with a slower playback option.
+
+Order:
+
+1. Listen to the new scene with the text hidden.
+2. Gist.
+3. Detail.
+4. Inference.
+5. Catch the form: hear one line and choose the Spanish you heard.
+6. Meaning: hear one line and choose the English.
+7. Dictation of a line from this scene.
+8. Transcript.
+
+The learner answers before opening the transcript. After a graded answer, a small **See transcript** control reveals the scene. The closing step shows the transcript. Every graded listening question carries authored `conceptIds`.
 
 ## Conversation
 
 Each `talk` turn is a situation the learner answers in Spanish. Missed or partial turns can queue a short corrected phrase into Review.
+
+Conversation feedback corrects the learner's own Spanish sentence, keeping their meaning and opinion. Do not require positive or neutral language. The feedback explains why the verdict was given and lists the language mistakes. The corrected reply is Spanish, not a restatement or English translation of the prompt. Show that correction even when the reply answers the prompt.
 
 ## Recap
 

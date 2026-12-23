@@ -1,11 +1,12 @@
 import type { ReactNode } from "react"
+import Link from "next/link"
 import { Card, EnterActionLabel, PhraseTable } from "@/components/atoms"
 import { Button } from "@/components/ui/button"
 import { Headline, Muted, Paragraph } from "@/components/ui/typography"
 import type { OverviewRelated, OverviewWord } from "@/lib/tutor/lesson-types"
 import type { OverviewContent } from "@/lib/tutor/types"
 
-function wordAnchor(index: number) {
+export function wordAnchor(index: number) {
   return "overview-word-" + index
 }
 
@@ -14,7 +15,9 @@ function OverviewRelatedBlock({ related }: { related: OverviewRelated }) {
     <div className="space-y-2 py-4 first:pt-0 last:pb-0">
       <div className="space-y-1">
         <Headline level={4} className="mb-0">
-          {related.form}
+          <Link href={"/concepts/" + related.conceptId} className="hover:underline">
+            {related.form}
+          </Link>
         </Headline>
         <Paragraph size="small" className="mb-0 font-medium text-foreground">
           {related.meaning}
@@ -34,7 +37,7 @@ function OverviewRelatedBlock({ related }: { related: OverviewRelated }) {
   )
 }
 
-function OverviewWordBlock({
+export function OverviewWordBlock({
   item,
   index,
 }: {
@@ -49,7 +52,9 @@ function OverviewWordBlock({
     >
       <div className="border-b border-border px-5 py-4">
           <Headline level={2} className="mb-0 text-2xl">
-            {item.word}
+            <Link href={"/concepts/" + item.conceptId} className="hover:underline">
+              {item.word}
+            </Link>
           </Headline>
         <Paragraph className="mt-1 mb-0 font-medium text-foreground">
           {item.meaning}
@@ -80,6 +85,27 @@ function OverviewWordBlock({
   )
 }
 
+export function OverviewWordLinks({ words }: { words: OverviewWord[] }) {
+  return (
+    <nav aria-label="Words in this lesson" className="mt-4">
+      <ul className="flex flex-wrap gap-2">
+        {words.map(function (item, index) {
+          return (
+            <li key={item.word}>
+              <a
+                href={"#" + wordAnchor(index)}
+                className="inline-flex min-h-10 items-center rounded-full border border-border bg-card px-3 text-sm font-medium text-foreground hover:bg-[hsl(var(--surface-hover))]"
+              >
+                {item.word}
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+  )
+}
+
 export function OverviewLesson({
   overview,
   footer,
@@ -103,24 +129,7 @@ export function OverviewLesson({
         <Paragraph className="mt-2 mb-0 text-foreground">
           {overview.canDo}
         </Paragraph>
-        {words && words.length > 1 ? (
-          <nav aria-label="Words in this lesson" className="mt-4">
-            <ul className="flex flex-wrap gap-2">
-              {words.map(function (item, index) {
-                return (
-                  <li key={item.word}>
-                    <a
-                      href={"#" + wordAnchor(index)}
-                      className="inline-flex min-h-10 items-center rounded-full border border-border bg-card px-3 text-sm font-medium text-foreground hover:bg-[hsl(var(--surface-hover))]"
-                    >
-                      {item.word}
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
-        ) : null}
+        {words && words.length > 1 ? <OverviewWordLinks words={words} /> : null}
       </header>
 
       <div className="space-y-6">
@@ -139,6 +148,32 @@ export function OverviewLesson({
           </Card>
         )}
       </div>
+
+      {overview.focusNotes && overview.focusNotes.length > 0 ? (
+        <Card spacing="none" className="overflow-hidden p-0 md:p-0">
+          <div className="border-b border-border px-5 py-4">
+            <Headline level={2} className="mb-0 text-2xl">
+              Keep in mind
+            </Headline>
+            <Paragraph className="mt-1 mb-0 font-medium text-foreground">
+              {overview.grammarRule}
+            </Paragraph>
+          </div>
+          <div className="bg-muted px-5 py-4">
+            <ul className="divide-y divide-border">
+              {overview.focusNotes.map(function (note) {
+                return (
+                  <li key={note} className="py-3 first:pt-0 last:pb-0">
+                    <Paragraph size="small" className="mb-0 text-foreground">
+                      {note}
+                    </Paragraph>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        </Card>
+      ) : null}
 
       <div>
         {footer ? (

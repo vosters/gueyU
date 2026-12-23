@@ -1,16 +1,18 @@
 "use client"
 
+import Link from "next/link"
 import { Shell } from "./Shell"
 import { useTutor } from "./useTutor"
 import { resetState } from "@/lib/tutor/store"
 import {
   accomplishedCount,
-  allBankItems,
   recentMisses,
   streak,
   totalMinutes,
 } from "@/lib/tutor/progress"
-import { Alert, BackLink, Card, PhraseTable, StatCard } from "@/components/atoms"
+import { CONCEPTS } from "@/lib/tutor/concepts"
+import { CONCEPT_STATUS_LABEL, CONCEPT_STATUS_ORDER } from "@/lib/tutor/concept-mastery"
+import { Alert, BackLink, Card, LinkCard, StatCard } from "@/components/atoms"
 import { Button } from "@/components/ui/button"
 import {
   Headline,
@@ -39,8 +41,11 @@ export function ProgressView() {
   }
 
   const hours = Math.round((totalMinutes(state) / 60) * 10) / 10
-  const levels = [1, 2, 3, 4, 5]
   const misses = recentMisses(state, 8)
+  const mastery = state.conceptMastery || {}
+  const met = CONCEPTS.filter(function (concept) {
+    return Boolean(mastery[concept.id])
+  })
 
   return (
     <Shell>
@@ -54,35 +59,56 @@ export function ProgressView() {
         <StatCard label="Done" value={String(accomplishedCount(state))} />
       </div>
       <Paragraph size="small" className="mt-3">
-        Hours and the streak count only sessions saved in this app. Level 5 stays
-        empty until a later review and real conversation both land.
+        Hours and the streak count only sessions saved in this app. Strong stays
+        empty until a concept is produced correctly again after a gap.
       </Paragraph>
 
       <Headline level={2} className="mt-8 mb-3 text-xl">
-        Skill map
+        Mastery library
       </Headline>
-      {levels.map(function (level) {
-        const items = allBankItems(state).filter(function (item) {
-          const mastery = state.mastery[item.id]
-          return mastery && mastery.level === level
-        })
-        if (items.length === 0) return null
-        return (
-          <Card
-            key={level}
-              spacing="default"
-              title={`Level ${level}`}
-              titleLevel={3}
-              titleRight={`${items.length} items`}
-          >
-            <PhraseTable
-              examples={items.map(function (item) {
-                return { es: item.spanish, en: item.english }
-              })}
-            />
-          </Card>
-        )
-      })}
+      {met.length === 0 ? (
+        <Card spacing="none">
+          <Muted as="p" className="mb-0">
+            Concepts you meet in lessons and review will show up here.
+          </Muted>
+        </Card>
+      ) : (
+        <div className="space-y-4">
+          {CONCEPT_STATUS_ORDER.map(function (band) {
+            const concepts = met.filter(function (concept) {
+              return mastery[concept.id].status === band
+            })
+            if (concepts.length === 0) return null
+            return (
+              <Card
+                key={band}
+                spacing="default"
+                title={CONCEPT_STATUS_LABEL[band]}
+                titleLevel={3}
+                titleRight={`${concepts.length} concepts`}
+              >
+                <Button asChild variant="outline" size="sm" className="mb-3">
+                  <Link href={"/session?mode=review&status=" + band}>
+                    Practice {CONCEPT_STATUS_LABEL[band].toLowerCase()}
+                  </Link>
+                </Button>
+                <div className="space-y-2">
+                  {concepts.map(function (concept) {
+                    return (
+                      <LinkCard
+                        key={concept.id}
+                        href={"/concepts/" + concept.id}
+                        title={concept.label}
+                        description={concept.meaning}
+                      />
+                    )
+                  })}
+                </div>
+              </Card>
+            )
+          })}
+        </div>
+      )}
 
       <Headline level={2} className="mt-8 mb-3 text-xl">
         Recent misses

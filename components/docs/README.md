@@ -18,12 +18,14 @@ Coursework is the tutor path and phrase bank only. Each theme starts with an **O
 ## Prefer
 
 ```tsx
-import { Card, Alert, BackLink, ProgressBar, StatCard, ShortcutKey, PhraseTable } from "@/components/atoms"
+import { Card, Alert, BackLink, ProgressBar, ProgressRing, StatCard, ShortcutKey, PhraseTable } from "@/components/atoms"
 import { Button } from "@/components/ui/button"
 import { Headline, Paragraph, Muted } from "@/components/ui/typography"
 ```
 
 Use `ShortcutKey` for choice letters (`A`/`B`), replay (`P`), hint (`H`), and back (`←`). Pass `bordered={false}` for a borderless glyph (used by `EnterActionLabel` for `↵` on Continue/Check). Tone options: `default`, `onPrimary`, `onPrimaryTonal` (deep green on the lime button — default for Enter). Session steps show a **Back** control under the primary CTA when prior history exists (`←` also works). `H` is ignored while focus is in the answer field so you can still type Spanish words with *h*. Wire the real key handlers in the screen — the badge is visual only.
+
+`ProgressRing` is the circular form of `ProgressBar`. The end of a session uses it in `SessionCelebration` to show today’s minutes and how much of the lesson is done.
 
 Theme uses `next-themes` like Matinee (`attribute="class"`, `defaultTheme="system"`, `enableSystem`). Toggle with `ThemeToggle` (Light / Dark / System) in the shell footer.
 

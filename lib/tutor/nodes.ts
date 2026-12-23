@@ -4,6 +4,8 @@ import type { LessonDef } from "./lesson-types"
 import type { Exercise, LessonMeta, LessonNode, NodeKind } from "./types"
 import type { OverviewWord, Pair } from "./lesson-types"
 import { LESSON_OVERVIEWS } from "./overviews"
+import { LISTENING_SCENES } from "./listening"
+import type { ListeningQuestion, ListeningScene } from "./lesson-types"
 
 function shuffle(items: string[], seed: string): string[] {
   const copy = items.slice()
@@ -47,6 +49,7 @@ function pairExercises(
       prompt: "Listen. The text stays hidden.",
       spanish: pair.es,
       speak: pair.es,
+      conceptIds: pair.conceptIds,
     })
     exercises.push({
       id: lessonNumber + "-" + kind + "-rec-" + i,
@@ -57,6 +60,7 @@ function pairExercises(
       choices: recognizeChoices(pair.en, pool, lessonNumber + "-" + kind + "-" + i),
       answer: pair.en,
       rule: pair.rule,
+      conceptIds: pair.conceptIds,
     })
     exercises.push({
       id: lessonNumber + "-" + kind + "-prod-" + i,
@@ -65,6 +69,7 @@ function pairExercises(
       spanish: pair.es,
       accept: [pair.es],
       rule: pair.rule,
+      conceptIds: pair.conceptIds,
     })
   }
   return exercises
@@ -98,6 +103,7 @@ function ruleForPair(def: LessonDef, pair: Pair): string | undefined {
 function fallbackOverviewWords(meta: LessonMeta, def: LessonDef): OverviewWord[] {
   return [
     {
+      conceptId: def.pairs[0] && def.pairs[0].conceptIds[0] ? def.pairs[0].conceptIds[0] : "lesson-" + meta.number,
       word: meta.grammar,
       meaning: def.grammarRule,
       examples: def.pairs.slice(0, 4).map(function (pair) {
@@ -107,6 +113,27 @@ function fallbackOverviewWords(meta: LessonMeta, def: LessonDef): OverviewWord[]
   ]
 }
 
+function overviewConceptIds(meta: LessonMeta, def: LessonDef): string[] {
+  const words = LESSON_OVERVIEWS[meta.number]
+  const ids: string[] = []
+  function add(id: string) {
+    if (id && ids.indexOf(id) === -1) ids.push(id)
+  }
+  if (words && words.length > 0) {
+    for (let i = 0; i < words.length; i++) {
+      add(words[i].conceptId)
+      const related = words[i].related || []
+      for (let j = 0; j < related.length; j++) add(related[j].conceptId)
+    }
+    return ids
+  }
+  for (let i = 0; i < def.pairs.length; i++) {
+    const pairIds = def.pairs[i].conceptIds || []
+    for (let j = 0; j < pairIds.length; j++) add(pairIds[j])
+  }
+  return ids
+}
+
 function buildOverview(meta: LessonMeta, def: LessonDef) {
   const words = LESSON_OVERVIEWS[meta.number]
   return {
@@ -114,8 +141,137 @@ function buildOverview(meta: LessonMeta, def: LessonDef) {
     canDo: meta.canDo,
     grammarFocus: meta.grammar,
     grammarRule: def.grammarRule,
+    focusNotes: def.focusNotes,
     words: words && words.length > 0 ? words : fallbackOverviewWords(meta, def),
   }
+}
+
+function sceneText(scene: ListeningScene): string {
+  return scene.lines
+    .map(function (line) {
+      return line.es
+    })
+    .join(" ")
+}
+
+function listeningChoice(
+  lessonNumber: number,
+  id: string,
+  label: string,
+  scene: ListeningScene,
+  question: ListeningQuestion,
+  scope: "scene" | "line",
+  line?: number
+): Exercise {
+  const spoken =
+    scope === "line" && line !== undefined ? scene.lines[line].es : sceneText(scene)
+  return {
+    id: lessonNumber + "-" + id,
+    kind: "choice",
+    prompt: question.prompt,
+    spanish: spoken,
+    speak: spoken,
+    choices: shuffle(question.choices, lessonNumber + "-" + id),
+    answer: question.answer,
+    rule: question.rule,
+    conceptIds: question.conceptIds,
+    listening: {
+      scene,
+      label,
+      scope,
+      line,
+      autoplay: scope === "line",
+      transcript: "after",
+    },
+  }
+}
+
+function listeningExercises(lessonNumber: number): Exercise[] {
+  const scene = LISTENING_SCENES[lessonNumber]
+  if (!scene) {
+    throw new Error("Missing listening scene " + lessonNumber)
+  }
+  const whole = sceneText(scene)
+  const sceneIds: string[] = []
+  const questions = [scene.gist, scene.detail, scene.inference, scene.ear, scene.meaning]
+  for (let i = 0; i < questions.length; i++) {
+    const ids = questions[i].conceptIds
+    for (let j = 0; j < ids.length; j++) {
+      if (sceneIds.indexOf(ids[j]) === -1) sceneIds.push(ids[j])
+    }
+  }
+  const dict = scene.lines[scene.dictation.line]
+  return [
+    {
+      id: lessonNumber + "-listen-scene",
+      kind: "listen",
+      prompt: "Listen to this new conversation. The text stays hidden.",
+      spanish: whole,
+      speak: whole,
+      conceptIds: sceneIds,
+      listening: {
+        scene,
+        label: "Listen",
+        scope: "scene",
+        autoplay: true,
+        transcript: "after",
+      },
+    },
+    listeningChoice(lessonNumber, "listen-gist", "Gist", scene, scene.gist, "scene"),
+    listeningChoice(lessonNumber, "listen-detail", "Detail", scene, scene.detail, "scene"),
+    listeningChoice(lessonNumber, "listen-inference", "Inference", scene, scene.inference, "scene"),
+    listeningChoice(
+      lessonNumber,
+      "listen-ear",
+      "Catch the form",
+      scene,
+      scene.ear,
+      "line",
+      scene.ear.line
+    ),
+    listeningChoice(
+      lessonNumber,
+      "listen-meaning",
+      "Meaning",
+      scene,
+      scene.meaning,
+      "line",
+      scene.meaning.line
+    ),
+    {
+      id: lessonNumber + "-listen-dict",
+      kind: "dictation",
+      prompt: "Type the sentence you hear.",
+      spanish: dict.es,
+      speak: dict.es,
+      accept: scene.dictation.accept && scene.dictation.accept.length > 0 ? scene.dictation.accept : [dict.es],
+      rule: scene.dictation.rule,
+      conceptIds: scene.dictation.conceptIds,
+      listening: {
+        scene,
+        label: "Dictation",
+        scope: "line",
+        line: scene.dictation.line,
+        autoplay: true,
+        transcript: "after",
+      },
+    },
+    {
+      id: lessonNumber + "-listen-transcript",
+      kind: "listen",
+      prompt: "Now read the conversation.",
+      spanish: whole,
+      speak: whole,
+      conceptIds: sceneIds,
+      listening: {
+        scene,
+        label: "Transcript",
+        scope: "scene",
+        autoplay: false,
+        transcript: "open",
+      },
+    },
+  ]
 }
 
 export function buildLessonNodes(lessonNumber: number): LessonNode[] {
@@ -143,6 +299,7 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
         kind: "note",
         prompt: meta.theme,
         overview: buildOverview(meta, def),
+        conceptIds: overviewConceptIds(meta, def),
         rule: "Skim once. Next you’ll hear the phrases, then produce them with conjugations and idioms.",
       },
     ],
@@ -160,6 +317,7 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
         prompt: "Cold open. Listen once before you see the words.",
         spanish: def.dialogue,
         speak: def.dialogue,
+        conceptIds: overviewConceptIds(meta, def),
       },
       ...pairExercises(lessonNumber, "chunks_a", first, pool),
     ],
@@ -185,6 +343,7 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
         spanish: recall.es,
         accept: [recall.es],
         rule: "Same scene, a bit later. " + (recall.rule || ""),
+        conceptIds: recall.conceptIds,
       },
     ],
   })
@@ -197,22 +356,7 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
       spanish: def.grammar[0].es,
       accept: [def.grammar[0].es],
       rule: ruleForPair(def, def.grammar[0]),
-    },
-    {
-      id: lessonNumber + "-g-rule",
-      kind: "note",
-      prompt: meta.grammar,
-      spanish:
-        def.grammarRule +
-        (def.focusNotes && def.focusNotes.length
-          ? "\n\n" +
-            def.focusNotes
-              .map(function (note) {
-                return "• " + note
-              })
-              .join("\n")
-          : ""),
-      rule: "These are the patterns this theme drills. Idioms below matter as much as the core verbs.",
+      conceptIds: def.grammar[0].conceptIds,
     },
   ]
   for (let i = 1; i < def.grammar.length; i++) {
@@ -223,6 +367,7 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
       spanish: def.grammar[i].es,
       accept: [def.grammar[i].es],
       rule: ruleForPair(def, def.grammar[i]),
+      conceptIds: def.grammar[i].conceptIds,
     })
   }
   nodes.push({
@@ -238,40 +383,7 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
     lessonNumber,
     kind: "listening",
     title: "Listening",
-    exercises: [
-      {
-        id: lessonNumber + "-listen-again",
-        kind: "listen",
-        prompt:
-          "The same conversation, one more time. Answer before you open the text.",
-        spanish: def.dialogue,
-        speak: def.dialogue,
-      },
-      {
-        id: lessonNumber + "-gist",
-        kind: "choice",
-        prompt: def.gist,
-        choices: def.gistChoices,
-        answer: def.gistAnswer,
-        speak: def.dialogue,
-      },
-      {
-        id: lessonNumber + "-detail",
-        kind: "choice",
-        prompt: def.detail,
-        choices: def.detailChoices,
-        answer: def.detailAnswer,
-        speak: def.dialogue,
-      },
-      {
-        id: lessonNumber + "-dict",
-        kind: "dictation",
-        prompt: "Type the sentence you hear.",
-        spanish: def.pairs[0].es,
-        speak: def.pairs[0].es,
-        accept: [def.pairs[0].es],
-      },
-    ],
+    exercises: listeningExercises(lessonNumber),
   })
 
   nodes.push({
@@ -287,6 +399,7 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
         spanish: turn.accept[0],
         accept: turn.accept,
         rule: turn.rule,
+        conceptIds: turn.conceptIds,
       }
     }),
   })
@@ -305,6 +418,7 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
         spanish: pair.es,
         accept: [pair.es],
         rule: pair.rule,
+        conceptIds: pair.conceptIds,
       }
     }),
   })

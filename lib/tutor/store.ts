@@ -1,13 +1,14 @@
-import { initialState } from "./progress"
+import { initialState, migrateConceptMastery } from "./progress"
 import type { TutorState } from "./types"
 
-const KEY = "guey-tutor-v5"
+const KEY = "guey-tutor-v6"
 const LEGACY_KEYS = [
   "spanish-tutor-v1",
   "guey-tutor-v1",
   "guey-tutor-v2",
   "guey-tutor-v3",
   "guey-tutor-v4",
+  "guey-tutor-v5",
 ]
 
 function backfillOverview(completedNodes: string[]): string[] {
@@ -38,14 +39,16 @@ function migrateState(parsed: Record<string, unknown>): TutorState | null {
     version = 5
     if (!Array.isArray(extraBank)) extraBank = []
   }
-  if (version !== 5) return null
+  if (version !== 5 && version !== 6) return null
 
-  return {
+  const restored = {
     ...(parsed as unknown as TutorState),
-    version: 5,
+    version: 6 as const,
     completedNodes,
     extraBank: extraBank as TutorState["extraBank"],
   }
+  if (version === 6 && restored.conceptMastery) return restored
+  return migrateConceptMastery(restored)
 }
 
 export function loadState(): TutorState {

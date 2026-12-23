@@ -3,6 +3,7 @@ import type { OverviewWord } from "./lesson-types"
 export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   1: [
     {
+      conceptId: "verse",
       word: "verse",
       meaning: "How you look.",
       note: "Use verse for appearance in the moment: tired, older in this light, good today. It is not who you resemble.",
@@ -13,11 +14,13 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
       related: [
         {
+          conceptId: "como-me-veo",
           form: "¿Cómo me veo?",
           meaning: "How do I look?",
           examples: [{ es: "¿Cómo me veo?", en: "How do I look?" }],
         },
         {
+          conceptId: "se-ve-que",
           form: "se ve que…",
           meaning: "It’s obvious that… / you can tell that…",
           note: "This is not a literal “it sees that.” In casual Mexican Spanish, prefer it over es obvio que.",
@@ -27,6 +30,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           ],
         },
         {
+          conceptId: "con-feature",
           form: "con + feature",
           meaning: "After con, skip the article.",
           note: "Say con barba or con gafas for a general look. Keep the article only when you mean one specific item.",
@@ -38,6 +42,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "parecer",
       word: "parecer",
       meaning: "How you seem.",
       note: "Parecer is an impression, and the impression can be wrong. Pareces cansado is a vibe, not a family resemblance.",
@@ -48,6 +53,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
       related: [
         {
+          conceptId: "parece-que",
           form: "parece que…",
           meaning: "It looks like… / it seems that…",
           note: "Use this for a prediction or a general impression, such as weather or what someone is about to do.",
@@ -56,6 +62,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           ],
         },
         {
+          conceptId: "parece-mentira-que",
           form: "parece mentira que…",
           meaning: "It seems unreal that… Often with the subjunctive.",
           note: "This is stronger than parece que. It marks disbelief that something is already true.",
@@ -69,6 +76,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "parecerse-a",
       word: "parecerse a",
       meaning: "Who you resemble.",
       note: "Use parecerse a with a person. Me parezco a mi papá is family resemblance, not a mood.",
@@ -81,6 +89,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   2: [
     {
+      conceptId: "quise",
       word: "quise",
       meaning: "A specific attempt that is over.",
       note: "Quise rentar means you tried, and that try is finished. It is not the same as wanting something over a stretch of time.",
@@ -90,6 +99,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
       related: [
         {
+          conceptId: "no-quise",
           form: "no quise",
           meaning: "I refused / I chose not to.",
           note: "No quise firmar is a decision, not a long reluctance.",
@@ -100,6 +110,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "queria",
       word: "quería",
       meaning: "A desire that lasted, or a wish you did not act on in one moment.",
       note: "Quería un lugar con luz describes what you wanted, even if you never got it.",
@@ -110,6 +121,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "mudarse",
       word: "mudarse",
       meaning: "To move residence.",
       examples: [
@@ -118,6 +130,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "apartar",
       word: "apartar",
       meaning: "To reserve or put a hold on a place.",
       examples: [
@@ -127,6 +140,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   3: [
     {
+      conceptId: "decidir",
       word: "decidir",
       meaning: "To decide. Follow it with a bare infinitive.",
       examples: [
@@ -135,6 +149,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "intentar",
       word: "intentar",
       meaning: "To try. Follow it with a bare infinitive, no a.",
       examples: [
@@ -143,6 +158,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "dejar-de",
       word: "dejar de",
       meaning: "To stop doing something.",
       examples: [
@@ -151,6 +167,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "pensar-en",
       word: "pensar en",
       meaning: "To think about doing something.",
       examples: [
@@ -159,6 +176,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "acabar-de",
       word: "acabar de",
       meaning: "To have just done something.",
       examples: [
@@ -167,6 +185,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "vale-la-pena",
       word: "vale la pena",
       meaning: "It’s worth doing. Follow it with an infinitive.",
       examples: [
@@ -177,6 +196,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   4: [
     {
+      conceptId: "object-pronouns",
       word: "object pronouns",
       meaning: "They stand in for the person or thing. Put them before a conjugated verb, or attach them to an infinitive.",
       examples: [
@@ -186,6 +206,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
       related: [
         {
+          conceptId: "double-object-pronouns",
           form: "me lo / te lo / se lo",
           meaning: "Indirect pronoun first, then direct.",
           examples: [
@@ -196,6 +217,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "enterarse-de",
       word: "enterarse de",
       meaning: "To find out about something.",
       examples: [
@@ -204,11 +226,13 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "caer-bien",
       word: "caer bien",
       meaning: "To like someone’s vibe.",
       examples: [{ es: "Me caes muy bien.", en: "I really like you (as a person)." }],
     },
     {
+      conceptId: "terminar-con",
       word: "terminar con",
       meaning: "To break up with someone.",
       examples: [
@@ -218,6 +242,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   5: [
     {
+      conceptId: "ponerse",
       word: "ponerse",
       meaning: "A feeling that comes over you.",
       examples: [
@@ -227,6 +252,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "enojarse",
       word: "enojarse",
       meaning: "To get angry. Use con or por to name the trigger.",
       examples: [
@@ -235,6 +261,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "esperar-que",
       word: "esperar que",
       meaning: "To hope that. The next verb is subjunctive.",
       examples: [
@@ -243,6 +270,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "me-da-gusto-que",
       word: "me da gusto que",
       meaning: "I’m glad that. The next verb is subjunctive.",
       examples: [
@@ -251,6 +279,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "sentir-temer-que",
       word: "sentir / temer que",
       meaning: "Sorry that / afraid that. The next verb is subjunctive.",
       examples: [
@@ -261,6 +290,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   6: [
     {
+      conceptId: "preterite",
       word: "preterite",
       meaning: "One completed event.",
       note: "Use the preterite when the action starts and ends in the story: last night, at eleven, yesterday.",
@@ -271,6 +301,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "imperfect",
       word: "imperfect",
       meaning: "Background, a scene, or a habit.",
       note: "The imperfect paints what was already true: a habit, a scene, or knowledge that was already there.",
@@ -281,6 +312,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "supe",
       word: "supe",
       meaning: "The moment you found out.",
       note: "Supe is the click of finding out. Sabía is knowledge you already had before that moment.",
@@ -290,6 +322,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
       related: [
         {
+          conceptId: "sabia",
           form: "sabía",
           meaning: "Knowledge you already had.",
           examples: [
@@ -301,6 +334,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   7: [
     {
+      conceptId: "verse",
       word: "verse",
       meaning: "How you look. Review from lesson 1.",
       examples: [
@@ -309,6 +343,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "quise-vs-queria",
       word: "quise / quería",
       meaning: "A finished attempt vs. an ongoing wish.",
       note: "Quise mudarme is the try that already happened. Quería un lugar con luz is what you wanted.",
@@ -318,6 +353,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "decidir-vale-la-pena",
       word: "decidir / vale la pena",
       meaning: "A decision, or something worth doing. Both take an infinitive.",
       examples: [
@@ -326,6 +362,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "supe-vs-sabia",
       word: "sabía / supe",
       meaning: "Already knew vs. found out.",
       note: "Sabía is knowledge you already had. Supe is the moment the news arrived.",
@@ -337,6 +374,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   8: [
     {
+      conceptId: "salir",
       word: "salir",
       meaning: "How something turned out.",
       examples: [
@@ -346,6 +384,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "pasarla",
       word: "pasarla",
       meaning: "To have a good or bad time.",
       examples: [
@@ -354,6 +393,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "future-in-the-past",
       word: "pensé que iba a…",
       meaning: "A past expectation. Use iba a, not vaya a.",
       examples: [
@@ -362,6 +402,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "perder",
       word: "perder",
       meaning: "To miss a bus or flight.",
       examples: [
@@ -372,6 +413,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   9: [
     {
+      conceptId: "affirmative-commands",
       word: "affirmative commands",
       meaning: "Attach the pronoun to the command.",
       examples: [
@@ -381,6 +423,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "negative-commands",
       word: "negative commands",
       meaning: "Put the pronoun before the verb.",
       examples: [
@@ -389,6 +432,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "pidele-que",
       word: "pídele que",
       meaning: "Ask someone to do something. The next verb is subjunctive.",
       examples: [
@@ -399,6 +443,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   10: [
     {
+      conceptId: "doler",
       word: "doler",
       meaning: "The body part is the subject. Singular duele, plural duelen.",
       examples: [
@@ -408,6 +453,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "tener-fiebre-tos",
       word: "tener fiebre / tos",
       meaning: "To have a fever or a cough.",
       examples: [
@@ -416,6 +462,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "querer-que",
       word: "querer que",
       meaning: "What you want someone else to do. The next verb is subjunctive.",
       examples: [
@@ -426,6 +473,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   11: [
     {
+      conceptId: "seguir",
       word: "seguir",
       meaning: "Still doing something. Follow it with a gerund.",
       examples: [
@@ -434,6 +482,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "tardar-en",
       word: "tardar en",
       meaning: "To take a while to do something.",
       examples: [
@@ -442,6 +491,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "acabar-de",
       word: "acabar de",
       meaning: "To have just done something.",
       examples: [
@@ -452,6 +502,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   12: [
     {
+      conceptId: "tener-que",
       word: "tener que",
       meaning: "A personal must.",
       examples: [
@@ -460,6 +511,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "hay-que",
       word: "hay que",
       meaning: "An impersonal you-have-to.",
       examples: [
@@ -468,6 +520,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "deber",
       word: "deber",
       meaning: "Must or should.",
       examples: [
@@ -476,6 +529,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "necesitar",
       word: "necesitar",
       meaning: "A concrete need.",
       examples: [
@@ -485,6 +539,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   13: [
     {
+      conceptId: "aunque",
       word: "aunque",
       meaning: "Even if, or even though.",
       note: "The mood tells the listener whether the situation is hypothetical or already true.",
@@ -494,6 +549,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
       related: [
         {
+          conceptId: "aunque-subjunctive",
           form: "aunque + subjunctive",
           meaning: "Even if. The situation is hypothetical or set aside.",
           note: "Aunque esté cansado treats tiredness as a possibility you are willing to ignore.",
@@ -502,6 +558,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           ],
         },
         {
+          conceptId: "aunque-indicative",
           form: "aunque + indicative",
           meaning: "Even though. The situation is a fact.",
           note: "Aunque estoy cansado says you are tired right now, and you are still going.",
@@ -512,6 +569,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "por-si",
       word: "por si",
       meaning: "In case. The next verb is indicative.",
       note: "Por si lo piden is a backup plan for something that might happen.",
@@ -521,6 +579,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "para-que",
       word: "para que",
       meaning: "So that. The next verb is subjunctive.",
       note: "Para que names the purpose of the first action, and the next verb stays in the subjunctive.",
@@ -532,21 +591,25 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   14: [
     {
+      conceptId: "aunque",
       word: "aunque",
       meaning: "Even if. Review connector.",
       examples: [{ es: "Aunque esté cansado, voy.", en: "Even if I’m tired, I’m going." }],
     },
     {
+      conceptId: "tener-que",
       word: "tener que",
       meaning: "A personal obligation.",
       examples: [{ es: "Tengo que pasar al doctor.", en: "I have to stop by the doctor." }],
     },
     {
+      conceptId: "doler",
       word: "doler",
       meaning: "The body part is the subject.",
       examples: [{ es: "Me duele la garganta.", en: "My throat hurts." }],
     },
     {
+      conceptId: "pasarla",
       word: "pasarla",
       meaning: "To have a good time.",
       examples: [{ es: "La pasamos bien.", en: "We had a good time." }],
@@ -554,6 +617,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   15: [
     {
+      conceptId: "por-si",
       word: "por si",
       meaning: "In case. The next verb is indicative.",
       note: "You already pack the sweater because the weather might turn.",
@@ -563,6 +627,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "en-caso-de-que",
       word: "en caso de que",
       meaning: "In case / if. The next verb is subjunctive.",
       note: "This is the more formal cousin of por si. The next verb stays in the subjunctive.",
@@ -572,6 +637,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "quedar",
       word: "quedar",
       meaning: "To arrange to meet.",
       examples: [{ es: "Quedamos a las ocho.", en: "We’re meeting at eight." }],
@@ -579,6 +645,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   16: [
     {
+      conceptId: "accidental-se",
       word: "accidental se",
       meaning: "The thing is the subject. You are not the grammatical subject.",
       note: "This construction says the mishap happened to you. Se me olvidaron las llaves puts the keys in charge of the verb.",
@@ -589,6 +656,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
       related: [
         {
+          conceptId: "se-me-olvido",
           form: "se me olvidó / olvidaron",
           meaning: "Match the verb to the thing: singular olvidó, plural olvidaron.",
           examples: [
@@ -597,11 +665,13 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           ],
         },
         {
+          conceptId: "se-me-hizo-tarde",
           form: "se me hizo tarde",
           meaning: "I ended up running late.",
           examples: [{ es: "Se me hizo tarde.", en: "I ended up running late." }],
         },
         {
+          conceptId: "no-se-me-ocurrio",
           form: "no se me ocurrió",
           meaning: "It didn’t occur to me.",
           examples: [{ es: "No se me ocurrió revisar.", en: "It didn’t occur to me to check." }],
@@ -611,12 +681,14 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   17: [
     {
+      conceptId: "ponerse",
       word: "ponerse",
       meaning: "A feeling or a short physical change.",
       note: "Ponerse is the change that comes over you in the moment, like getting nervous in a meeting.",
       examples: [{ es: "Me puse nervioso.", en: "I got nervous." }],
     },
     {
+      conceptId: "volverse",
       word: "volverse",
       meaning: "A change in character. The participle is vuelto.",
       note: "Volverse is a slower change in how someone is, not a one-meeting mood.",
@@ -626,6 +698,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "hacerse",
       word: "hacerse",
       meaning: "A change in status or identity.",
       note: "Hacerse is becoming something you were not: rich, famous, viral.",
@@ -635,6 +708,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "convertirse-en",
       word: "convertirse en",
       meaning: "A transformation into something else.",
       note: "Convertirse en is the thing turning into a different thing, like a hobby becoming a business.",
@@ -645,6 +719,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   18: [
     {
+      conceptId: "creo-que",
       word: "creo que",
       meaning: "I think that. Certainty takes the indicative.",
       note: "If you are presenting the idea as your belief, keep the next verb in the indicative.",
@@ -654,6 +729,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "no-creo-que",
       word: "no creo que",
       meaning: "I don’t think that. Doubt takes the subjunctive.",
       note: "Negating the belief flips the next verb into the subjunctive.",
@@ -662,6 +738,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "dudar-que",
       word: "dudar que",
       meaning: "To doubt that. The next verb is subjunctive.",
       examples: [
@@ -672,6 +749,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   19: [
     {
+      conceptId: "imperfect",
       word: "imperfect",
       meaning: "How things used to be.",
       examples: [
@@ -680,6 +758,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "preterite",
       word: "preterite",
       meaning: "The night or day something happened.",
       examples: [
@@ -688,6 +767,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "terminar-gerund",
       word: "terminar + gerund",
       meaning: "How that stretch of time ended up.",
       examples: [
@@ -697,6 +777,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   20: [
     {
+      conceptId: "present-perfect",
       word: "he + participle",
       meaning: "Experience or a state up to now.",
       examples: [
@@ -706,6 +787,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "past-perfect",
       word: "había + participle",
       meaning: "The earlier past, before another past moment.",
       examples: [
@@ -716,6 +798,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   21: [
     {
+      conceptId: "future",
       word: "voy a / future",
       meaning: "A plan.",
       examples: [
@@ -723,6 +806,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "conditional",
       word: "conditional",
       meaning: "What would happen. Hypothetical.",
       examples: [
@@ -732,6 +816,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
       related: [
         {
+          conceptId: "si-imperfect-subjunctive",
           form: "si + imperfect subjunctive",
           meaning: "If something were true, then the conditional.",
           examples: [
@@ -743,6 +828,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   22: [
     {
+      conceptId: "alguien-que",
       word: "alguien que",
       meaning: "When the person is not someone you already know, the clause takes the subjunctive.",
       examples: [
@@ -752,6 +838,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
       related: [
         {
+          conceptId: "con-quien-pueda",
           form: "con quien pueda",
           meaning: "With whom I can. Also subjunctive.",
           examples: [
@@ -766,6 +853,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   23: [
     {
+      conceptId: "polite-conditional",
       word: "conditional",
       meaning: "Softens a real request.",
       examples: [
@@ -775,6 +863,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
       related: [
         {
+          conceptId: "quisiera",
           form: "quisiera",
           meaning: "I’d like. Polite.",
           examples: [
@@ -786,6 +875,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   24: [
     {
+      conceptId: "ustedes-commands",
       word: "ustedes commands",
       meaning: "Attach pronouns to affirmative commands. Put them first on negative commands.",
       examples: [
@@ -794,6 +884,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "querer-que",
       word: "querer que",
       meaning: "What you want someone else to do. The next verb is subjunctive.",
       examples: [{ es: "Quiero que lo cambien.", en: "I want them to change it." }],
@@ -801,6 +892,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   25: [
     {
+      conceptId: "por",
       word: "por",
       meaning: "Exchange, cause, or the place you pass through.",
       note: "Pagué el depósito por el salón means the money was in exchange for using the hall.",
@@ -811,6 +903,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "para",
       word: "para",
       meaning: "Destination, deadline, or recipient.",
       note: "Para el viernes is the due date. Para mi contador is who the receipt is for.",
@@ -823,29 +916,34 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   26: [
     {
+      conceptId: "canon",
       word: "cañón",
       meaning: "Rough or intense. Informal.",
       note: "Use this with friends. With a client, say complicado or pesado instead.",
       examples: [{ es: "Está cañón el tráfico.", en: "Traffic is rough." }],
     },
     {
+      conceptId: "no-manches",
       word: "no manches",
       meaning: "No way / you’re kidding. Informal.",
       note: "This is a casual reaction. Keep it with friends, not in a client email.",
       examples: [{ es: "No manches.", en: "No way. / You’re kidding." }],
     },
     {
+      conceptId: "andale",
       word: "ándale",
       meaning: "Come on / that’s right.",
       examples: [{ es: "Ándale.", en: "Come on. / That’s right." }],
     },
     {
+      conceptId: "sale",
       word: "sale",
       meaning: "Ok / deal.",
       note: "Sale closes a plan among friends. With a client, está bien or de acuerdo is safer.",
       examples: [{ es: "Sale.", en: "Ok. / Deal." }],
     },
     {
+      conceptId: "echale-ganas",
       word: "échale ganas",
       meaning: "Give it your best.",
       examples: [{ es: "Échale ganas.", en: "Give it your best." }],
@@ -853,6 +951,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   27: [
     {
+      conceptId: "primero",
       word: "primero",
       meaning: "At first. Opens the story.",
       examples: [
@@ -860,16 +959,19 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "luego",
       word: "luego",
       meaning: "Then. The next event.",
       examples: [{ es: "Luego se llenó la sala.", en: "Then the room filled up." }],
     },
     {
+      conceptId: "al-final",
       word: "al final",
       meaning: "In the end.",
       examples: [{ es: "Al final tocaron otra rola.", en: "In the end they played another song." }],
     },
     {
+      conceptId: "o-sea",
       word: "o sea",
       meaning: "I mean. Restates the point.",
       examples: [{ es: "O sea, salió mucho mejor.", en: "I mean, it turned out much better." }],
@@ -877,21 +979,25 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   28: [
     {
+      conceptId: "present-perfect",
       word: "he vivido",
       meaning: "Experience up to now.",
       examples: [{ es: "He vivido aquí tres meses.", en: "I’ve lived here for three months." }],
     },
     {
+      conceptId: "convertirse-en",
       word: "convertirse en",
       meaning: "To turn into something else.",
       examples: [{ es: "Se convirtió en un negocio.", en: "It became a business." }],
     },
     {
+      conceptId: "accidental-se",
       word: "accidental se",
       meaning: "The thing is the subject.",
       examples: [{ es: "Se me cayó el celular.", en: "I dropped my phone." }],
     },
     {
+      conceptId: "conditional",
       word: "conditional",
       meaning: "What would happen.",
       examples: [
@@ -901,6 +1007,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   29: [
     {
+      conceptId: "si-imperfect-subjunctive",
       word: "si + imperfect subjunctive",
       meaning: "If something were true. Then use the conditional.",
       note: "Si tuviera otra semana is a situation that is not true right now. The result uses the conditional: movería.",
@@ -910,6 +1017,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "ojala",
       word: "ojalá",
       meaning: "I wish. With the imperfect subjunctive, the wish is not real now.",
       examples: [
@@ -917,6 +1025,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "no-es-que",
       word: "no es que",
       meaning: "It’s not that. The next verb is subjunctive.",
       examples: [{ es: "No es que quiera cancelar.", en: "It’s not that I want to cancel." }],
@@ -924,6 +1033,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   30: [
     {
+      conceptId: "conditional-perfect",
       word: "si hubiera + participle",
       meaning: "If I had done something. Then habría + participle.",
       examples: [
@@ -932,6 +1042,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
       related: [
         {
+          conceptId: "pronoun-habria",
           form: "pronoun + habría",
           meaning: "The pronoun goes before habría.",
           examples: [
@@ -943,21 +1054,25 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   31: [
     {
+      conceptId: "por-un-lado",
       word: "por un lado",
       meaning: "On one hand.",
       examples: [{ es: "Por un lado, nos daría aire.", en: "On one hand, it would give us room." }],
     },
     {
+      conceptId: "por-otro",
       word: "por otro",
       meaning: "On the other.",
       examples: [{ es: "Por otro, perderíamos el control.", en: "On the other, we’d lose control." }],
     },
     {
+      conceptId: "dicho-esto",
       word: "dicho esto",
       meaning: "That said.",
       examples: [{ es: "Dicho esto, el margen mejoró.", en: "That said, the margin improved." }],
     },
     {
+      conceptId: "aun-asi",
       word: "aun así",
       meaning: "Even so.",
       examples: [{ es: "Aun así, no firmaría.", en: "Even so, I wouldn’t sign." }],
@@ -965,21 +1080,25 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   32: [
     {
+      conceptId: "no-es-que",
       word: "no es que",
       meaning: "It’s not that. Denies an explanation without attacking the person.",
       examples: [{ es: "No es que sea frío.", en: "It’s not that he’s cold." }],
     },
     {
+      conceptId: "tender-a",
       word: "tender a",
       meaning: "To tend to.",
       examples: [{ es: "Tiende a dudar.", en: "He tends to hesitate." }],
     },
     {
+      conceptId: "cerrarse",
       word: "cerrarse",
       meaning: "To shut down.",
       examples: [{ es: "Se cierra cuando hay presión.", en: "He shuts down when there’s pressure." }],
     },
     {
+      conceptId: "arrepentirse",
       word: "arrepentirse",
       meaning: "To regret.",
       examples: [
@@ -989,6 +1108,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   33: [
     {
+      conceptId: "dijo-que",
       word: "dijo que",
       meaning: "Reported speech. The tense usually steps back.",
       examples: [
@@ -997,6 +1117,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "pregunte-si",
       word: "pregunté si",
       meaning: "A reported yes/no question.",
       examples: [
@@ -1004,6 +1125,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "pidio-que",
       word: "pidió que",
       meaning: "Asked someone to do something. The next verb is subjunctive.",
       examples: [
@@ -1014,11 +1136,13 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   34: [
     {
+      conceptId: "tiene-razon-en",
       word: "tiene razón en",
       meaning: "He’s right about. Grant a point.",
       examples: [{ es: "Tiene razón en el costo.", en: "He’s right about the cost." }],
     },
     {
+      conceptId: "donde-no-coincido",
       word: "donde no coincido",
       meaning: "Where I don’t agree. Locate the disagreement.",
       examples: [
@@ -1026,6 +1150,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "aun-asi",
       word: "aun así",
       meaning: "Even so. Keep your position after the concession.",
       examples: [{ es: "Aun así, no me convence.", en: "Even so, it doesn’t convince me." }],
@@ -1033,16 +1158,19 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   35: [
     {
+      conceptId: "que-relax",
       word: "qué relax",
       meaning: "Said against an obvious mess, this is sarcasm.",
       examples: [{ es: "Sí, claro, qué relax.", en: "Yes, of course, so relaxing." }],
     },
     {
+      conceptId: "no-en-serio",
       word: "no, en serio",
       meaning: "No, seriously. The repair after the joke.",
       examples: [{ es: "No, en serio.", en: "No, seriously." }],
     },
     {
+      conceptId: "era-broma",
       word: "era broma",
       meaning: "It was a joke.",
       examples: [{ es: "Era broma.", en: "It was a joke." }],
@@ -1050,12 +1178,14 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   36: [
     {
+      conceptId: "friend-register",
       word: "cañón / sale",
       meaning: "Friend register.",
       note: "These words sound natural with a friend. They sound too casual in a client thread.",
       examples: [{ es: "Está cañón, pero sale.", en: "It’s rough, but ok." }],
     },
     {
+      conceptId: "client-register",
       word: "complicado / prefiero",
       meaning: "Client register.",
       note: "Same idea as cañón and sale, said in a calmer professional voice.",
@@ -1065,6 +1195,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "quedo-al-pendiente",
       word: "quedo al pendiente",
       meaning: "I’ll keep an eye on it. Professional.",
       examples: [{ es: "Quedo al pendiente.", en: "I’ll keep an eye on it." }],
@@ -1072,16 +1203,19 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   37: [
     {
+      conceptId: "se-tardo",
       word: "se tardó",
       meaning: "Took a long time.",
       examples: [{ es: "El camión se tardó.", en: "The bus took forever." }],
     },
     {
+      conceptId: "past-perfect",
       word: "ya se habían ido",
       meaning: "They had already left.",
       examples: [{ es: "Ya se habían ido.", en: "They had already left." }],
     },
     {
+      conceptId: "marcar",
       word: "marcar",
       meaning: "To call someone, in casual Mexican Spanish.",
       examples: [
@@ -1091,6 +1225,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   38: [
     {
+      conceptId: "past-perfect",
       word: "había dicho",
       meaning: "What was already said before the night.",
       examples: [
@@ -1098,11 +1233,13 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "preterite",
       word: "conté",
       meaning: "The event of that night.",
       examples: [{ es: "A la mitad conté la historia.", en: "Halfway through I told the story." }],
     },
     {
+      conceptId: "imperfect",
       word: "ya se reían",
       meaning: "The scene while he spoke.",
       examples: [
@@ -1110,6 +1247,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "conditional-perfect",
       word: "si lo hubiera planeado",
       meaning: "Unreal past. Then habría.",
       examples: [
@@ -1122,6 +1260,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   39: [
     {
+      conceptId: "oye-le-movemos",
       word: "oye, ¿le movemos?",
       meaning: "Informal. Fits in a text.",
       examples: [
@@ -1129,6 +1268,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "podriamos-recorrer",
       word: "¿podríamos recorrer…?",
       meaning: "Professional. Fits in an email.",
       examples: [
@@ -1139,6 +1279,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "quedo-al-pendiente",
       word: "quedo al pendiente",
       meaning: "I’ll keep an eye on it.",
       examples: [{ es: "Quedo al pendiente.", en: "I’ll keep an eye on it." }],
@@ -1146,11 +1287,13 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   40: [
     {
+      conceptId: "concedo-que",
       word: "concedo que",
       meaning: "I grant that. Opens the other side.",
       examples: [{ es: "Concedo que el costo importa.", en: "I grant that cost matters." }],
     },
     {
+      conceptId: "ahora-bien",
       word: "ahora bien",
       meaning: "Now. Turns the argument.",
       examples: [
@@ -1158,6 +1301,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "en-cambio",
       word: "en cambio",
       meaning: "By contrast.",
       examples: [
@@ -1165,6 +1309,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "por-lo-tanto",
       word: "por lo tanto",
       meaning: "Therefore. Lands the conclusion.",
       examples: [
@@ -1174,6 +1319,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   41: [
     {
+      conceptId: "follow-up-answers",
       word: "follow-up answers",
       meaning: "Answer the question you were asked, in one or two sentences, then stop.",
       examples: [
@@ -1185,6 +1331,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
   ],
   42: [
     {
+      conceptId: "conditional-perfect",
       word: "si hubiera sabido",
       meaning: "If I had known. Then habría.",
       examples: [
@@ -1192,11 +1339,13 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
     {
+      conceptId: "aun-asi",
       word: "aun así",
       meaning: "Even so.",
       examples: [{ es: "Aun así, salió bien.", en: "Even so, it went well." }],
     },
     {
+      conceptId: "register",
       word: "register",
       meaning: "Same day, two ways of saying it.",
       examples: [

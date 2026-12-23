@@ -92,7 +92,33 @@
     text-wrap: pretty;
   }
 
+  @keyframes celebration-confetti {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -8vh, 0) rotate(0deg);
+    }
+    8% {
+      opacity: 1;
+    }
+    75% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--drift, 0), 108vh, 0) rotate(720deg);
+    }
+  }
+
+  .celebration-confetti {
+    animation-name: celebration-confetti;
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+    animation-fill-mode: both;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .celebration-confetti {
+      display: none;
+    }
     html {
       scroll-behavior: auto;
     }
