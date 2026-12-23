@@ -7,7 +7,7 @@ import {
   recordConceptEvidence,
   seedConceptMastery,
 } from "./concept-mastery"
-import { getLessonMeta, LESSONS, NODE_ORDER } from "./curriculum"
+import { getLessonMeta, LAST_LESSON, LESSONS, NODE_ORDER } from "./curriculum"
 import type {
   AttemptRecord,
   BankItem,
@@ -266,24 +266,18 @@ export function lessonIsComplete(state: TutorState, lessonNumber: number): boole
 
 /** Earliest lesson that still has unfinished nodes (or isn’t marked accomplished). */
 export function currentLessonNumber(state: TutorState): number {
-  for (let number = 1; number <= 42; number++) {
+  for (let number = 1; number <= LAST_LESSON; number++) {
     if (!lessonIsComplete(state, number)) return number
   }
-  return 42
+  return LAST_LESSON
 }
 
-export function canOpenLesson(state: TutorState, lessonNumber: number): boolean {
-  return lessonNumber <= state.unlockedThrough
+export function canOpenLesson(_state: TutorState, lessonNumber: number): boolean {
+  return lessonNumber >= 1 && lessonNumber <= LAST_LESSON
 }
 
 export function canOpenNode(state: TutorState, lessonNumber: number, kind: NodeKind): boolean {
-  if (!canOpenLesson(state, lessonNumber)) return false
-  const index = NODE_ORDER.indexOf(kind)
-  if (index <= 0) return true
-  for (let i = 0; i < index; i++) {
-    if (!isNodeComplete(state, lessonNumber, NODE_ORDER[i])) return false
-  }
-  return true
+  return canOpenLesson(state, lessonNumber) && NODE_ORDER.indexOf(kind) !== -1
 }
 
 export function nextLessonNode(state: TutorState): { lessonNumber: number; kind: NodeKind } | null {
@@ -346,7 +340,7 @@ export function displayStatus(state: TutorState, lessonNumber: number): LessonSt
 }
 
 function nextUnlockTarget(fromLesson: number): number {
-  return Math.min(42, fromLesson + 1)
+  return Math.min(LAST_LESSON, fromLesson + 1)
 }
 
 export function completeNode(state: TutorState, id: string, minutes: number, now = new Date()): TutorState {
@@ -450,7 +444,7 @@ function attemptConceptLookup(state: TutorState): Record<string, string[]> {
     lookup["bank:" + bank[i].id] = ids
     lookup["review-" + bank[i].id] = ids
   }
-  for (let n = 1; n <= 42; n++) {
+  for (let n = 1; n <= LAST_LESSON; n++) {
     const nodes = buildLessonNodes(n)
     for (let i = 0; i < nodes.length; i++) {
       const exercises = nodes[i].exercises

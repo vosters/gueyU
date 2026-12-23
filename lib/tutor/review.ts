@@ -1,6 +1,7 @@
 import type { ConceptStatus, Exercise, TutorState } from "./types"
 import { allBankItems, dueBankItems } from "./progress"
 import { getConcept } from "./concepts"
+import { LAST_LESSON } from "./curriculum"
 import { LESSON_DEFS } from "./lesson-data"
 import { isConceptDue, metConceptIds, statusRank } from "./concept-mastery"
 
@@ -48,7 +49,7 @@ function phrasesFor(state: TutorState, conceptId: string): PracticePhrase[] {
       bankId: item.id,
     })
   }
-  for (let n = 1; n <= 42; n++) {
+  for (let n = 1; n <= LAST_LESSON; n++) {
     const def = LESSON_DEFS[n]
     if (!def) continue
     const pairs = def.pairs.concat(def.grammar)

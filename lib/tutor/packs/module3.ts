@@ -303,7 +303,7 @@ export const MODULE_3: Record<number, LessonDef> = {
   42: {
     dialogue: "Si hubiera sabido el tráfico, habría salido antes. Aun así, la junta salió bien. Le dije al cliente que podíamos recorrerla, y a mis amigos les dije que estaba cañón. Mismo día, dos registros, una decisión: no vendo la mayoría.",
     dialogueEn: "If I had known about the traffic, I would have left earlier. Even so, the meeting went well. I told the client we could push it, and I told my friends it was rough. Same day, two registers, one decision: I'm not selling the majority.",
-    grammarRule: "B2 check. Use the tense and the register the sentence asks for. A Spain-only phrasing is not the target if a Mexican one is given.",
+    grammarRule: "Module 3 check. Use the tense and the register the sentence asks for. A Spain-only phrasing is not the target if a Mexican one is given.",
     pairs: [
       { es: "Si hubiera sabido, habría salido antes.", en: "If I had known, I would have left earlier.", conceptIds: ["conditional-perfect"] },
       { es: "Aun así, salió bien.", en: "Even so, it went well.", conceptIds: ["salir", "aun-asi"] },

@@ -1354,4 +1354,4822 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       ],
     },
   ],
+
+  43: [
+    {
+      "conceptId": "alto",
+      "word": "alto",
+      "meaning": "Tall, or high.",
+      "examples": [
+        {
+          "es": "Mi hermano es más alto que yo.",
+          "en": "My brother is taller than me."
+        },
+        {
+          "es": "Una mujer alta entró a la oficina.",
+          "en": "A tall woman walked into the office."
+        }
+      ],
+      "note": "Alto agrees with the noun. Más alto que means taller than."
+    },
+    {
+      "conceptId": "bajo",
+      "word": "bajo",
+      "meaning": "Short, or low.",
+      "examples": [
+        {
+          "es": "La mesa es baja.",
+          "en": "The table is low."
+        },
+        {
+          "es": "Mi hermana es baja.",
+          "en": "My sister is short."
+        }
+      ],
+      "note": "Bajo is short for a person and low for a thing."
+    },
+    {
+      "conceptId": "fuerte",
+      "word": "fuerte",
+      "meaning": "Strong.",
+      "examples": [
+        {
+          "es": "Yo soy más fuerte.",
+          "en": "I’m stronger."
+        },
+        {
+          "es": "El café está fuerte.",
+          "en": "The coffee is strong."
+        }
+      ],
+      "note": "Fuerte does not change for gender. A loud sound can also be fuerte."
+    },
+    {
+      "conceptId": "ocupado",
+      "word": "ocupado",
+      "meaning": "Busy.",
+      "examples": [
+        {
+          "es": "Hoy está ocupado.",
+          "en": "He’s busy today."
+        },
+        {
+          "es": "Estoy ocupada hoy.",
+          "en": "I’m busy today."
+        }
+      ],
+      "note": "Estar ocupado is a state today. A bathroom can also be ocupado."
+    },
+    {
+      "conceptId": "preocupado",
+      "word": "preocupado",
+      "meaning": "Worried.",
+      "examples": [
+        {
+          "es": "Está un poco preocupado.",
+          "en": "He’s a little worried."
+        },
+        {
+          "es": "Estoy preocupada.",
+          "en": "I’m worried."
+        }
+      ]
+    },
+    {
+      "conceptId": "triste",
+      "word": "triste",
+      "meaning": "Sad.",
+      "examples": [
+        {
+          "es": "Estoy triste porque se canceló.",
+          "en": "I’m sad because it was canceled."
+        }
+      ]
+    },
+    {
+      "conceptId": "loco",
+      "word": "loco",
+      "meaning": "Crazy.",
+      "examples": [
+        {
+          "es": "No estoy loco.",
+          "en": "I’m not crazy."
+        },
+        {
+          "es": "¿Estás loca?",
+          "en": "Are you crazy?"
+        }
+      ],
+      "note": "¿Estás loco? is common and blunt."
+    },
+    {
+      "conceptId": "viejo",
+      "word": "viejo",
+      "meaning": "Old.",
+      "examples": [
+        {
+          "es": "El libro es viejo.",
+          "en": "The book is old."
+        },
+        {
+          "es": "Su jefe es viejo.",
+          "en": "His boss is old."
+        }
+      ],
+      "note": "Viejo is normal for things. For a person, mayor is kinder.",
+      "related": [
+        {
+          "conceptId": "mayor",
+          "form": "mayor",
+          "meaning": "Older, or elderly.",
+          "examples": [
+            {
+              "es": "Mi abuelo es mayor.",
+              "en": "My grandfather is elderly."
+            }
+          ],
+          "note": "Mayor is the safer word for an older person."
+        }
+      ]
+    },
+    {
+      "conceptId": "pequeno",
+      "word": "pequeño",
+      "meaning": "Small.",
+      "examples": [
+        {
+          "es": "El departamento es pequeño.",
+          "en": "The apartment is small."
+        },
+        {
+          "es": "La caja es pequeña.",
+          "en": "The box is small."
+        }
+      ]
+    },
+    {
+      "conceptId": "buen",
+      "word": "buen",
+      "meaning": "Good, before a masculine singular noun.",
+      "examples": [
+        {
+          "es": "Es un buen día para caminar.",
+          "en": "It’s a good day to walk."
+        },
+        {
+          "es": "Un buen café, por favor.",
+          "en": "A good coffee, please."
+        }
+      ],
+      "note": "Bueno becomes buen only before a masculine singular noun.",
+      "related": [
+        {
+          "conceptId": "primer",
+          "form": "primer",
+          "meaning": "First, before a masculine singular noun.",
+          "examples": [
+            {
+              "es": "Vivo en el primer piso.",
+              "en": "I live on the first floor."
+            }
+          ],
+          "note": "Primero becomes primer in that same slot."
+        }
+      ]
+    }
+  ],
+  44: [
+    {
+      "conceptId": "nuevo",
+      "word": "nuevo",
+      "meaning": "New.",
+      "examples": [
+        {
+          "es": "Tengo un celular nuevo.",
+          "en": "I have a new phone."
+        },
+        {
+          "es": "El depa nuevo es pequeño.",
+          "en": "The new apartment is small."
+        }
+      ],
+      "note": "Nuevo usually follows the noun."
+    },
+    {
+      "conceptId": "importante",
+      "word": "importante",
+      "meaning": "Important.",
+      "examples": [
+        {
+          "es": "La renta es importante.",
+          "en": "The rent is important."
+        },
+        {
+          "es": "Es importante llegar temprano.",
+          "en": "It’s important to arrive early."
+        }
+      ]
+    },
+    {
+      "conceptId": "posible",
+      "word": "posible",
+      "meaning": "Possible.",
+      "examples": [
+        {
+          "es": "¿Es posible pagar menos?",
+          "en": "Is it possible to pay less?"
+        }
+      ],
+      "related": [
+        {
+          "conceptId": "imposible",
+          "form": "imposible",
+          "meaning": "Impossible.",
+          "examples": [
+            {
+              "es": "No es imposible.",
+              "en": "It isn’t impossible."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "conceptId": "igual",
+      "word": "igual",
+      "meaning": "The same.",
+      "examples": [
+        {
+          "es": "No es igual al de antes.",
+          "en": "It isn’t the same as the last one."
+        },
+        {
+          "es": "No es igual a la foto.",
+          "en": "It isn’t the same as the photo."
+        }
+      ],
+      "note": "Igual a means the same as."
+    },
+    {
+      "conceptId": "raro",
+      "word": "raro",
+      "meaning": "Strange, or odd.",
+      "examples": [
+        {
+          "es": "El otro era raro.",
+          "en": "The other one was strange."
+        }
+      ],
+      "note": "In everyday talk, raro is strange."
+    },
+    {
+      "conceptId": "normal",
+      "word": "normal",
+      "meaning": "Normal.",
+      "examples": [
+        {
+          "es": "Este es normal.",
+          "en": "This one is normal."
+        }
+      ]
+    },
+    {
+      "conceptId": "necesario",
+      "word": "necesario",
+      "meaning": "Necessary.",
+      "examples": [
+        {
+          "es": "Es necesario firmar hoy.",
+          "en": "It’s necessary to sign today."
+        }
+      ]
+    },
+    {
+      "conceptId": "rapido",
+      "word": "rápido",
+      "meaning": "Fast, or quickly.",
+      "examples": [
+        {
+          "es": "Ven rápido.",
+          "en": "Come quickly."
+        },
+        {
+          "es": "El camión es rápido.",
+          "en": "The bus is fast."
+        }
+      ],
+      "note": "After a verb, rápido means quickly."
+    },
+    {
+      "conceptId": "seguro",
+      "word": "seguro",
+      "meaning": "Sure, or safe.",
+      "examples": [
+        {
+          "es": "Estoy seguro de que sí.",
+          "en": "I’m sure that yes."
+        },
+        {
+          "es": "El barrio es seguro.",
+          "en": "The neighborhood is safe."
+        }
+      ],
+      "note": "Estar seguro is sure. Ser seguro is safe."
+    },
+    {
+      "conceptId": "diferente",
+      "word": "diferente",
+      "meaning": "Different.",
+      "examples": [
+        {
+          "es": "Es diferente a lo que pensé.",
+          "en": "It’s different from what I thought."
+        }
+      ],
+      "note": "En México, diferente a is the everyday form."
+    }
+  ],
+  45: [
+    {
+      "conceptId": "familia",
+      "word": "familia",
+      "meaning": "Family.",
+      "examples": [
+        {
+          "es": "Mi familia llega el domingo.",
+          "en": "My family arrives on Sunday."
+        },
+        {
+          "es": "Toda la familia come aquí.",
+          "en": "The whole family eats here."
+        }
+      ],
+      "note": "Familia is singular."
+    },
+    {
+      "conceptId": "padre",
+      "word": "padre",
+      "meaning": "Father.",
+      "examples": [
+        {
+          "es": "Mi padre viene en camión.",
+          "en": "My father comes by bus."
+        },
+        {
+          "es": "Mi papá viene el domingo.",
+          "en": "My dad comes on Sunday."
+        }
+      ],
+      "note": "At home, papá is more natural than padre."
+    },
+    {
+      "conceptId": "madre",
+      "word": "madre",
+      "meaning": "Mother.",
+      "examples": [
+        {
+          "es": "Mi madre trabaja ese día.",
+          "en": "My mother works that day."
+        },
+        {
+          "es": "Mi hija se queda con mi madre.",
+          "en": "My daughter stays with my mother."
+        }
+      ],
+      "note": "At home, mamá is more natural than madre."
+    },
+    {
+      "conceptId": "hijo",
+      "word": "hijo",
+      "meaning": "Son.",
+      "examples": [
+        {
+          "es": "Mi hijo se queda con mi abuela.",
+          "en": "My son stays with my grandmother."
+        }
+      ]
+    },
+    {
+      "conceptId": "hija",
+      "word": "hija",
+      "meaning": "Daughter.",
+      "examples": [
+        {
+          "es": "Mi hija tiene ocho años.",
+          "en": "My daughter is eight."
+        }
+      ]
+    },
+    {
+      "conceptId": "esposa",
+      "word": "esposa",
+      "meaning": "Wife.",
+      "examples": [
+        {
+          "es": "Mi esposa trabaja el domingo.",
+          "en": "My wife works on Sunday."
+        },
+        {
+          "es": "Su esposa se llama Laura.",
+          "en": "His wife’s name is Laura."
+        }
+      ],
+      "related": [
+        {
+          "conceptId": "esposo",
+          "form": "esposo",
+          "meaning": "Husband.",
+          "examples": [
+            {
+              "es": "Él es mi esposo.",
+              "en": "He is my husband."
+            }
+          ],
+          "note": "Marido is also common for husband."
+        }
+      ]
+    },
+    {
+      "conceptId": "hermano",
+      "word": "hermano",
+      "meaning": "Brother.",
+      "examples": [
+        {
+          "es": "Mi hermano recoge a todos.",
+          "en": "My brother picks everyone up."
+        },
+        {
+          "es": "Mis hermanos llegan juntos.",
+          "en": "My siblings arrive together."
+        }
+      ],
+      "note": "Hermanos can mean siblings."
+    },
+    {
+      "conceptId": "gente",
+      "word": "gente",
+      "meaning": "People.",
+      "examples": [
+        {
+          "es": "Hay mucha gente en la terminal.",
+          "en": "There are a lot of people at the station."
+        },
+        {
+          "es": "Hay mucha gente.",
+          "en": "There are a lot of people."
+        }
+      ],
+      "note": "Gente is singular."
+    },
+    {
+      "conceptId": "hombre",
+      "word": "hombre",
+      "meaning": "Man.",
+      "examples": [
+        {
+          "es": "Un hombre preguntó por la salida.",
+          "en": "A man asked about the exit."
+        }
+      ]
+    },
+    {
+      "conceptId": "mujer",
+      "word": "mujer",
+      "meaning": "Woman.",
+      "examples": [
+        {
+          "es": "Una mujer espera en la puerta.",
+          "en": "A woman is waiting at the door."
+        }
+      ]
+    },
+    {
+      "conceptId": "abuelo",
+      "word": "abuelo",
+      "meaning": "Grandfather.",
+      "examples": [
+        {
+          "es": "Mi abuelo vive en Puebla.",
+          "en": "My grandfather lives in Puebla."
+        },
+        {
+          "es": "Mi abuelo es mayor.",
+          "en": "My grandfather is elderly."
+        }
+      ],
+      "note": "Abuela is grandmother."
+    }
+  ],
+  46: [
+    {
+      "conceptId": "hola",
+      "word": "hola",
+      "meaning": "Hi.",
+      "examples": [
+        {
+          "es": "Hola, ¿cómo estás?",
+          "en": "Hi, how are you?"
+        },
+        {
+          "es": "Hola, buenos días.",
+          "en": "Hi, good morning."
+        }
+      ]
+    },
+    {
+      "conceptId": "buenos-dias",
+      "word": "buenos días",
+      "meaning": "Good morning.",
+      "examples": [
+        {
+          "es": "Buenos días, señora.",
+          "en": "Good morning, ma’am."
+        }
+      ],
+      "note": "Buenos días until about noon.",
+      "related": [
+        {
+          "conceptId": "buenas-tardes",
+          "form": "buenas tardes",
+          "meaning": "Good afternoon.",
+          "examples": [
+            {
+              "es": "Buenas tardes.",
+              "en": "Good afternoon."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "conceptId": "perdon",
+      "word": "perdón",
+      "meaning": "Sorry.",
+      "examples": [
+        {
+          "es": "Perdón por llegar tarde.",
+          "en": "Sorry for arriving late."
+        },
+        {
+          "es": "Perdón, ¿dónde está la salida?",
+          "en": "Sorry, where is the exit?"
+        }
+      ],
+      "note": "Disculpe is more careful with a stranger."
+    },
+    {
+      "conceptId": "por-favor",
+      "word": "por favor",
+      "meaning": "Please.",
+      "examples": [
+        {
+          "es": "¿Me pasas la sal, por favor?",
+          "en": "Can you pass me the salt, please?"
+        },
+        {
+          "es": "Un café, por favor.",
+          "en": "A coffee, please."
+        }
+      ]
+    },
+    {
+      "conceptId": "claro",
+      "word": "claro",
+      "meaning": "Sure. Of course.",
+      "examples": [
+        {
+          "es": "Claro.",
+          "en": "Sure."
+        },
+        {
+          "es": "Claro que sí.",
+          "en": "Of course."
+        }
+      ],
+      "note": "Claro is not only the adjective clear."
+    },
+    {
+      "conceptId": "genial",
+      "word": "genial",
+      "meaning": "Great. Awesome.",
+      "examples": [
+        {
+          "es": "Qué genial que viniste.",
+          "en": "How great that you came."
+        }
+      ]
+    },
+    {
+      "conceptId": "seguro",
+      "word": "seguro",
+      "meaning": "Sure, or safe.",
+      "examples": [
+        {
+          "es": "Estoy seguro de que sí.",
+          "en": "I’m sure that yes."
+        }
+      ],
+      "note": "Estar seguro is sure. Ser seguro is safe."
+    },
+    {
+      "conceptId": "suerte",
+      "word": "suerte",
+      "meaning": "Luck.",
+      "examples": [
+        {
+          "es": "Suerte en la junta.",
+          "en": "Good luck in the meeting."
+        },
+        {
+          "es": "Suerte.",
+          "en": "Good luck."
+        }
+      ],
+      "note": "Suerte on its own is the wish."
+    },
+    {
+      "conceptId": "adios",
+      "word": "adiós",
+      "meaning": "Goodbye.",
+      "examples": [
+        {
+          "es": "Adiós, nos vemos.",
+          "en": "Bye, see you."
+        },
+        {
+          "es": "Adiós.",
+          "en": "Goodbye."
+        }
+      ],
+      "note": "Nos vemos is the lighter goodbye."
+    },
+    {
+      "conceptId": "gracias",
+      "word": "gracias",
+      "meaning": "Thank you.",
+      "examples": [
+        {
+          "es": "Gracias. No hay de qué.",
+          "en": "Thanks. Don’t mention it."
+        }
+      ]
+    }
+  ],
+  47: [
+    {
+      "conceptId": "decir",
+      "word": "decir",
+      "meaning": "To say, or to tell.",
+      "examples": [
+        {
+          "es": "Dime qué pasó.",
+          "en": "Tell me what happened."
+        },
+        {
+          "es": "Digo la verdad.",
+          "en": "I tell the truth."
+        }
+      ],
+      "note": "Digo, dices, dice. Dime is tell me."
+    },
+    {
+      "conceptId": "mirar",
+      "word": "mirar",
+      "meaning": "To look at.",
+      "examples": [
+        {
+          "es": "Mira, no encuentro las llaves.",
+          "en": "Look, I can’t find the keys."
+        }
+      ],
+      "note": "Mirar is to look. Ver is to see."
+    },
+    {
+      "conceptId": "encontrar",
+      "word": "encontrar",
+      "meaning": "To find.",
+      "examples": [
+        {
+          "es": "No encuentro el teléfono.",
+          "en": "I can’t find the phone."
+        }
+      ],
+      "note": "Encuentro, encuentras, encuentra."
+    },
+    {
+      "conceptId": "escuchar",
+      "word": "escuchar",
+      "meaning": "To listen.",
+      "examples": [
+        {
+          "es": "Escucha un momento.",
+          "en": "Listen for a moment."
+        }
+      ],
+      "note": "Escuchar is to listen. Oír is to hear."
+    },
+    {
+      "conceptId": "entrar",
+      "word": "entrar",
+      "meaning": "To go in.",
+      "examples": [
+        {
+          "es": "Entra a la cocina.",
+          "en": "Go into the kitchen."
+        },
+        {
+          "es": "Entro a la oficina a las nueve.",
+          "en": "I go into the office at nine."
+        }
+      ],
+      "note": "Entrar a, in everyday Mexican Spanish."
+    },
+    {
+      "conceptId": "buscar",
+      "word": "buscar",
+      "meaning": "To look for.",
+      "examples": [
+        {
+          "es": "Busca en la cocina.",
+          "en": "Look in the kitchen."
+        },
+        {
+          "es": "Busco un departamento.",
+          "en": "I’m looking for an apartment."
+        }
+      ],
+      "note": "Do not add para after buscar."
+    },
+    {
+      "conceptId": "poner",
+      "word": "poner",
+      "meaning": "To put.",
+      "examples": [
+        {
+          "es": "Yo pongo el agua.",
+          "en": "I’ll put the water on."
+        },
+        {
+          "es": "Ponlo en la mesa.",
+          "en": "Put it on the table."
+        }
+      ],
+      "note": "Pongo, pones, pone. The tú command is pon."
+    },
+    {
+      "conceptId": "ayudar",
+      "word": "ayudar",
+      "meaning": "To help.",
+      "examples": [
+        {
+          "es": "Te ayudo a buscar.",
+          "en": "I’ll help you look."
+        },
+        {
+          "es": "Te ayudo a cocinar.",
+          "en": "I’ll help you cook."
+        }
+      ],
+      "note": "Ayudar a + infinitive."
+    },
+    {
+      "conceptId": "comprar",
+      "word": "comprar",
+      "meaning": "To buy.",
+      "examples": [
+        {
+          "es": "Hay que comprar otras.",
+          "en": "We have to buy others."
+        }
+      ]
+    },
+    {
+      "conceptId": "comer",
+      "word": "comer",
+      "meaning": "To eat.",
+      "examples": [
+        {
+          "es": "Luego comemos.",
+          "en": "Then we eat."
+        },
+        {
+          "es": "Como en casa.",
+          "en": "I eat at home."
+        }
+      ]
+    }
+  ],
+  48: [
+    {
+      "conceptId": "ropa",
+      "word": "ropa",
+      "meaning": "Clothes.",
+      "examples": [
+        {
+          "es": "Dejé la ropa en la cama.",
+          "en": "I left the clothes on the bed."
+        },
+        {
+          "es": "La ropa está en la cama.",
+          "en": "The clothes are on the bed."
+        }
+      ],
+      "note": "Ropa is singular."
+    },
+    {
+      "conceptId": "cama",
+      "word": "cama",
+      "meaning": "Bed.",
+      "examples": [
+        {
+          "es": "La cama es pequeña.",
+          "en": "The bed is small."
+        }
+      ]
+    },
+    {
+      "conceptId": "libro",
+      "word": "libro",
+      "meaning": "Book.",
+      "examples": [
+        {
+          "es": "El libro está en el baño.",
+          "en": "The book is in the bathroom."
+        },
+        {
+          "es": "Compré un libro.",
+          "en": "I bought a book."
+        }
+      ]
+    },
+    {
+      "conceptId": "bano",
+      "word": "baño",
+      "meaning": "Bathroom.",
+      "examples": [
+        {
+          "es": "Voy al baño.",
+          "en": "I’m going to the bathroom."
+        },
+        {
+          "es": "Cierra la puerta del baño.",
+          "en": "Close the bathroom door."
+        }
+      ]
+    },
+    {
+      "conceptId": "comida",
+      "word": "comida",
+      "meaning": "Food, or a meal.",
+      "examples": [
+        {
+          "es": "La comida está en la mesa.",
+          "en": "The food is on the table."
+        },
+        {
+          "es": "Necesito comprar comida.",
+          "en": "I need to buy food."
+        }
+      ]
+    },
+    {
+      "conceptId": "telefono",
+      "word": "teléfono",
+      "meaning": "Phone.",
+      "examples": [
+        {
+          "es": "¿Me pasas el teléfono?",
+          "en": "Can you pass me the phone?"
+        },
+        {
+          "es": "¿Dónde está mi teléfono?",
+          "en": "Where is my phone?"
+        }
+      ],
+      "note": "For a mobile, people usually say celular.",
+      "related": [
+        {
+          "conceptId": "celular",
+          "form": "celular",
+          "meaning": "Cell phone.",
+          "examples": [
+            {
+              "es": "El celular no tiene batería.",
+              "en": "The phone has no battery."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "conceptId": "tienda",
+      "word": "tienda",
+      "meaning": "Store.",
+      "examples": [
+        {
+          "es": "Voy a la tienda.",
+          "en": "I’m going to the store."
+        },
+        {
+          "es": "La tienda abre a las nueve.",
+          "en": "The store opens at nine."
+        }
+      ]
+    },
+    {
+      "conceptId": "escuela",
+      "word": "escuela",
+      "meaning": "School.",
+      "examples": [
+        {
+          "es": "Luego voy a la escuela.",
+          "en": "Then I’m going to the school."
+        },
+        {
+          "es": "Mi hija sale de la escuela a las dos.",
+          "en": "My daughter leaves school at two."
+        }
+      ]
+    },
+    {
+      "conceptId": "carro",
+      "word": "carro",
+      "meaning": "Car.",
+      "examples": [
+        {
+          "es": "El carro está afuera.",
+          "en": "The car is outside."
+        },
+        {
+          "es": "El carro es nuevo.",
+          "en": "The car is new."
+        }
+      ],
+      "note": "Carro is the everyday word in Mexico.",
+      "related": [
+        {
+          "conceptId": "coche",
+          "form": "coche",
+          "meaning": "Car.",
+          "examples": [
+            {
+              "es": "El coche está en la calle.",
+              "en": "The car is on the street."
+            }
+          ],
+          "note": "Coche is understood in Mexico and more common in Spain."
+        }
+      ]
+    },
+    {
+      "conceptId": "puerta",
+      "word": "puerta",
+      "meaning": "Door.",
+      "examples": [
+        {
+          "es": "Cierra la puerta del baño.",
+          "en": "Close the bathroom door."
+        }
+      ]
+    }
+  ],
+  49: [
+    {
+      "conceptId": "demasiado",
+      "word": "demasiado",
+      "meaning": "Too. Too much.",
+      "examples": [
+        {
+          "es": "El café está demasiado caliente.",
+          "en": "The coffee is too hot."
+        },
+        {
+          "es": "Está demasiado caro.",
+          "en": "It’s too expensive."
+        }
+      ],
+      "note": "Demasiado is too. Muy is very."
+    },
+    {
+      "conceptId": "minuto",
+      "word": "minuto",
+      "meaning": "Minute.",
+      "examples": [
+        {
+          "es": "Espera un minuto.",
+          "en": "Wait a minute."
+        }
+      ]
+    },
+    {
+      "conceptId": "siempre",
+      "word": "siempre",
+      "meaning": "Always.",
+      "examples": [
+        {
+          "es": "Siempre pido el de olla.",
+          "en": "I always order the pot coffee."
+        },
+        {
+          "es": "Siempre espero un minuto.",
+          "en": "I always wait a minute."
+        }
+      ]
+    },
+    {
+      "conceptId": "todavia",
+      "word": "todavía",
+      "meaning": "Still. Yet.",
+      "examples": [
+        {
+          "es": "Todavía no llega.",
+          "en": "It still hasn’t arrived."
+        },
+        {
+          "es": "Todavía no estoy listo.",
+          "en": "I’m not ready yet."
+        }
+      ],
+      "note": "Todavía no means not yet."
+    },
+    {
+      "conceptId": "tampoco",
+      "word": "tampoco",
+      "meaning": "Neither. Not either.",
+      "examples": [
+        {
+          "es": "Tampoco quiero ese.",
+          "en": "I don’t want that one either."
+        },
+        {
+          "es": "Yo tampoco.",
+          "en": "Me neither."
+        }
+      ]
+    },
+    {
+      "conceptId": "bastante",
+      "word": "bastante",
+      "meaning": "Quite. Enough.",
+      "examples": [
+        {
+          "es": "Está bastante lejos.",
+          "en": "It’s pretty far."
+        }
+      ]
+    },
+    {
+      "conceptId": "ademas",
+      "word": "además",
+      "meaning": "Besides. Also.",
+      "examples": [
+        {
+          "es": "Además, cierra pronto.",
+          "en": "Besides, it closes soon."
+        }
+      ],
+      "related": [
+        {
+          "conceptId": "pronto",
+          "form": "pronto",
+          "meaning": "Soon.",
+          "examples": [
+            {
+              "es": "Llego pronto.",
+              "en": "I’ll arrive soon."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "conceptId": "arriba",
+      "word": "arriba",
+      "meaning": "Up. Upstairs.",
+      "examples": [
+        {
+          "es": "El baño está arriba.",
+          "en": "The bathroom is upstairs."
+        }
+      ]
+    },
+    {
+      "conceptId": "derecha",
+      "word": "derecha",
+      "meaning": "Right.",
+      "examples": [
+        {
+          "es": "Está a la derecha.",
+          "en": "It’s on the right."
+        },
+        {
+          "es": "El baño está a la derecha.",
+          "en": "The bathroom is on the right."
+        }
+      ],
+      "note": "A la derecha.",
+      "related": [
+        {
+          "conceptId": "izquierda",
+          "form": "izquierda",
+          "meaning": "Left.",
+          "examples": [
+            {
+              "es": "Gira a la izquierda.",
+              "en": "Turn left."
+            }
+          ],
+          "note": "A la izquierda."
+        }
+      ]
+    },
+    {
+      "conceptId": "adentro",
+      "word": "adentro",
+      "meaning": "Inside.",
+      "examples": [
+        {
+          "es": "La caja está adentro.",
+          "en": "The register is inside."
+        }
+      ],
+      "related": [
+        {
+          "conceptId": "afuera",
+          "form": "afuera",
+          "meaning": "Outside.",
+          "examples": [
+            {
+              "es": "No está afuera.",
+              "en": "It isn’t outside."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  50: [
+    {
+      "conceptId": "ultimo",
+      "word": "último",
+      "meaning": "Last, or latest.",
+      "note": "Último usually comes before the noun.",
+      "examples": [
+        {
+          "es": "Es la última vez.",
+          "en": "It’s the last time."
+        },
+        {
+          "es": "La última semana fue difícil.",
+          "en": "Last week was difficult."
+        }
+      ]
+    },
+    {
+      "conceptId": "malo",
+      "word": "malo",
+      "meaning": "Bad.",
+      "note": "Malo becomes mal before a masculine singular noun: mal tiempo.",
+      "examples": [
+        {
+          "es": "La comida estaba mala.",
+          "en": "The food was bad."
+        },
+        {
+          "es": "Hace mal tiempo.",
+          "en": "The weather is bad."
+        }
+      ]
+    },
+    {
+      "conceptId": "segundo",
+      "word": "segundo",
+      "meaning": "Second.",
+      "note": "Segundo can also mean a second of time.",
+      "examples": [
+        {
+          "es": "Pedí el segundo.",
+          "en": "I ordered the second one."
+        }
+      ]
+    },
+    {
+      "conceptId": "correcto",
+      "word": "correcto",
+      "meaning": "Correct. Right.",
+      "examples": [
+        {
+          "es": "Está correcto.",
+          "en": "It’s correct."
+        },
+        {
+          "es": "La respuesta es correcta.",
+          "en": "The answer is correct."
+        }
+      ]
+    },
+    {
+      "conceptId": "bonito",
+      "word": "bonito",
+      "meaning": "Pretty.",
+      "examples": [
+        {
+          "es": "El vaso es bonito.",
+          "en": "The glass is pretty."
+        }
+      ]
+    },
+    {
+      "conceptId": "proximo",
+      "word": "próximo",
+      "meaning": "Next.",
+      "note": "Próximo usually comes before the noun.",
+      "examples": [
+        {
+          "es": "La próxima semana vuelvo.",
+          "en": "Next week I’ll come back."
+        }
+      ]
+    },
+    {
+      "conceptId": "perfecto",
+      "word": "perfecto",
+      "meaning": "Perfect.",
+      "examples": [
+        {
+          "es": "El trato fue perfecto.",
+          "en": "The service was perfect."
+        }
+      ]
+    },
+    {
+      "conceptId": "tranquilo",
+      "word": "tranquilo",
+      "meaning": "Calm.",
+      "note": "Tranquilo can also mean don’t worry.",
+      "examples": [
+        {
+          "es": "El lugar está tranquilo.",
+          "en": "The place is calm."
+        },
+        {
+          "es": "Tranquilo, no pasa nada.",
+          "en": "Don’t worry, it’s fine."
+        }
+      ]
+    },
+    {
+      "conceptId": "hermoso",
+      "word": "hermoso",
+      "meaning": "Beautiful.",
+      "examples": [
+        {
+          "es": "La taza es hermosa.",
+          "en": "The cup is beautiful."
+        }
+      ]
+    },
+    {
+      "conceptId": "junto",
+      "word": "junto",
+      "meaning": "Together.",
+      "note": "Juntos means together. Junta is a meeting.",
+      "examples": [
+        {
+          "es": "Vinimos juntos.",
+          "en": "We came together."
+        },
+        {
+          "es": "Llegamos juntos.",
+          "en": "We arrived together."
+        }
+      ]
+    }
+  ],
+  51: [
+    {
+      "conceptId": "negro",
+      "word": "negro",
+      "meaning": "Black.",
+      "note": "Colors follow the noun and agree.",
+      "examples": [
+        {
+          "es": "Quiero la camisa negra.",
+          "en": "I want the black shirt."
+        },
+        {
+          "es": "Tengo un carro negro.",
+          "en": "I have a black car."
+        }
+      ]
+    },
+    {
+      "conceptId": "blanco",
+      "word": "blanco",
+      "meaning": "White.",
+      "examples": [
+        {
+          "es": "No la blanca.",
+          "en": "Not the white one."
+        }
+      ]
+    },
+    {
+      "conceptId": "rojo",
+      "word": "rojo",
+      "meaning": "Red.",
+      "examples": [
+        {
+          "es": "La roja es más larga.",
+          "en": "The red one is longer."
+        }
+      ]
+    },
+    {
+      "conceptId": "largo",
+      "word": "largo",
+      "meaning": "Long.",
+      "note": "Largo is length. Height uses alto.",
+      "examples": [
+        {
+          "es": "La calle es larga.",
+          "en": "The street is long."
+        }
+      ]
+    },
+    {
+      "conceptId": "especial",
+      "word": "especial",
+      "meaning": "Special.",
+      "examples": [
+        {
+          "es": "Es un café especial.",
+          "en": "It’s a special coffee."
+        }
+      ]
+    },
+    {
+      "conceptId": "interesante",
+      "word": "interesante",
+      "meaning": "Interesting.",
+      "examples": [
+        {
+          "es": "El libro está interesante.",
+          "en": "The book is interesting."
+        },
+        {
+          "es": "Es una pregunta interesante.",
+          "en": "It’s an interesting question."
+        }
+      ]
+    },
+    {
+      "conceptId": "pobre",
+      "word": "pobre",
+      "meaning": "Poor.",
+      "examples": [
+        {
+          "es": "El barrio no es pobre.",
+          "en": "The neighborhood isn’t poor."
+        }
+      ]
+    },
+    {
+      "conceptId": "peor",
+      "word": "peor",
+      "meaning": "Worse. Worst.",
+      "note": "Mejor is better.",
+      "examples": [
+        {
+          "es": "Hoy el café está peor.",
+          "en": "Today the coffee is worse."
+        },
+        {
+          "es": "Este café está peor que el de ayer.",
+          "en": "This coffee is worse than yesterday’s."
+        }
+      ]
+    },
+    {
+      "conceptId": "abierto",
+      "word": "abierto",
+      "meaning": "Open.",
+      "note": "Estar abierta: the store is open right now.",
+      "examples": [
+        {
+          "es": "La tienda está abierta.",
+          "en": "The store is open."
+        }
+      ]
+    },
+    {
+      "conceptId": "cerrado",
+      "word": "cerrado",
+      "meaning": "Closed.",
+      "examples": [
+        {
+          "es": "A las ocho está cerrada.",
+          "en": "At eight it’s closed."
+        },
+        {
+          "es": "La puerta está cerrada.",
+          "en": "The door is closed."
+        }
+      ]
+    },
+    {
+      "conceptId": "duro",
+      "word": "duro",
+      "meaning": "Hard.",
+      "examples": [
+        {
+          "es": "El pan está duro.",
+          "en": "The bread is hard."
+        }
+      ]
+    },
+    {
+      "conceptId": "lindo",
+      "word": "lindo",
+      "meaning": "Pretty. Lovely.",
+      "note": "Lindo is very common in Mexico.",
+      "examples": [
+        {
+          "es": "Qué vestido tan lindo.",
+          "en": "What a pretty dress."
+        },
+        {
+          "es": "Qué día tan lindo.",
+          "en": "What a lovely day."
+        }
+      ]
+    }
+  ],
+  52: [
+    {
+      "conceptId": "divertido",
+      "word": "divertido",
+      "meaning": "Fun.",
+      "examples": [
+        {
+          "es": "La película es divertida.",
+          "en": "The movie is fun."
+        }
+      ],
+      "note": "Divertida matches película."
+    },
+    {
+      "conceptId": "gracioso",
+      "word": "gracioso",
+      "meaning": "Funny.",
+      "examples": [
+        {
+          "es": "Mi hermano es gracioso.",
+          "en": "My brother is funny."
+        }
+      ],
+      "note": "Gracioso is the person who makes you laugh."
+    },
+    {
+      "conceptId": "amable",
+      "word": "amable",
+      "meaning": "Kind.",
+      "examples": [
+        {
+          "es": "La señora es muy amable.",
+          "en": "The woman is very kind."
+        }
+      ]
+    },
+    {
+      "conceptId": "inteligente",
+      "word": "inteligente",
+      "meaning": "Smart.",
+      "examples": [
+        {
+          "es": "Es una pregunta inteligente.",
+          "en": "It’s a smart question."
+        }
+      ]
+    },
+    {
+      "conceptId": "horrible",
+      "word": "horrible",
+      "meaning": "Horrible.",
+      "examples": [
+        {
+          "es": "El tráfico está horrible.",
+          "en": "The traffic is horrible."
+        }
+      ]
+    },
+    {
+      "conceptId": "terrible",
+      "word": "terrible",
+      "meaning": "Terrible.",
+      "examples": [
+        {
+          "es": "Tuve un día terrible.",
+          "en": "I had a terrible day."
+        }
+      ]
+    },
+    {
+      "conceptId": "excelente",
+      "word": "excelente",
+      "meaning": "Excellent.",
+      "examples": [
+        {
+          "es": "El servicio fue excelente.",
+          "en": "The service was excellent."
+        }
+      ]
+    },
+    {
+      "conceptId": "fantastico",
+      "word": "fantástico",
+      "meaning": "Fantastic.",
+      "examples": [
+        {
+          "es": "Qué idea tan fantástica.",
+          "en": "What a fantastic idea."
+        }
+      ]
+    },
+    {
+      "conceptId": "maravilloso",
+      "word": "maravilloso",
+      "meaning": "Wonderful.",
+      "examples": [
+        {
+          "es": "Fue un viaje maravilloso.",
+          "en": "It was a wonderful trip."
+        }
+      ]
+    },
+    {
+      "conceptId": "siguiente",
+      "word": "siguiente",
+      "meaning": "Next. Following.",
+      "examples": [
+        {
+          "es": "La siguiente calle es Reforma.",
+          "en": "The next street is Reforma."
+        }
+      ],
+      "note": "Siguiente usually comes before the noun."
+    },
+    {
+      "conceptId": "agradable",
+      "word": "agradable",
+      "meaning": "Pleasant.",
+      "examples": [
+        {
+          "es": "La tarde está agradable.",
+          "en": "The afternoon is pleasant."
+        }
+      ]
+    },
+    {
+      "conceptId": "simple",
+      "word": "simple",
+      "meaning": "Simple.",
+      "examples": [
+        {
+          "es": "Es una receta simple.",
+          "en": "It’s a simple recipe."
+        }
+      ]
+    },
+    {
+      "conceptId": "precioso",
+      "word": "precioso",
+      "meaning": "Lovely.",
+      "examples": [
+        {
+          "es": "Qué lugar tan precioso.",
+          "en": "What a lovely place."
+        }
+      ]
+    },
+    {
+      "conceptId": "tonto",
+      "word": "tonto",
+      "meaning": "Silly.",
+      "examples": [
+        {
+          "es": "No seas tonto.",
+          "en": "Don’t be silly."
+        }
+      ],
+      "note": "Tonto is blunt."
+    },
+    {
+      "conceptId": "preparado",
+      "word": "preparado",
+      "meaning": "Prepared. Ready.",
+      "examples": [
+        {
+          "es": "Ya estoy preparado.",
+          "en": "I’m ready now."
+        }
+      ],
+      "note": "Estar preparado means ready."
+    }
+  ],
+  53: [
+    {
+      "conceptId": "muerto",
+      "word": "muerto",
+      "meaning": "Dead. Exhausted.",
+      "examples": [
+        {
+          "es": "Estoy muerto de cansancio.",
+          "en": "I’m dead tired."
+        }
+      ],
+      "note": "Estoy muerto de cansancio means I’m exhausted."
+    },
+    {
+      "conceptId": "querido",
+      "word": "querido",
+      "meaning": "Dear.",
+      "examples": [
+        {
+          "es": "Querida Ana, gracias por esperar.",
+          "en": "Dear Ana, thanks for waiting."
+        }
+      ],
+      "note": "Querida opens a note to a woman."
+    },
+    {
+      "conceptId": "verdadero",
+      "word": "verdadero",
+      "meaning": "True. Real.",
+      "examples": [
+        {
+          "es": "Esa es la verdadera razón.",
+          "en": "That is the real reason."
+        }
+      ]
+    },
+    {
+      "conceptId": "capaz",
+      "word": "capaz",
+      "meaning": "Able. Capable.",
+      "examples": [
+        {
+          "es": "Ella es capaz de hacerlo.",
+          "en": "She is able to do it."
+        }
+      ],
+      "note": "Capaz de + infinitive."
+    },
+    {
+      "conceptId": "peligroso",
+      "word": "peligroso",
+      "meaning": "Dangerous.",
+      "examples": [
+        {
+          "es": "Esa calle es peligrosa de noche.",
+          "en": "That street is dangerous at night."
+        }
+      ]
+    },
+    {
+      "conceptId": "perdido",
+      "word": "perdido",
+      "meaning": "Lost.",
+      "examples": [
+        {
+          "es": "Estoy perdido.",
+          "en": "I’m lost."
+        }
+      ]
+    },
+    {
+      "conceptId": "equivocado",
+      "word": "equivocado",
+      "meaning": "Wrong. Mistaken.",
+      "examples": [
+        {
+          "es": "Estás equivocado.",
+          "en": "You’re wrong."
+        }
+      ]
+    },
+    {
+      "conceptId": "falso",
+      "word": "falso",
+      "meaning": "False. Fake.",
+      "examples": [
+        {
+          "es": "Ese billete es falso.",
+          "en": "That bill is fake."
+        }
+      ]
+    },
+    {
+      "conceptId": "orgulloso",
+      "word": "orgulloso",
+      "meaning": "Proud.",
+      "examples": [
+        {
+          "es": "Estoy orgulloso de ti.",
+          "en": "I’m proud of you."
+        }
+      ],
+      "note": "Orgulloso de."
+    },
+    {
+      "conceptId": "propio",
+      "word": "propio",
+      "meaning": "Own.",
+      "examples": [
+        {
+          "es": "Tengo mi propio carro.",
+          "en": "I have my own car."
+        }
+      ],
+      "note": "Propio usually comes before the noun."
+    },
+    {
+      "conceptId": "humano",
+      "word": "humano",
+      "meaning": "Human.",
+      "examples": [
+        {
+          "es": "Es un error humano.",
+          "en": "It’s a human error."
+        }
+      ]
+    },
+    {
+      "conceptId": "oficial",
+      "word": "oficial",
+      "meaning": "Official.",
+      "examples": [
+        {
+          "es": "Todavía no es oficial.",
+          "en": "It isn’t official yet."
+        }
+      ]
+    },
+    {
+      "conceptId": "publico",
+      "word": "público",
+      "meaning": "Public.",
+      "examples": [
+        {
+          "es": "Nos vemos en un lugar público.",
+          "en": "We’ll meet in a public place."
+        }
+      ]
+    },
+    {
+      "conceptId": "estupido",
+      "word": "estúpido",
+      "meaning": "Stupid.",
+      "examples": [
+        {
+          "es": "Fue un error estúpido.",
+          "en": "It was a stupid mistake."
+        }
+      ],
+      "note": "Estúpido is blunt."
+    },
+    {
+      "conceptId": "idiota",
+      "word": "idiota",
+      "meaning": "Idiotic.",
+      "examples": [
+        {
+          "es": "Qué comentario tan idiota.",
+          "en": "What an idiotic comment."
+        }
+      ],
+      "note": "Idiota is blunt."
+    }
+  ],
+  54: [
+    {
+      "conceptId": "con-permiso",
+      "word": "con permiso",
+      "meaning": "Excuse me. Coming through.",
+      "note": "Say this before you pass someone in a hallway, an elevator, or a crowded sidewalk. It is not an apology.",
+      "examples": [
+        {
+          "es": "Con permiso, ¿me deja pasar?",
+          "en": "Excuse me, can I get by?"
+        },
+        {
+          "es": "Con permiso, voy a bajar.",
+          "en": "Excuse me, I’m getting off."
+        }
+      ],
+      "related": [
+        {
+          "conceptId": "me-deja-pasar",
+          "form": "¿me deja pasar?",
+          "meaning": "Can I get by? Will you let me pass?",
+          "note": "¿Me deja pasar? is usted. ¿Me dejas pasar? is tú. ¿Puedo pasar? also works.",
+          "examples": [
+            {
+              "es": "¿Puedo pasar?",
+              "en": "Can I get by?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "conceptId": "perdon",
+      "word": "perdón",
+      "meaning": "Sorry, for a small bump or interruption.",
+      "note": "Perdón is lighter than lo siento. Use it when you step on a foot, bump a shoulder, or need to get a stranger’s attention.",
+      "examples": [
+        {
+          "es": "Perdón, te pisé.",
+          "en": "Sorry, I stepped on your foot."
+        },
+        {
+          "es": "Perdón, fue sin querer.",
+          "en": "Sorry, it was an accident."
+        }
+      ]
+    },
+    {
+      "conceptId": "lo-siento",
+      "word": "lo siento",
+      "meaning": "I’m sorry.",
+      "note": "Use lo siento when you regret what happened: you were late, you hurt someone, or you said the wrong thing. It is heavier than perdón.",
+      "examples": [
+        {
+          "es": "Lo siento, llegué tarde.",
+          "en": "I’m sorry, I arrived late."
+        },
+        {
+          "es": "Lo siento mucho.",
+          "en": "I’m very sorry."
+        }
+      ]
+    },
+    {
+      "conceptId": "disculpe",
+      "word": "disculpe",
+      "meaning": "Excuse me.",
+      "note": "Disculpe is the careful form with a stranger or a client. It can start a request or follow a small mistake.",
+      "examples": [
+        {
+          "es": "Disculpe, no lo vi.",
+          "en": "Excuse me, I didn’t see you."
+        },
+        {
+          "es": "Disculpe, ¿me deja pasar?",
+          "en": "Excuse me, can I get by?"
+        }
+      ],
+      "related": [
+        {
+          "conceptId": "disculpa",
+          "form": "disculpa",
+          "meaning": "Sorry. Excuse me.",
+          "note": "Disculpa is the tú form.",
+          "examples": [
+            {
+              "es": "Disculpa, ¿me dejas pasar?",
+              "en": "Sorry, can you let me by?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "conceptId": "detener-puerta",
+      "word": "¿le detengo la puerta?",
+      "meaning": "Do you want me to hold the door for you?",
+      "note": "Le is usted. With a friend, ¿te detengo la puerta? ¿Le abro la puerta? also works.",
+      "examples": [
+        {
+          "es": "¿Le detengo la puerta?",
+          "en": "Do you want me to hold the door for you?"
+        },
+        {
+          "es": "¿Te detengo la puerta?",
+          "en": "Want me to hold the door?"
+        }
+      ]
+    },
+    {
+      "conceptId": "adelante",
+      "word": "adelante",
+      "meaning": "Go ahead.",
+      "note": "Adelante lets the other person go first.",
+      "examples": [
+        {
+          "es": "Adelante.",
+          "en": "Go ahead."
+        }
+      ],
+      "related": [
+        {
+          "conceptId": "pase-usted",
+          "form": "pase usted",
+          "meaning": "After you.",
+          "examples": [
+            {
+              "es": "Pase usted.",
+              "en": "After you."
+            }
+          ]
+        },
+        {
+          "conceptId": "despues-de-usted",
+          "form": "después de usted",
+          "meaning": "After you.",
+          "examples": [
+            {
+              "es": "Después de usted.",
+              "en": "After you."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "conceptId": "no-pasa-nada",
+      "word": "no pasa nada",
+      "meaning": "It’s fine. No harm done.",
+      "note": "This is the usual answer when someone says perdón for a small thing.",
+      "examples": [
+        {
+          "es": "No pasa nada.",
+          "en": "It’s fine. No harm done."
+        }
+      ]
+    },
+    {
+      "conceptId": "fue-sin-querer",
+      "word": "fue sin querer",
+      "meaning": "It was an accident.",
+      "note": "Sin querer means you did not mean to do it.",
+      "examples": [
+        {
+          "es": "Perdón, fue sin querer.",
+          "en": "Sorry, it was an accident."
+        }
+      ]
+    },
+    {
+      "conceptId": "cuidado",
+      "word": "cuidado",
+      "meaning": "Careful.",
+      "examples": [
+        {
+          "es": "Cuidado.",
+          "en": "Careful."
+        }
+      ]
+    },
+    {
+      "conceptId": "no-se-preocupe",
+      "word": "no se preocupe",
+      "meaning": "Don’t worry.",
+      "note": "No se preocupe is usted. No te preocupes is tú.",
+      "examples": [
+        {
+          "es": "No se preocupe.",
+          "en": "Don’t worry."
+        }
+      ]
+    }
+  ],
+  55: [
+    {
+      "conceptId": "hola",
+      "word": "hola",
+      "meaning": "Hi.",
+      "examples": [
+        {
+          "es": "Hola, buenos días.",
+          "en": "Hi, good morning."
+        }
+      ]
+    },
+    {
+      "conceptId": "ocupado",
+      "word": "ocupado",
+      "meaning": "Busy.",
+      "examples": [
+        {
+          "es": "Mi hermano está ocupado.",
+          "en": "My brother is busy."
+        }
+      ]
+    },
+    {
+      "conceptId": "carro",
+      "word": "carro",
+      "meaning": "Car.",
+      "examples": [
+        {
+          "es": "Busco el carro.",
+          "en": "I’m looking for the car."
+        }
+      ]
+    },
+    {
+      "conceptId": "seguro",
+      "word": "seguro",
+      "meaning": "Sure, or safe.",
+      "examples": [
+        {
+          "es": "El barrio es seguro.",
+          "en": "The neighborhood is safe."
+        },
+        {
+          "es": "Estoy seguro.",
+          "en": "I’m sure."
+        }
+      ],
+      "note": "Ser seguro is safe. Estar seguro is sure."
+    },
+    {
+      "conceptId": "familia",
+      "word": "familia",
+      "meaning": "Family.",
+      "examples": [
+        {
+          "es": "Mi familia llega pronto.",
+          "en": "My family arrives soon."
+        }
+      ]
+    },
+    {
+      "conceptId": "por-favor",
+      "word": "por favor",
+      "meaning": "Please.",
+      "examples": [
+        {
+          "es": "¿Me ayudas, por favor?",
+          "en": "Can you help me, please?"
+        }
+      ]
+    },
+    {
+      "conceptId": "comida",
+      "word": "comida",
+      "meaning": "Food, or a meal.",
+      "examples": [
+        {
+          "es": "La comida está adentro.",
+          "en": "The food is inside."
+        }
+      ]
+    },
+    {
+      "conceptId": "adios",
+      "word": "adiós",
+      "meaning": "Goodbye.",
+      "examples": [
+        {
+          "es": "Suerte. Adiós.",
+          "en": "Good luck. Bye."
+        }
+      ]
+    }
+  ],
+  56: [
+    {
+      "conceptId": "desde-ya",
+      "word": "Desde ya",
+      "meaning": "Thanks in advance. Also of course.",
+      "note": "Desde ya, gracias thanks someone before they help. Claro, desde ya is closer to of course.",
+      "examples": [
+        {
+          "es": "Desde ya, muchas gracias.",
+          "en": "Thanks so much in advance."
+        },
+        {
+          "es": "Claro, desde ya.",
+          "en": "Sure, of course."
+        }
+      ]
+    },
+    {
+      "conceptId": "al-menos",
+      "word": "Al menos",
+      "meaning": "At least.",
+      "note": "Al menos softens bad news: at least this part is true.",
+      "examples": [
+        {
+          "es": "Al menos llegamos a tiempo.",
+          "en": "At least we arrived on time."
+        },
+        {
+          "es": "Al menos sé dónde está.",
+          "en": "At least I know where it is."
+        }
+      ]
+    },
+    {
+      "conceptId": "a-menos-que",
+      "word": "A menos que",
+      "meaning": "Unless.",
+      "note": "The verb after a menos que is always subjunctive. Unless is still open, so Spanish does not state it as a fact.",
+      "examples": [
+        {
+          "es": "No salgo a menos que me avisen.",
+          "en": "I’m not leaving unless they let me know."
+        },
+        {
+          "es": "A menos que llueva, nos vemos en el parque.",
+          "en": "Unless it rains, we’ll meet in the park."
+        }
+      ]
+    },
+    {
+      "conceptId": "tal-vez",
+      "word": "Tal vez",
+      "meaning": "Maybe.",
+      "note": "Tal vez can take either mood. Subjunctive keeps the maybe open. Indicative means you lean toward yes.",
+      "examples": [
+        {
+          "es": "Tal vez empiecen tarde.",
+          "en": "Maybe they’ll start late."
+        },
+        {
+          "es": "Tal vez tenga un lugar.",
+          "en": "Maybe he has a spot."
+        }
+      ],
+      "related": [
+        {
+          "conceptId": "tal-vez-subjunctive",
+          "form": "tal vez + subjunctive",
+          "meaning": "Maybe, and you are not sure.",
+          "note": "This is the safer choice when the outcome is still a guess. Quizás works the same way.",
+          "examples": [
+            {
+              "es": "Tal vez empiecen tarde.",
+              "en": "Maybe they’ll start late."
+            },
+            {
+              "es": "Tal vez no venga.",
+              "en": "Maybe he won’t come."
+            }
+          ]
+        },
+        {
+          "conceptId": "tal-vez-indicative",
+          "form": "tal vez + indicative",
+          "meaning": "Maybe, and you think it is likely.",
+          "note": "Use the ordinary present or future when you lean toward yes. Tal vez ya están aquí means you think they are probably here.",
+          "examples": [
+            {
+              "es": "Tal vez empiezan tarde.",
+              "en": "Maybe they’ll start late. I think they probably will."
+            },
+            {
+              "es": "Tal vez ya están aquí.",
+              "en": "Maybe they’re already here. I think they probably are."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "conceptId": "que-tal",
+      "word": "¿Qué tal?",
+      "meaning": "How was it? How’s it going?",
+      "note": "¿Qué tal tu día? asks how the day went. It is not asking what the day is.",
+      "examples": [
+        {
+          "es": "¿Qué tal tu día?",
+          "en": "How was your day?"
+        },
+        {
+          "es": "¿Qué tal la junta?",
+          "en": "How was the meeting?"
+        }
+      ]
+    },
+    {
+      "conceptId": "lo-mismo",
+      "word": "Lo mismo",
+      "meaning": "The same thing.",
+      "note": "Use lo mismo when there is no noun after it: pienso lo mismo.",
+      "examples": [
+        {
+          "es": "Yo pienso lo mismo.",
+          "en": "I think the same."
+        },
+        {
+          "es": "Ellos hacen lo mismo.",
+          "en": "They do the same."
+        }
+      ]
+    },
+    {
+      "conceptId": "ya-mismo",
+      "word": "Ya mismo",
+      "meaning": "Right now.",
+      "note": "Ya mismo is right now, with urgency.",
+      "examples": [
+        {
+          "es": "Llámame ya mismo.",
+          "en": "Call me right now."
+        },
+        {
+          "es": "Hazlo ya mismo.",
+          "en": "Do it right now."
+        }
+      ]
+    },
+    {
+      "conceptId": "una-y-otra-vez",
+      "word": "Una y otra vez",
+      "meaning": "Again and again.",
+      "note": "Una y otra vez means the same thing happened repeatedly.",
+      "examples": [
+        {
+          "es": "Lo leí una y otra vez.",
+          "en": "I read it again and again."
+        },
+        {
+          "es": "Me lo explicó una y otra vez.",
+          "en": "He explained it to me again and again."
+        }
+      ]
+    }
+  ],
+  57: [
+    {
+      "conceptId": "cada-vez-mas",
+      "word": "Cada vez más",
+      "meaning": "More and more.",
+      "note": "Spanish says cada vez más, not más y más.",
+      "examples": [
+        {
+          "es": "Cada vez más gente llega tarde.",
+          "en": "More and more people arrive late."
+        },
+        {
+          "es": "Cada vez más caro está el café.",
+          "en": "Coffee is getting more and more expensive."
+        }
+      ]
+    },
+    {
+      "conceptId": "cada-vez-menos",
+      "word": "Cada vez menos",
+      "meaning": "Less and less.",
+      "note": "Cada vez menos is the opposite of cada vez más.",
+      "examples": [
+        {
+          "es": "Cada vez menos tiempo tengo.",
+          "en": "I have less and less time."
+        },
+        {
+          "es": "Cada vez menos gente viene.",
+          "en": "Fewer and fewer people come."
+        }
+      ]
+    },
+    {
+      "conceptId": "por-tal-razon",
+      "word": "Por tal razón",
+      "meaning": "For that reason.",
+      "note": "Por tal razón is a bit more formal than por eso.",
+      "examples": [
+        {
+          "es": "Por tal razón cambiamos la hora.",
+          "en": "For that reason we changed the time."
+        },
+        {
+          "es": "Por tal razón me fui.",
+          "en": "For that reason I left."
+        }
+      ]
+    },
+    {
+      "conceptId": "como-tal",
+      "word": "Como tal",
+      "meaning": "As such.",
+      "note": "Como tal means as such, because of what was just said.",
+      "examples": [
+        {
+          "es": "Y, como tal, no pide ayuda.",
+          "en": "And, as such, he doesn’t ask for help."
+        },
+        {
+          "es": "Y, como tal, casi se fue.",
+          "en": "And, as such, he almost left."
+        }
+      ]
+    },
+    {
+      "conceptId": "al-mismo-tiempo",
+      "word": "Al mismo tiempo",
+      "meaning": "At the same time.",
+      "note": "Al mismo tiempo is two things happening together.",
+      "examples": [
+        {
+          "es": "Empezamos al mismo tiempo.",
+          "en": "We start at the same time."
+        },
+        {
+          "es": "Mis amigas llegaron al mismo tiempo.",
+          "en": "My friends arrived at the same time."
+        }
+      ]
+    },
+    {
+      "conceptId": "a-la-vez",
+      "word": "A la vez",
+      "meaning": "At once. All at the same time.",
+      "note": "A la vez means all at once, often too many things together.",
+      "examples": [
+        {
+          "es": "No hagas todas las cosas a la vez.",
+          "en": "Don’t do all the things at once."
+        },
+        {
+          "es": "No puedo hacer todo a la vez.",
+          "en": "I can’t do everything at once."
+        }
+      ]
+    },
+    {
+      "conceptId": "el-mismo",
+      "word": "Él mismo",
+      "meaning": "Himself. Oneself, for emphasis.",
+      "note": "Él mismo, yo misma, and nosotros mismos stress the person, not a reflexive object.",
+      "examples": [
+        {
+          "es": "Él lo va a hacer él mismo.",
+          "en": "He’s going to do it himself."
+        },
+        {
+          "es": "Lo tenemos nosotros mismos.",
+          "en": "We have it ourselves."
+        }
+      ]
+    },
+    {
+      "conceptId": "seguro-de-si-mismo",
+      "word": "Seguro de sí mismo",
+      "meaning": "Sure of himself. Confident.",
+      "note": "Sí here means himself or herself, not the word for yes.",
+      "examples": [
+        {
+          "es": "Está muy seguro de sí mismo.",
+          "en": "He’s very sure of himself."
+        },
+        {
+          "es": "Es muy segura de sí misma.",
+          "en": "She’s very sure of herself."
+        }
+      ]
+    },
+    {
+      "conceptId": "por-alguna-razon",
+      "word": "Por alguna razón",
+      "meaning": "For some reason.",
+      "note": "Por alguna razón leaves the reason unnamed.",
+      "examples": [
+        {
+          "es": "Por alguna razón no contestó.",
+          "en": "For some reason he didn’t answer."
+        }
+      ]
+    }
+  ],
+  58: [
+    {
+      "conceptId": "tienes-razon",
+      "word": "Tienes razón",
+      "meaning": "You’re right.",
+      "note": "Tener razón is how you admit someone is right.",
+      "examples": [
+        {
+          "es": "Tienes razón.",
+          "en": "You’re right."
+        },
+        {
+          "es": "Tienes razón, este libro es buenísimo.",
+          "en": "You’re right, this book is great."
+        }
+      ]
+    },
+    {
+      "conceptId": "de-acuerdo",
+      "word": "De acuerdo",
+      "meaning": "Agreed. In agreement.",
+      "note": "Estar de acuerdo means to agree. De acuerdo alone means agreed.",
+      "examples": [
+        {
+          "es": "No estamos de acuerdo.",
+          "en": "We don’t agree."
+        },
+        {
+          "es": "De acuerdo. Nos vemos.",
+          "en": "Agreed. See you."
+        }
+      ]
+    },
+    {
+      "conceptId": "todo-el-mundo",
+      "word": "Todo el mundo",
+      "meaning": "Everyone.",
+      "note": "Todo el mundo takes a singular verb: todo el mundo estaba seguro.",
+      "examples": [
+        {
+          "es": "Todo el mundo estaba seguro.",
+          "en": "Everyone was sure."
+        },
+        {
+          "es": "Todo el mundo en la casa va a ese lugar.",
+          "en": "Everyone in the house goes to that place."
+        }
+      ]
+    },
+    {
+      "conceptId": "por-todas-partes",
+      "word": "Por todas partes",
+      "meaning": "Everywhere.",
+      "note": "Por todas partes means in every place.",
+      "examples": [
+        {
+          "es": "Lo busqué por todas partes.",
+          "en": "I looked for it everywhere."
+        }
+      ]
+    },
+    {
+      "conceptId": "a-veces",
+      "word": "A veces",
+      "meaning": "Sometimes.",
+      "note": "A veces means sometimes, literally at times.",
+      "examples": [
+        {
+          "es": "A veces pasa.",
+          "en": "Sometimes it happens."
+        },
+        {
+          "es": "A veces pienso que no voy a poder.",
+          "en": "Sometimes I think I won’t be able to."
+        }
+      ]
+    },
+    {
+      "conceptId": "es-momento-de",
+      "word": "Es momento de",
+      "meaning": "It’s time to.",
+      "note": "Es momento de plus an infinitive means it’s time to do that.",
+      "examples": [
+        {
+          "es": "Es momento de irnos.",
+          "en": "It’s time for us to go."
+        },
+        {
+          "es": "Es momento de tener algo más.",
+          "en": "It’s time to have something else."
+        }
+      ]
+    },
+    {
+      "conceptId": "lo-mas-dificil",
+      "word": "Lo más difícil",
+      "meaning": "The hardest thing.",
+      "note": "Lo más difícil para mí names the hardest thing for me.",
+      "examples": [
+        {
+          "es": "Lo más difícil para mí es esperar.",
+          "en": "The hardest thing for me is waiting."
+        }
+      ]
+    },
+    {
+      "conceptId": "o-sea",
+      "word": "o sea",
+      "meaning": "I mean.",
+      "examples": [
+        {
+          "es": "O sea, ya lo hablamos.",
+          "en": "I mean, we already talked about it."
+        }
+      ]
+    },
+    {
+      "conceptId": "desde-hasta",
+      "word": "Desde … hasta …",
+      "meaning": "From … to ….",
+      "note": "Desde la mañana hasta la noche means from morning to night.",
+      "examples": [
+        {
+          "es": "Hablamos desde la mañana hasta la noche.",
+          "en": "We talked from morning to night."
+        }
+      ]
+    },
+    {
+      "conceptId": "estar-mal",
+      "word": "Estar mal",
+      "meaning": "To be wrong. To be unwell.",
+      "note": "Mal can mean wrong, and bien can mean right, not only badly and well.",
+      "examples": [
+        {
+          "es": "Entendí que había estado mal.",
+          "en": "I understood that it had been wrong."
+        },
+        {
+          "es": "Después entendí que había estado bien.",
+          "en": "Later I understood that it had been right."
+        }
+      ]
+    },
+    {
+      "conceptId": "esta-claro",
+      "word": "Está claro",
+      "meaning": "It’s clear.",
+      "note": "Está claro que means it’s clear that.",
+      "examples": [
+        {
+          "es": "Está claro que no están.",
+          "en": "It’s clear that they aren’t here."
+        }
+      ]
+    }
+  ],
+  59: [
+    {
+      "conceptId": "hace-que",
+      "word": "Hace … que",
+      "meaning": "Has been … for.",
+      "note": "Hace tres años que vives aquí uses the present because it is still true.",
+      "examples": [
+        {
+          "es": "Hace tres años que vives aquí.",
+          "en": "You’ve been living here for three years."
+        },
+        {
+          "es": "Hace dos horas que no estás.",
+          "en": "You haven’t been here for two hours."
+        }
+      ]
+    },
+    {
+      "conceptId": "se-hace",
+      "word": "Se hace",
+      "meaning": "It is done.",
+      "note": "¿Cómo se hace? means how is this done.",
+      "examples": [
+        {
+          "es": "¿Cómo se hace esto?",
+          "en": "How is this done?"
+        },
+        {
+          "es": "Esto siempre se hace así.",
+          "en": "This is always done that way."
+        }
+      ]
+    },
+    {
+      "conceptId": "se-puede",
+      "word": "Se puede",
+      "meaning": "It’s possible.",
+      "note": "Se puede, by itself, means it’s possible. Se puede hacer means it can be done.",
+      "examples": [
+        {
+          "es": "Si se puede, lo hacemos.",
+          "en": "If it’s possible, we’ll do it."
+        },
+        {
+          "es": "Solo se puede ir de noche.",
+          "en": "You can only go at night."
+        }
+      ]
+    },
+    {
+      "conceptId": "puede-que",
+      "word": "Puede que",
+      "meaning": "It might be that.",
+      "note": "Puede que means it might be, and the next verb is subjunctive.",
+      "examples": [
+        {
+          "es": "Puede que no sea seguro.",
+          "en": "It might not be safe."
+        },
+        {
+          "es": "Puede que estén ahí.",
+          "en": "They might be there."
+        }
+      ]
+    },
+    {
+      "conceptId": "puede-ser",
+      "word": "Puede ser",
+      "meaning": "It might be.",
+      "note": "Puede ser means maybe. Puede before another verb can also mean might.",
+      "examples": [
+        {
+          "es": "Eso puede ser un problema.",
+          "en": "That might be a problem."
+        },
+        {
+          "es": "Puede haber problemas.",
+          "en": "There might be problems."
+        }
+      ]
+    },
+    {
+      "conceptId": "hacerlo",
+      "word": "Hacerlo",
+      "meaning": "To do it. Do it.",
+      "note": "Attach the pronoun to an infinitive or a command: hacerlo, hazlo.",
+      "examples": [
+        {
+          "es": "No voy a hacerlo.",
+          "en": "I’m not going to do it."
+        },
+        {
+          "es": "Bueno, hazlo.",
+          "en": "Fine, do it."
+        }
+      ]
+    },
+    {
+      "conceptId": "al-hacerlo",
+      "word": "Al hacerlo",
+      "meaning": "Upon doing it.",
+      "note": "Al plus an infinitive means when or upon doing that.",
+      "examples": [
+        {
+          "es": "Al hacerlo, avísame.",
+          "en": "When you do it, let me know."
+        }
+      ]
+    },
+    {
+      "conceptId": "fue-sin-querer",
+      "word": "sin querer",
+      "meaning": "Without meaning to.",
+      "examples": [
+        {
+          "es": "Sin querer, tiré el vaso.",
+          "en": "Without meaning to, I knocked over the glass."
+        }
+      ]
+    },
+    {
+      "conceptId": "que-haces-aqui",
+      "word": "¿Qué haces aquí?",
+      "meaning": "What are you doing here?",
+      "note": "¿Y tú qué haces aquí? is the everyday question.",
+      "examples": [
+        {
+          "es": "¿Y tú qué haces aquí?",
+          "en": "And what are you doing here?"
+        }
+      ]
+    }
+  ],
+  60: [
+    {
+      "conceptId": "querer-a",
+      "word": "Querer a",
+      "meaning": "To love a person.",
+      "note": "Put a before a person: quiero a mi hermana. Skip a for a thing.",
+      "examples": [
+        {
+          "es": "Quiero a mi familia.",
+          "en": "I love my family."
+        },
+        {
+          "es": "Quiero más tiempo.",
+          "en": "I want more time."
+        }
+      ]
+    },
+    {
+      "conceptId": "quise-intentar",
+      "word": "Quise",
+      "meaning": "I meant to. I tried to.",
+      "note": "Quise can mean I meant to, or I tried, not only I wanted.",
+      "examples": [
+        {
+          "es": "Cuando quise decir que sí, dije otra cosa.",
+          "en": "When I meant to say yes, I said something else."
+        }
+      ]
+    },
+    {
+      "conceptId": "no-pude",
+      "word": "No pude",
+      "meaning": "I couldn’t, after trying.",
+      "note": "No pude means you tried at that moment and couldn’t. No podía is a general inability.",
+      "examples": [
+        {
+          "es": "No pude salir.",
+          "en": "I couldn’t get out."
+        },
+        {
+          "es": "No podía salir.",
+          "en": "I wasn’t able to get out."
+        }
+      ]
+    },
+    {
+      "conceptId": "podrias",
+      "word": "¿Podrías?",
+      "meaning": "Could you?",
+      "note": "¿Podrías…? is softer than ¿Puedes…?",
+      "examples": [
+        {
+          "es": "¿Podrías ayudarme?",
+          "en": "Could you help me?"
+        },
+        {
+          "es": "¿Podrías hacer el trabajo?",
+          "en": "Could you do the work?"
+        }
+      ]
+    },
+    {
+      "conceptId": "lo-que-quieras",
+      "word": "Lo que quieras",
+      "meaning": "Whatever you want.",
+      "note": "Lo que plus subjunctive means whatever.",
+      "examples": [
+        {
+          "es": "Puedes hacer lo que quieras.",
+          "en": "You can do whatever you want."
+        },
+        {
+          "es": "Podemos hacer lo que queramos.",
+          "en": "We can do whatever we want."
+        }
+      ]
+    },
+    {
+      "conceptId": "no-me-gusta-que",
+      "word": "No me gusta que",
+      "meaning": "I don’t like that.",
+      "note": "No me gusta que plus subjunctive: no me gusta que hagas eso.",
+      "examples": [
+        {
+          "es": "No me gusta que hagas eso.",
+          "en": "I don’t like you doing that."
+        },
+        {
+          "es": "No me gusta que me hagan favores.",
+          "en": "I don’t like people doing me favors."
+        }
+      ]
+    },
+    {
+      "conceptId": "hacer-que",
+      "word": "Hacer que",
+      "meaning": "To make something happen.",
+      "note": "Hacer que plus subjunctive means to make someone do something, or to make it so.",
+      "examples": [
+        {
+          "es": "Él hace que nadie quiera ir.",
+          "en": "He makes it so that nobody wants to go."
+        },
+        {
+          "es": "Puedo hacer que no quieras hacerlo.",
+          "en": "I can make it so that you don’t want to do it."
+        }
+      ]
+    },
+    {
+      "conceptId": "hacerse-amigo",
+      "word": "Hacerse amigo",
+      "meaning": "To become friends.",
+      "note": "Hacerse amigo or amiga means to become a friend.",
+      "examples": [
+        {
+          "es": "Se hizo muy amiga de Ana.",
+          "en": "She became a close friend of Ana."
+        }
+      ]
+    },
+    {
+      "conceptId": "se-puede",
+      "word": "Se puede",
+      "meaning": "It’s possible.",
+      "note": "Se puede, by itself, means it’s possible. Se puede hacer means it can be done.",
+      "examples": [
+        {
+          "es": "Cuando pueda ir, lo haré.",
+          "en": "When I’m able to go, I’ll do it."
+        }
+      ]
+    }
+  ],
+  61: [
+    {
+      "conceptId": "ni-siquiera",
+      "word": "Ni siquiera",
+      "meaning": "Not even.",
+      "note": "Ni siquiera means not even.",
+      "examples": [
+        {
+          "es": "Ni siquiera sé dónde está.",
+          "en": "I don’t even know where it is."
+        },
+        {
+          "es": "Ni siquiera sabes dónde está.",
+          "en": "You don’t even know where she is."
+        }
+      ]
+    },
+    {
+      "conceptId": "siquiera",
+      "word": "Siquiera",
+      "meaning": "Even.",
+      "note": "Siquiera in a question means even: ¿Siquiera preguntaste?",
+      "examples": [
+        {
+          "es": "¿Siquiera preguntaste?",
+          "en": "Did you even ask?"
+        }
+      ]
+    },
+    {
+      "conceptId": "igual-aun",
+      "word": "Igual",
+      "meaning": "Still. Even so.",
+      "note": "Igual at the start of a sentence means still or anyway. It is not the adjective for the same.",
+      "examples": [
+        {
+          "es": "Igual, yo creo que puede haber problemas.",
+          "en": "Still, I think there might be problems."
+        },
+        {
+          "es": "Igual, al final todo salió bien.",
+          "en": "Still, in the end everything turned out fine."
+        }
+      ]
+    },
+    {
+      "conceptId": "medio",
+      "word": "Medio",
+      "meaning": "Kind of.",
+      "note": "Medio before an adjective means kind of: medio difícil.",
+      "examples": [
+        {
+          "es": "Es medio difícil.",
+          "en": "It’s kind of hard."
+        },
+        {
+          "es": "Es medio caro.",
+          "en": "It’s kind of expensive."
+        }
+      ]
+    },
+    {
+      "conceptId": "no-es-nada",
+      "word": "No es nada",
+      "meaning": "Not at all.",
+      "note": "No es nada plus an adjective means not at all. Para nada also works.",
+      "examples": [
+        {
+          "es": "No es nada fácil.",
+          "en": "It isn’t easy at all."
+        },
+        {
+          "es": "No es así para nada.",
+          "en": "It’s not like that at all."
+        }
+      ]
+    },
+    {
+      "conceptId": "jamas",
+      "word": "Jamás",
+      "meaning": "Never. Never ever.",
+      "note": "Jamás is a stronger never than nunca.",
+      "examples": [
+        {
+          "es": "Nunca jamás vuelvo.",
+          "en": "I’m never ever going back."
+        },
+        {
+          "es": "No, jamás.",
+          "en": "No, never."
+        }
+      ]
+    },
+    {
+      "conceptId": "basta",
+      "word": "Basta",
+      "meaning": "Stop. That’s enough.",
+      "note": "Basta cuts the conversation off.",
+      "examples": [
+        {
+          "es": "Basta. Ya te dije.",
+          "en": "Stop. I already told you."
+        }
+      ]
+    },
+    {
+      "conceptId": "dale",
+      "word": "Dale",
+      "meaning": "Sure. Go ahead.",
+      "note": "Dale means sure, or go ahead. In Mexico, ándale is the more local version.",
+      "examples": [
+        {
+          "es": "Dale, nos vemos.",
+          "en": "Sure, see you."
+        }
+      ]
+    },
+    {
+      "conceptId": "acerca-de",
+      "word": "Acerca de",
+      "meaning": "About.",
+      "note": "Acerca de means about, like sobre.",
+      "examples": [
+        {
+          "es": "¿Habías oído acerca de este libro?",
+          "en": "Had you heard about this book?"
+        },
+        {
+          "es": "Hablamos acerca de la casa.",
+          "en": "We talked about the house."
+        }
+      ]
+    },
+    {
+      "conceptId": "tampoco",
+      "word": "tampoco",
+      "meaning": "Neither. Not either.",
+      "examples": [
+        {
+          "es": "Tampoco es de día.",
+          "en": "It isn’t daytime either."
+        }
+      ]
+    },
+    {
+      "conceptId": "casi",
+      "word": "Casi",
+      "meaning": "Almost.",
+      "note": "Casi means almost: casi es de día.",
+      "examples": [
+        {
+          "es": "Casi es de día.",
+          "en": "It’s almost daytime."
+        }
+      ]
+    }
+  ],
+  62: [
+    {
+      "conceptId": "en-primer-lugar",
+      "word": "En primer lugar",
+      "meaning": "In the first place.",
+      "note": "En primer lugar starts a list of reasons. Primero shortens to primer before lugar.",
+      "examples": [
+        {
+          "es": "En primer lugar, no tengo tiempo.",
+          "en": "In the first place, I don’t have time."
+        }
+      ]
+    },
+    {
+      "conceptId": "hace-un-mes",
+      "word": "Hace un mes",
+      "meaning": "A month ago.",
+      "note": "Hace plus a time, then a past verb, means ago.",
+      "examples": [
+        {
+          "es": "Hace un mes hablé con Ignacio.",
+          "en": "A month ago I talked with Ignacio."
+        },
+        {
+          "es": "Hace unos días lo hice.",
+          "en": "A few days ago I did it."
+        }
+      ]
+    },
+    {
+      "conceptId": "en-cuanto-a",
+      "word": "En cuanto a",
+      "meaning": "As for. Regarding.",
+      "note": "En cuanto a means as for, or regarding.",
+      "examples": [
+        {
+          "es": "En cuanto a la casa, es pequeña.",
+          "en": "As for the house, it’s small."
+        },
+        {
+          "es": "En cuanto a eso, no sé.",
+          "en": "As for that, I don’t know."
+        }
+      ]
+    },
+    {
+      "conceptId": "cuanto-mas",
+      "word": "Cuanto más … más",
+      "meaning": "The more … the more ….",
+      "note": "Cuanto más busco, más encuentro.",
+      "examples": [
+        {
+          "es": "Cuanto más busco, más encuentro.",
+          "en": "The more I search, the more I find."
+        },
+        {
+          "es": "Cuanto más tienen, más quieren.",
+          "en": "The more they have, the more they want."
+        }
+      ]
+    },
+    {
+      "conceptId": "por-cierto",
+      "word": "Por cierto",
+      "meaning": "By the way. In fact.",
+      "note": "Por cierto can mean by the way, or in fact.",
+      "examples": [
+        {
+          "es": "Por cierto, tu mamá está aquí.",
+          "en": "By the way, your mom is here."
+        },
+        {
+          "es": "Por cierto, ya llegué.",
+          "en": "By the way, I already arrived."
+        }
+      ]
+    },
+    {
+      "conceptId": "justo-despues",
+      "word": "Justo después",
+      "meaning": "Right after.",
+      "note": "Justo después de means right after. Justo antes de means right before.",
+      "examples": [
+        {
+          "es": "Lo hicieron justo después.",
+          "en": "They did it right after."
+        },
+        {
+          "es": "Lo hicimos justo antes de eso.",
+          "en": "We did it right before that."
+        }
+      ]
+    },
+    {
+      "conceptId": "como-mil",
+      "word": "Como mil",
+      "meaning": "About a thousand.",
+      "note": "Como before a number means about, or like.",
+      "examples": [
+        {
+          "es": "Hay como mil personas.",
+          "en": "There are about a thousand people."
+        }
+      ]
+    },
+    {
+      "conceptId": "una-vez-que",
+      "word": "Una vez que",
+      "meaning": "Once.",
+      "note": "Una vez que means once. The next verb is often subjunctive when it is still future.",
+      "examples": [
+        {
+          "es": "Una vez que ella esté aquí, lo hacemos.",
+          "en": "Once she’s here, we’ll do it."
+        },
+        {
+          "es": "Una vez que lo hagan, nos vamos.",
+          "en": "Once they do it, we’ll leave."
+        }
+      ]
+    },
+    {
+      "conceptId": "lo-cual",
+      "word": "Lo cual",
+      "meaning": "Which.",
+      "note": "Lo cual refers to a whole fact. Los cuales agrees with a plural noun.",
+      "examples": [
+        {
+          "es": "Hay muchos libros, los cuales son buenos.",
+          "en": "There are many books, which are good."
+        },
+        {
+          "es": "Estaba aquí ayer, lo cual era raro.",
+          "en": "He was here yesterday, which was strange."
+        }
+      ]
+    },
+    {
+      "conceptId": "hasta-incluso",
+      "word": "Hasta",
+      "meaning": "Even.",
+      "note": "Hasta can mean even: todo, hasta la casa.",
+      "examples": [
+        {
+          "es": "Se llevó todo, hasta la casa.",
+          "en": "They took everything, even the house."
+        }
+      ]
+    },
+    {
+      "conceptId": "los-anos",
+      "word": "Los años sesenta",
+      "meaning": "The sixties.",
+      "note": "Los años sesenta names a decade.",
+      "examples": [
+        {
+          "es": "Es de los años sesenta.",
+          "en": "It’s from the sixties."
+        }
+      ]
+    }
+  ],
+  63: [
+    {
+      "conceptId": "me-da-igual",
+      "word": "Me da igual",
+      "meaning": "I don’t care. It’s all the same to me.",
+      "note": "Me da igual is the casual I don’t care.",
+      "examples": [
+        {
+          "es": "No sé, me da igual.",
+          "en": "I don’t know, it’s all the same to me."
+        },
+        {
+          "es": "Me da igual qué libro leamos.",
+          "en": "I don’t care which book we read."
+        }
+      ]
+    },
+    {
+      "conceptId": "me-da-lo-mismo",
+      "word": "Me da lo mismo",
+      "meaning": "I don’t really care.",
+      "note": "Me da lo mismo means the same as me da igual.",
+      "examples": [
+        {
+          "es": "No sé, me da lo mismo.",
+          "en": "I don’t know, I don’t really care."
+        },
+        {
+          "es": "Me da lo mismo.",
+          "en": "It’s all the same to me."
+        }
+      ]
+    },
+    {
+      "conceptId": "supongo",
+      "word": "Supongo que sí",
+      "meaning": "I suppose so.",
+      "note": "Supongo que sí means I suppose so.",
+      "examples": [
+        {
+          "es": "Supongo que sí.",
+          "en": "I suppose so."
+        },
+        {
+          "es": "Supongo que están por ahí.",
+          "en": "I suppose they’re around."
+        }
+      ]
+    },
+    {
+      "conceptId": "por-supuesto",
+      "word": "Por supuesto",
+      "meaning": "Of course.",
+      "note": "Por supuesto means of course.",
+      "examples": [
+        {
+          "es": "¡Por supuesto!",
+          "en": "Of course!"
+        },
+        {
+          "es": "Por supuesto que puedes venir.",
+          "en": "Of course you can come."
+        }
+      ]
+    },
+    {
+      "conceptId": "dime",
+      "word": "Dime",
+      "meaning": "Tell me.",
+      "note": "Dime, dinos, and dile attach the pronoun to the command.",
+      "examples": [
+        {
+          "es": "Dime qué quieres.",
+          "en": "Tell me what you want."
+        },
+        {
+          "es": "Dame algo y lo leo.",
+          "en": "Give me something and I’ll read it."
+        }
+      ]
+    },
+    {
+      "conceptId": "hay-quien",
+      "word": "Hay quien",
+      "meaning": "There are those who.",
+      "note": "Hay quien takes a singular verb: hay quien dice.",
+      "examples": [
+        {
+          "es": "Hay quien dice que nadie está.",
+          "en": "There are those who say nobody is there."
+        },
+        {
+          "es": "Hay quien dice que no vuelven.",
+          "en": "There are those who say they don’t come back."
+        }
+      ]
+    },
+    {
+      "conceptId": "double-object-pronouns",
+      "word": "se lo",
+      "meaning": "It to him or her.",
+      "examples": [
+        {
+          "es": "En cuanto llegue, se lo digo.",
+          "en": "As soon as I arrive, I’ll tell him."
+        }
+      ]
+    },
+    {
+      "conceptId": "le-redundante",
+      "word": "Le dije a…",
+      "meaning": "I told him or her.",
+      "note": "Keep le even when you name the person: le dije a mi papá.",
+      "examples": [
+        {
+          "es": "Le dije a mi papá que estaba aquí.",
+          "en": "I told my dad that I was here."
+        },
+        {
+          "es": "Les dije a mis amigos que sí.",
+          "en": "I told my friends yes."
+        }
+      ]
+    }
+  ],
+  64: [
+    {
+      "conceptId": "ponerse",
+      "word": "ponerse",
+      "meaning": "To get a certain way.",
+      "examples": [
+        {
+          "es": "Ponte aquí, a mi lado.",
+          "en": "Get over here, next to me."
+        },
+        {
+          "es": "Se puso feliz.",
+          "en": "She got happy."
+        }
+      ]
+    },
+    {
+      "conceptId": "ponerse-a",
+      "word": "Ponerse a",
+      "meaning": "To start doing.",
+      "note": "Ponerse a plus an infinitive means to start doing it.",
+      "examples": [
+        {
+          "es": "Se puso a pensar.",
+          "en": "He started thinking."
+        },
+        {
+          "es": "Me pongo a pensar.",
+          "en": "I start thinking."
+        }
+      ]
+    },
+    {
+      "conceptId": "hacer-caso",
+      "word": "Hacer caso",
+      "meaning": "To pay attention. To listen to someone.",
+      "note": "Hacer caso a alguien means to pay attention to them, or to do what they say.",
+      "examples": [
+        {
+          "es": "No le hagas caso.",
+          "en": "Don’t pay attention to him."
+        },
+        {
+          "es": "Les hago caso a mis papás.",
+          "en": "I listen to my parents."
+        }
+      ]
+    },
+    {
+      "conceptId": "poner-en-contra",
+      "word": "Poner en contra",
+      "meaning": "To turn someone against someone.",
+      "note": "Poner a alguien en mi contra means to turn them against me.",
+      "examples": [
+        {
+          "es": "Los pudo poner en mi contra.",
+          "en": "He was able to turn them against me."
+        },
+        {
+          "es": "La pudo poner en mi contra.",
+          "en": "He was able to turn her against me."
+        }
+      ]
+    },
+    {
+      "conceptId": "hablar-de-que",
+      "word": "Hablar de que",
+      "meaning": "To talk about how.",
+      "note": "Hablar de a topic. Hablar de que joins a whole statement.",
+      "examples": [
+        {
+          "es": "Habló de que estaba cansada.",
+          "en": "She talked about how she was tired."
+        },
+        {
+          "es": "Hablamos de eso con mis papás.",
+          "en": "We talked about that with my parents."
+        }
+      ]
+    },
+    {
+      "conceptId": "deberia",
+      "word": "Debería",
+      "meaning": "Should.",
+      "note": "Debería is the softer should.",
+      "examples": [
+        {
+          "es": "Deberías venir.",
+          "en": "You should come."
+        },
+        {
+          "es": "No deberías entrar así.",
+          "en": "You shouldn’t come in like that."
+        }
+      ]
+    },
+    {
+      "conceptId": "ven",
+      "word": "Ven",
+      "meaning": "Come. Come on.",
+      "note": "Ven is the tú command of venir. Vengan is for ustedes.",
+      "examples": [
+        {
+          "es": "¡Ven!",
+          "en": "Come on!"
+        }
+      ]
+    },
+    {
+      "conceptId": "supe",
+      "word": "supe",
+      "meaning": "I found out.",
+      "examples": [
+        {
+          "es": "Así supe la verdad.",
+          "en": "That’s how I found out the truth."
+        },
+        {
+          "es": "¿Cómo supo eso?",
+          "en": "How did he find that out?"
+        }
+      ]
+    },
+    {
+      "conceptId": "hubo",
+      "word": "Hubo",
+      "meaning": "There was.",
+      "note": "Hubo is there was, for an event: hubo un problema.",
+      "examples": [
+        {
+          "es": "Hubo un problema.",
+          "en": "There was a problem."
+        }
+      ]
+    }
+  ],
+  65: [
+    {
+      "conceptId": "darse-cuenta",
+      "word": "darse cuenta",
+      "meaning": "To realize.",
+      "examples": [
+        {
+          "es": "Me di cuenta de que no había nadie.",
+          "en": "I realized nobody was there."
+        },
+        {
+          "es": "Me doy cuenta de que no es verdad.",
+          "en": "I’m realizing it isn’t true."
+        }
+      ]
+    },
+    {
+      "conceptId": "hacer-falta",
+      "word": "Me hace falta",
+      "meaning": "I need. I’m missing.",
+      "note": "Me hace falta takes the thing you need as the subject.",
+      "examples": [
+        {
+          "es": "Me hace falta tiempo.",
+          "en": "I need time."
+        },
+        {
+          "es": "Nos hacen falta un par de años.",
+          "en": "We need a couple more years."
+        }
+      ]
+    },
+    {
+      "conceptId": "hacer-caso",
+      "word": "Hacer caso",
+      "meaning": "To pay attention. To listen to someone.",
+      "note": "Hacer caso a alguien means to pay attention to them, or to do what they say.",
+      "examples": [
+        {
+          "es": "¿Le haces caso a tu mamá?",
+          "en": "Do you listen to your mom?"
+        },
+        {
+          "es": "Yo les hago caso a mis papás.",
+          "en": "I listen to my parents."
+        }
+      ]
+    },
+    {
+      "conceptId": "hacer-de-cuenta",
+      "word": "Hacer de cuenta",
+      "meaning": "To pretend.",
+      "note": "Hacer de cuenta que means to pretend that.",
+      "examples": [
+        {
+          "es": "Hagamos de cuenta que somos hermanos.",
+          "en": "Let’s pretend we’re siblings."
+        },
+        {
+          "es": "Hacen de cuenta que son hermanos.",
+          "en": "They pretend they’re siblings."
+        }
+      ]
+    },
+    {
+      "conceptId": "tener-sentido",
+      "word": "Tener sentido",
+      "meaning": "To make sense.",
+      "note": "No tiene sentido means it doesn’t make sense.",
+      "examples": [
+        {
+          "es": "Eso no tiene sentido.",
+          "en": "That doesn’t make sense."
+        },
+        {
+          "es": "Pueden no tener sentido.",
+          "en": "They might not make sense."
+        }
+      ]
+    },
+    {
+      "conceptId": "tener-culpa",
+      "word": "Tener la culpa",
+      "meaning": "To be at fault.",
+      "note": "No tiene la culpa means it isn’t his or her fault.",
+      "examples": [
+        {
+          "es": "No tiene la culpa.",
+          "en": "It isn’t his fault."
+        }
+      ]
+    },
+    {
+      "conceptId": "de-hecho",
+      "word": "De hecho",
+      "meaning": "In fact.",
+      "note": "De hecho means in fact. It can open a short fact or a longer reported sentence.",
+      "examples": [
+        {
+          "es": "De hecho, me tengo que ir.",
+          "en": "In fact, I have to leave."
+        },
+        {
+          "es": "De hecho, el guardia le dijo que habría tenido que irse.",
+          "en": "In fact, the guard told him he would have had to leave."
+        }
+      ]
+    },
+    {
+      "conceptId": "de-veras",
+      "word": "¿De veras?",
+      "meaning": "Really?",
+      "note": "¿De veras? is a surprised really?",
+      "examples": [
+        {
+          "es": "¿De veras?",
+          "en": "Really?"
+        }
+      ]
+    },
+    {
+      "conceptId": "de-vuelta",
+      "word": "De vuelta",
+      "meaning": "Again. Back.",
+      "note": "De vuelta means again, with the idea of going back.",
+      "examples": [
+        {
+          "es": "Quiero ir a Oaxaca de vuelta.",
+          "en": "I want to go back to Oaxaca."
+        }
+      ]
+    },
+    {
+      "conceptId": "cuidado",
+      "word": "tener cuidado",
+      "meaning": "To be careful.",
+      "examples": [
+        {
+          "es": "Hay que tener cuidado.",
+          "en": "You have to be careful."
+        }
+      ]
+    }
+  ],
+  66: [
+    {
+      "conceptId": "de-todas-formas",
+      "word": "De todas formas",
+      "meaning": "One way or another. Regardless.",
+      "note": "De todas formas means regardless, or one way or another.",
+      "examples": [
+        {
+          "es": "De todas formas, vine a buscarlo.",
+          "en": "One way or another, I came to look for him."
+        },
+        {
+          "es": "De todas formas, la tengo.",
+          "en": "One way or another, I have it."
+        }
+      ]
+    },
+    {
+      "conceptId": "al-final",
+      "word": "al final",
+      "meaning": "In the end.",
+      "examples": [
+        {
+          "es": "Al final el niño tenía razón.",
+          "en": "In the end the kid was right."
+        },
+        {
+          "es": "Al final no era nada.",
+          "en": "In the end it was nothing."
+        }
+      ]
+    },
+    {
+      "conceptId": "en-fin",
+      "word": "En fin",
+      "meaning": "Anyway. In short.",
+      "note": "En fin wraps up a story and moves on.",
+      "examples": [
+        {
+          "es": "Bueno, en fin, esa es la historia.",
+          "en": "Well, anyway, that’s the story."
+        },
+        {
+          "es": "En fin, esa es mi pregunta.",
+          "en": "Anyway, that’s my question."
+        }
+      ]
+    },
+    {
+      "conceptId": "dar-una-mano",
+      "word": "Dar una mano",
+      "meaning": "To give a hand.",
+      "note": "¿Me das una mano? asks for help.",
+      "examples": [
+        {
+          "es": "¿Me das una mano?",
+          "en": "Can you give me a hand?"
+        }
+      ]
+    },
+    {
+      "conceptId": "dar-una-vuelta",
+      "word": "Dar una vuelta",
+      "meaning": "To take a walk.",
+      "note": "Dar una vuelta means to take a walk, or a spin around.",
+      "examples": [
+        {
+          "es": "Vamos a dar una vuelta.",
+          "en": "Let’s take a walk."
+        },
+        {
+          "es": "Demos una vuelta por la ciudad.",
+          "en": "Let’s take a walk around the city."
+        }
+      ]
+    },
+    {
+      "conceptId": "un-par-de",
+      "word": "Un par de",
+      "meaning": "A couple of.",
+      "note": "Un par de means a couple of, usually two or a few.",
+      "examples": [
+        {
+          "es": "Necesito un par de días.",
+          "en": "I need a couple of days."
+        },
+        {
+          "es": "Un par de casas de la escuela.",
+          "en": "A couple of houses from the school."
+        }
+      ]
+    },
+    {
+      "conceptId": "el-agua",
+      "word": "El agua",
+      "meaning": "The water.",
+      "note": "Agua is feminine, but it takes el: el agua fría.",
+      "examples": [
+        {
+          "es": "El agua está fría.",
+          "en": "The water is cold."
+        },
+        {
+          "es": "Hay que encontrar el agua.",
+          "en": "We have to find the water."
+        }
+      ]
+    },
+    {
+      "conceptId": "puerta-de-atras",
+      "word": "La puerta de atrás",
+      "meaning": "The back door.",
+      "note": "La puerta de atrás is the back door. La puerta de adelante is the front door.",
+      "examples": [
+        {
+          "es": "Entra por la puerta de atrás.",
+          "en": "Come in through the back door."
+        }
+      ]
+    },
+    {
+      "conceptId": "ningun-lado",
+      "word": "En ningún lado",
+      "meaning": "Nowhere. Anywhere.",
+      "note": "En ningún lado means nowhere, or anywhere in a negative sentence.",
+      "examples": [
+        {
+          "es": "No estaba en ningún lado.",
+          "en": "It wasn’t anywhere."
+        }
+      ]
+    },
+    {
+      "conceptId": "en-ese-entonces",
+      "word": "En ese entonces",
+      "meaning": "Back then.",
+      "note": "En ese entonces means at that time, back then.",
+      "examples": [
+        {
+          "es": "En ese entonces el pueblo era chico.",
+          "en": "Back then the town was small."
+        }
+      ]
+    },
+    {
+      "conceptId": "punto-de-vista",
+      "word": "Punto de vista",
+      "meaning": "Point of view.",
+      "note": "Bajo ese punto de vista means from that point of view.",
+      "examples": [
+        {
+          "es": "Bajo ese punto de vista, es mala idea.",
+          "en": "From that point of view, it’s a bad idea."
+        }
+      ]
+    },
+    {
+      "conceptId": "a-la-espera",
+      "word": "A la espera de",
+      "meaning": "Waiting for.",
+      "note": "A la espera de means waiting for something.",
+      "examples": [
+        {
+          "es": "Estoy a la espera de una respuesta.",
+          "en": "I’m waiting for an answer."
+        }
+      ]
+    }
+  ],
+  67: [
+    {
+      "conceptId": "desde-ya",
+      "word": "Desde ya",
+      "meaning": "Thanks in advance. Also of course.",
+      "note": "Desde ya, gracias thanks someone before they help. Claro, desde ya is closer to of course.",
+      "examples": [
+        {
+          "es": "Desde ya, gracias.",
+          "en": "Thanks in advance."
+        }
+      ]
+    },
+    {
+      "conceptId": "tienes-razon",
+      "word": "Tienes razón",
+      "meaning": "You’re right.",
+      "note": "Tener razón is how you admit someone is right.",
+      "examples": [
+        {
+          "es": "Tienes razón.",
+          "en": "You’re right."
+        }
+      ]
+    },
+    {
+      "conceptId": "me-da-igual",
+      "word": "Me da igual",
+      "meaning": "I don’t care. It’s all the same to me.",
+      "note": "Me da igual is the casual I don’t care.",
+      "examples": [
+        {
+          "es": "Me da igual el lugar.",
+          "en": "I don’t care about the place."
+        }
+      ]
+    },
+    {
+      "conceptId": "puede-que",
+      "word": "Puede que",
+      "meaning": "It might be that.",
+      "note": "Puede que means it might be, and the next verb is subjunctive.",
+      "examples": [
+        {
+          "es": "Puede que llegue tarde.",
+          "en": "I might arrive late."
+        }
+      ]
+    },
+    {
+      "conceptId": "ni-siquiera",
+      "word": "Ni siquiera",
+      "meaning": "Not even.",
+      "note": "Ni siquiera means not even.",
+      "examples": [
+        {
+          "es": "Ni siquiera sé la dirección.",
+          "en": "I don’t even know the address."
+        }
+      ]
+    },
+    {
+      "conceptId": "de-hecho",
+      "word": "De hecho",
+      "meaning": "In fact.",
+      "note": "De hecho means in fact.",
+      "examples": [
+        {
+          "es": "De hecho, me hace falta una mano.",
+          "en": "In fact, I need a hand."
+        }
+      ]
+    },
+    {
+      "conceptId": "hacer-falta",
+      "word": "Me hace falta",
+      "meaning": "I need. I’m missing.",
+      "note": "Me hace falta takes the thing you need as the subject.",
+      "examples": [
+        {
+          "es": "De hecho, me hace falta una mano.",
+          "en": "In fact, I need a hand."
+        }
+      ]
+    },
+    {
+      "conceptId": "de-todas-formas",
+      "word": "De todas formas",
+      "meaning": "One way or another. Regardless.",
+      "note": "De todas formas means regardless, or one way or another.",
+      "examples": [
+        {
+          "es": "De todas formas, te aviso.",
+          "en": "One way or another, I’ll let you know."
+        }
+      ]
+    },
+    {
+      "conceptId": "ya-mismo",
+      "word": "Ya mismo",
+      "meaning": "Right now.",
+      "note": "Ya mismo is right now, with urgency.",
+      "examples": [
+        {
+          "es": "Te aviso ya mismo.",
+          "en": "I’ll let you know right now."
+        }
+      ]
+    },
+    {
+      "conceptId": "a-menos-que",
+      "word": "A menos que",
+      "meaning": "Unless.",
+      "note": "The verb after a menos que is always subjunctive. Unless is still open, so Spanish does not state it as a fact.",
+      "examples": [
+        {
+          "es": "No salgo a menos que me avisen.",
+          "en": "I’m not leaving unless they let me know."
+        }
+      ]
+    },
+    {
+      "conceptId": "todo-el-mundo",
+      "word": "Todo el mundo",
+      "meaning": "Everyone.",
+      "note": "Todo el mundo takes a singular verb: todo el mundo estaba seguro.",
+      "examples": [
+        {
+          "es": "Todo el mundo estaba de acuerdo.",
+          "en": "Everyone agreed."
+        }
+      ]
+    },
+    {
+      "conceptId": "de-acuerdo",
+      "word": "De acuerdo",
+      "meaning": "Agreed. In agreement.",
+      "note": "Estar de acuerdo means to agree. De acuerdo alone means agreed.",
+      "examples": [
+        {
+          "es": "Todo el mundo estaba de acuerdo.",
+          "en": "Everyone agreed."
+        }
+      ]
+    },
+    {
+      "conceptId": "darse-cuenta",
+      "word": "darse cuenta",
+      "meaning": "To realize.",
+      "examples": [
+        {
+          "es": "Me di cuenta de que no tenía sentido.",
+          "en": "I realized it didn’t make sense."
+        }
+      ]
+    },
+    {
+      "conceptId": "tener-sentido",
+      "word": "Tener sentido",
+      "meaning": "To make sense.",
+      "note": "No tiene sentido means it doesn’t make sense.",
+      "examples": [
+        {
+          "es": "Me di cuenta de que no tenía sentido.",
+          "en": "I realized it didn’t make sense."
+        }
+      ]
+    },
+    {
+      "conceptId": "al-final",
+      "word": "al final",
+      "meaning": "In the end.",
+      "examples": [
+        {
+          "es": "Al final dimos una vuelta.",
+          "en": "In the end we took a walk."
+        }
+      ]
+    },
+    {
+      "conceptId": "dar-una-vuelta",
+      "word": "Dar una vuelta",
+      "meaning": "To take a walk.",
+      "note": "Dar una vuelta means to take a walk, or a spin around.",
+      "examples": [
+        {
+          "es": "Al final dimos una vuelta.",
+          "en": "In the end we took a walk."
+        }
+      ]
+    },
+    {
+      "conceptId": "al-menos",
+      "word": "Al menos",
+      "meaning": "At least.",
+      "note": "Al menos softens bad news: at least this part is true.",
+      "examples": [
+        {
+          "es": "Al menos llegamos.",
+          "en": "At least we arrived."
+        }
+      ]
+    },
+    {
+      "conceptId": "por-supuesto",
+      "word": "Por supuesto",
+      "meaning": "Of course.",
+      "note": "Por supuesto means of course.",
+      "examples": [
+        {
+          "es": "Por supuesto que sí.",
+          "en": "Of course."
+        }
+      ]
+    },
+    {
+      "conceptId": "de-veras",
+      "word": "¿De veras?",
+      "meaning": "Really?",
+      "note": "¿De veras? is a surprised really?",
+      "examples": [
+        {
+          "es": "¿De veras?",
+          "en": "Really?"
+        }
+      ]
+    },
+    {
+      "conceptId": "es-momento-de",
+      "word": "Es momento de",
+      "meaning": "It’s time to.",
+      "note": "Es momento de plus an infinitive means it’s time to do that.",
+      "examples": [
+        {
+          "es": "Es momento de irnos.",
+          "en": "It’s time to go."
+        }
+      ]
+    },
+    {
+      "conceptId": "hacer-caso",
+      "word": "Hacer caso",
+      "meaning": "To pay attention. To listen to someone.",
+      "note": "Hacer caso a alguien means to pay attention to them, or to do what they say.",
+      "examples": [
+        {
+          "es": "No le hagas caso.",
+          "en": "Don’t pay attention to him."
+        }
+      ]
+    },
+    {
+      "conceptId": "en-fin",
+      "word": "En fin",
+      "meaning": "Anyway. In short.",
+      "note": "En fin wraps up a story and moves on.",
+      "examples": [
+        {
+          "es": "En fin, nos vemos.",
+          "en": "Anyway, see you."
+        }
+      ]
+    }
+  ],
+  68: [
+    {
+      "conceptId": "self-forms-map",
+      "word": "Start here: choose the job",
+      "meaning": "Spanish uses a different self-form for each job in the sentence.",
+      "note": "First choose the subject. Then ask which job you need: the verb acts back on that person, you are emphasizing who did it, the form follows a preposition, or the word is with.",
+      "examples": [
+        { "es": "Me veo.", "en": "I see myself. The verb acts back on me." },
+        { "es": "Lo hice yo mismo.", "en": "I did it myself. Emphasis on who did it." },
+        { "es": "Lo guardé para mí.", "en": "I kept it for myself. After a preposition." },
+        { "es": "Ven conmigo.", "en": "Come with me. The special form after con." }
+      ]
+    },
+    {
+      "conceptId": "self-forms-yo",
+      "word": "yo → me / yo mismo(a) / mí / conmigo",
+      "meaning": "The four forms for I and myself.",
+      "note": "Read every subject card in the same order: with the verb, emphasis, after a preposition, then with. Mismo is used by a man; misma by a woman.",
+      "examples": [
+        { "es": "Me veo en el espejo.", "en": "I see myself in the mirror." },
+        { "es": "Lo hice yo mismo / yo misma.", "en": "I did it myself." },
+        { "es": "Lo guardé para mí.", "en": "I kept it for myself." },
+        { "es": "Ven conmigo.", "en": "Come with me." }
+      ],
+      "related": [
+        {
+          "conceptId": "a-si-mismo",
+          "form": "a mí mismo / a mí misma",
+          "meaning": "To myself.",
+          "examples": [{ "es": "Me hablo a mí mismo.", "en": "I talk to myself." }]
+        },
+        {
+          "conceptId": "por-si-mismo",
+          "form": "por mí mismo / por mí misma",
+          "meaning": "By myself, without help.",
+          "examples": [{ "es": "Lo hice por mí misma.", "en": "I did it by myself." }]
+        }
+      ]
+    },
+    {
+      "conceptId": "self-forms-tu",
+      "word": "tú → te / tú mismo(a) / ti / contigo",
+      "meaning": "The four forms for you and yourself.",
+      "note": "Tú has an accent when it means you. Ti never has an accent. Mismo or misma agrees with the person.",
+      "examples": [
+        { "es": "Te ves en la foto.", "en": "You see yourself in the photo." },
+        { "es": "Lo hiciste tú mismo / tú misma.", "en": "You did it yourself." },
+        { "es": "Esto es para ti.", "en": "This is for you." },
+        { "es": "Quiero ir contigo.", "en": "I want to go with you." }
+      ],
+      "related": [
+        {
+          "conceptId": "a-si-mismo",
+          "form": "a ti mismo / a ti misma",
+          "meaning": "To yourself.",
+          "examples": [{ "es": "Te estás mintiendo a ti mismo.", "en": "You’re lying to yourself." }]
+        },
+        {
+          "conceptId": "por-si-mismo",
+          "form": "por ti mismo / por ti misma",
+          "meaning": "By yourself, without help.",
+          "examples": [{ "es": "Lo hiciste por ti misma.", "en": "You did it by yourself." }]
+        }
+      ]
+    },
+    {
+      "conceptId": "self-forms-third-singular",
+      "word": "él / ella / usted → se / mismo(a) / sí / consigo",
+      "meaning": "The forms for himself, herself, and yourself formal.",
+      "note": "Use se with the verb. For emphasis, name the subject: él mismo, ella misma, or usted mismo/a. Use sí when the preposition refers back to that same person.",
+      "examples": [
+        { "es": "Ella se ve en el espejo.", "en": "She sees herself in the mirror." },
+        { "es": "Ella lo hizo ella misma.", "en": "She did it herself." },
+        { "es": "Lo guardó para sí misma.", "en": "She kept it for herself." },
+        { "es": "Habla consigo misma.", "en": "She talks to herself." }
+      ],
+      "related": [
+        {
+          "conceptId": "seguro-de-si-mismo",
+          "form": "seguro de sí mismo / segura de sí misma",
+          "meaning": "Sure of himself or herself. Confident.",
+          "examples": [{ "es": "Él está seguro de sí mismo.", "en": "He’s sure of himself." }]
+        },
+        {
+          "conceptId": "por-si-mismo",
+          "form": "por sí mismo / por sí misma",
+          "meaning": "By himself or herself, without help.",
+          "examples": [{ "es": "Ella lo armó por sí misma.", "en": "She assembled it by herself." }]
+        }
+      ]
+    },
+    {
+      "conceptId": "self-forms-nosotros",
+      "word": "nosotros(as) → nos / mismos(as) / nosotros(as) / con nosotros(as)",
+      "meaning": "The forms for we and ourselves.",
+      "note": "Nosotros does not turn into sí after a preposition. Keep nosotros or nosotras, and add mismos or mismas when you need explicit ourselves.",
+      "examples": [
+        { "es": "Nos vemos en el espejo.", "en": "We see ourselves in the mirror." },
+        { "es": "Lo hicimos nosotros mismos / nosotras mismas.", "en": "We did it ourselves." },
+        { "es": "Lo guardamos para nosotros mismos.", "en": "We kept it for ourselves." },
+        { "es": "Viene con nosotros.", "en": "She is coming with us." }
+      ],
+      "related": [
+        {
+          "conceptId": "por-si-mismo",
+          "form": "por nosotros mismos / por nosotras mismas",
+          "meaning": "By ourselves, without help.",
+          "examples": [{ "es": "Lo hicimos por nosotros mismos.", "en": "We did it by ourselves." }]
+        }
+      ]
+    },
+    {
+      "conceptId": "self-forms-third-plural",
+      "word": "ellos / ellas / ustedes → se / mismos(as) / sí / consigo",
+      "meaning": "The forms for themselves and yourselves plural.",
+      "note": "Use se with the verb. For emphasis, use ellos mismos, ellas mismas, or ustedes mismos/as. After a preposition that points back to the same group, use sí mismos/as.",
+      "examples": [
+        { "es": "Ellos se prepararon.", "en": "They got themselves ready." },
+        { "es": "Ellas lo hicieron ellas mismas.", "en": "They did it themselves." },
+        { "es": "Lo guardaron para sí mismos.", "en": "They kept it for themselves." },
+        { "es": "Hablan consigo mismos.", "en": "They talk to themselves." }
+      ],
+      "related": [
+        {
+          "conceptId": "consigo",
+          "form": "con ellos mismos / con ellas mismas",
+          "meaning": "With themselves.",
+          "note": "In everyday Mexican Spanish, con él mismo, con ella misma, or con ellos mismos often sounds more natural than consigo.",
+          "examples": [{ "es": "Hablan con ellos mismos.", "en": "They talk to themselves." }]
+        }
+      ]
+    },
+    {
+      "conceptId": "uno-al-otro",
+      "word": "each other → nos / se",
+      "meaning": "Ourselves and themselves can become each other in context.",
+      "note": "Nos and se can point inward to each person or across to the other people. Add el uno al otro, la una a la otra, or entre sí when the sentence could be unclear.",
+      "examples": [
+        { "es": "Nos ayudamos.", "en": "We help each other." },
+        { "es": "Se miraron el uno al otro.", "en": "They looked at each other." },
+        { "es": "Hablaron entre sí.", "en": "They talked among themselves." }
+      ]
+    }
+  ],
+  69: [
+    {
+      "conceptId": "hubiera",
+      "word": "Si hubiera",
+      "meaning": "If I had.",
+      "examples": [
+        {
+          "es": "Si hubiera sabido, te habría avisado.",
+          "en": "If I had known, I would have told you."
+        },
+        {
+          "es": "Si hubiera tenido tiempo, habría ido.",
+          "en": "If I had had time, I would have gone."
+        }
+      ],
+      "note": "Si hubiera plus a participle puts the if-clause in the unreal past. The result uses habría."
+    },
+    {
+      "conceptId": "conditional-perfect",
+      "word": "Habría",
+      "meaning": "Would have.",
+      "examples": [
+        {
+          "es": "No habría ido ahí.",
+          "en": "I wouldn’t have gone there."
+        },
+        {
+          "es": "Si él hubiera sido más claro, no habría pasado.",
+          "en": "If he had been clearer, it wouldn’t have happened."
+        }
+      ],
+      "note": "Habría plus a participle is would have. The pronoun goes before habría: no lo habría comprado."
+    },
+    {
+      "conceptId": "habria-tenido-que",
+      "word": "Habría tenido que",
+      "meaning": "Would have had to.",
+      "examples": [
+        {
+          "es": "Habría tenido que llamar antes.",
+          "en": "I would have had to call earlier."
+        },
+        {
+          "es": "Me dijo que habría tenido que esperar.",
+          "en": "He told me I would have had to wait."
+        }
+      ],
+      "note": "This is the past of tendría que. It shows up when someone reports what would have been required."
+    },
+    {
+      "conceptId": "haya",
+      "word": "Haya",
+      "meaning": "There be. Subjunctive of hay.",
+      "examples": [
+        {
+          "es": "Tal vez haya lugar.",
+          "en": "Maybe there’s space."
+        },
+        {
+          "es": "Quiero que haya espacio.",
+          "en": "I want there to be space."
+        }
+      ],
+      "note": "Hay becomes haya after tal vez, quiero que, and other subjunctive triggers."
+    },
+    {
+      "conceptId": "una-vez-que-haya",
+      "word": "Una vez que haya",
+      "meaning": "Once someone has done it.",
+      "examples": [
+        {
+          "es": "Una vez que Marta haya salido, empezamos.",
+          "en": "Once Marta has left, we’ll start."
+        }
+      ],
+      "note": "Una vez que haya plus a participle means once that thing has happened."
+    },
+    {
+      "conceptId": "de-hecho",
+      "word": "De hecho",
+      "meaning": "In fact.",
+      "examples": [
+        {
+          "es": "De hecho, habría tenido que irme esa noche.",
+          "en": "In fact, I would have had to leave that night."
+        }
+      ],
+      "note": "De hecho can introduce a longer reported fact, including habría tenido que."
+    }
+  ],
+  70: [
+    {
+      "conceptId": "de-veras",
+      "word": "¿De veras?",
+      "meaning": "Really?",
+      "examples": [
+        {
+          "es": "¿De veras?",
+          "en": "Really?"
+        },
+        {
+          "es": "¿De veras? No lo sabía.",
+          "en": "Really? I didn’t know."
+        }
+      ],
+      "note": "¿De veras? is a surprised really? Lesson 65 introduced it. This lesson puts it next to the other really phrases."
+    },
+    {
+      "conceptId": "de-hecho",
+      "word": "De hecho",
+      "meaning": "In fact.",
+      "examples": [
+        {
+          "es": "De hecho, ya lo sabía.",
+          "en": "In fact, I already knew."
+        },
+        {
+          "es": "De hecho, el guardia le dijo que habría tenido que irse.",
+          "en": "In fact, the guard told him he would have had to leave."
+        }
+      ],
+      "note": "De hecho can open a short fact or a longer reported sentence."
+    },
+    {
+      "conceptId": "en-serio",
+      "word": "En serio",
+      "meaning": "Seriously. Really.",
+      "examples": [
+        {
+          "es": "¿En serio quieres ir?",
+          "en": "Do you seriously want to go?"
+        },
+        {
+          "es": "En serio, no es broma.",
+          "en": "Seriously, it’s not a joke."
+        }
+      ],
+      "note": "¿En serio? asks if someone means it. En serio after a statement means you are not joking."
+    },
+    {
+      "conceptId": "en-verdad",
+      "word": "En verdad",
+      "meaning": "Actually. In truth.",
+      "examples": [
+        {
+          "es": "En verdad, no estoy seguro.",
+          "en": "Actually, I’m not sure."
+        },
+        {
+          "es": "En verdad, todavía no termino.",
+          "en": "Actually, I’m still not finished."
+        }
+      ],
+      "note": "En verdad and de verdad both mean actually, or truly.",
+      "related": [
+        {
+          "conceptId": "en-verdad",
+          "form": "de verdad",
+          "meaning": "Really. Truly.",
+          "examples": [
+            {
+              "es": "De verdad, gracias.",
+              "en": "Really, thank you."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "conceptId": "realmente",
+      "word": "Realmente",
+      "meaning": "Really. Truly.",
+      "examples": [
+        {
+          "es": "Realmente no sé dónde está.",
+          "en": "I really don’t know where it is."
+        }
+      ],
+      "note": "Realmente sits with the verb: realmente no sé."
+    },
+    {
+      "conceptId": "de-nada",
+      "word": "De nada",
+      "meaning": "You’re welcome.",
+      "examples": [
+        {
+          "es": "De nada.",
+          "en": "You’re welcome."
+        },
+        {
+          "es": "De nada, fue un gusto.",
+          "en": "You’re welcome, it was a pleasure."
+        }
+      ],
+      "note": "De nada is the everyday reply to gracias."
+    }
+  ],
+  71: [
+    {
+      "conceptId": "ni-bien",
+      "word": "Ni bien",
+      "meaning": "As soon as.",
+      "examples": [
+        {
+          "es": "Ni bien llegue, te aviso.",
+          "en": "As soon as I arrive, I’ll let you know."
+        },
+        {
+          "es": "Ni bien eso pase, se lo digo.",
+          "en": "As soon as that happens, I’ll tell him."
+        }
+      ],
+      "note": "Ni bien is a casual as soon as. The next verb is often subjunctive when the moment is still ahead."
+    },
+    {
+      "conceptId": "sea-lo-que-sea",
+      "word": "Sea lo que sea",
+      "meaning": "Whatever it is. No matter what.",
+      "examples": [
+        {
+          "es": "Sea lo que sea, te ayudo.",
+          "en": "No matter what, I’ll help you."
+        },
+        {
+          "es": "Sea lo que sea, voy a estar ahí.",
+          "en": "No matter what, I’m going to be there."
+        }
+      ],
+      "note": "Sea lo que sea means no matter what happens.",
+      "related": [
+        {
+          "conceptId": "el-que-sea",
+          "form": "el que sea",
+          "meaning": "Whichever one.",
+          "examples": [
+            {
+              "es": "Toma el que sea.",
+              "en": "Take whichever one."
+            }
+          ],
+          "note": "Lo que sea means whatever."
+        }
+      ]
+    },
+    {
+      "conceptId": "si-o-si",
+      "word": "Sí o sí",
+      "meaning": "One way or another. Definitely.",
+      "examples": [
+        {
+          "es": "Sí o sí tengo que ir.",
+          "en": "I have to go, one way or another."
+        },
+        {
+          "es": "Sí o sí vamos mañana.",
+          "en": "We’re going tomorrow, no matter what."
+        }
+      ],
+      "note": "Sí o sí means it will happen either way."
+    },
+    {
+      "conceptId": "de-una-vez-por-todas",
+      "word": "De una vez por todas",
+      "meaning": "Once and for all.",
+      "examples": [
+        {
+          "es": "Lo hizo de una vez por todas.",
+          "en": "He did it once and for all."
+        }
+      ]
+    },
+    {
+      "conceptId": "no-importa",
+      "word": "No importa",
+      "meaning": "It doesn’t matter.",
+      "examples": [
+        {
+          "es": "No importa.",
+          "en": "It doesn’t matter."
+        },
+        {
+          "es": "No importa, igual vamos.",
+          "en": "It doesn’t matter, we’re going anyway."
+        }
+      ]
+    },
+    {
+      "conceptId": "hay-que",
+      "word": "Hay que",
+      "meaning": "You have to.",
+      "examples": [
+        {
+          "es": "Hay que tener cuidado.",
+          "en": "You have to be careful."
+        },
+        {
+          "es": "Hay que ir de noche.",
+          "en": "You have to go at night."
+        }
+      ],
+      "note": "Hay que is an impersonal you-have-to. It does not name who."
+    }
+  ],
+  72: [
+    {
+      "conceptId": "es-que",
+      "word": "Es que",
+      "meaning": "It’s that. The thing is.",
+      "examples": [
+        {
+          "es": "Es que no la tengo.",
+          "en": "The thing is, I don’t have it."
+        },
+        {
+          "es": "Es que se había ido.",
+          "en": "The thing is, she had left."
+        }
+      ],
+      "note": "Es que opens the reason."
+    },
+    {
+      "conceptId": "es-mas",
+      "word": "Es más",
+      "meaning": "What’s more.",
+      "examples": [
+        {
+          "es": "Es más, es muy bueno.",
+          "en": "What’s more, it’s very good."
+        },
+        {
+          "es": "Es más, ya hablamos.",
+          "en": "What’s more, we already talked."
+        }
+      ],
+      "note": "Es más adds a stronger point after the first one."
+    },
+    {
+      "conceptId": "para-entonces",
+      "word": "Para entonces",
+      "meaning": "By then.",
+      "examples": [
+        {
+          "es": "Para entonces ya se habrá ido.",
+          "en": "By then she will already have left."
+        }
+      ],
+      "note": "Para entonces looks forward to a later moment."
+    },
+    {
+      "conceptId": "era-tiempo-de",
+      "word": "Era tiempo de",
+      "meaning": "It was time to.",
+      "examples": [
+        {
+          "es": "Era tiempo de estar en casa.",
+          "en": "It was time to be home."
+        }
+      ]
+    },
+    {
+      "conceptId": "mejor-que-nunca",
+      "word": "Mejor que nunca",
+      "meaning": "Better than ever.",
+      "examples": [
+        {
+          "es": "Estuve mejor que nunca.",
+          "en": "I’ve been better than ever."
+        }
+      ]
+    },
+    {
+      "conceptId": "no-seas-asi",
+      "word": "No seas así",
+      "meaning": "Don’t be like that.",
+      "examples": [
+        {
+          "es": "No seas así.",
+          "en": "Don’t be like that."
+        }
+      ],
+      "note": "No seas así is tú. No sea así is usted."
+    },
+    {
+      "conceptId": "por-suerte",
+      "word": "Por suerte",
+      "meaning": "Fortunately.",
+      "examples": [
+        {
+          "es": "Por suerte no tengo que preocuparme.",
+          "en": "Fortunately I don’t have to worry."
+        }
+      ]
+    },
+    {
+      "conceptId": "sobre-todo",
+      "word": "Sobre todo",
+      "meaning": "Especially.",
+      "examples": [
+        {
+          "es": "Sobre todo con el dinero.",
+          "en": "Especially with money."
+        }
+      ]
+    },
+    {
+      "conceptId": "que-bueno-que",
+      "word": "Qué bueno que",
+      "meaning": "How nice that.",
+      "examples": [
+        {
+          "es": "Qué bueno que seas tú.",
+          "en": "How nice that it’s you."
+        }
+      ],
+      "note": "Qué bueno que takes the subjunctive: seas, not eres."
+    },
+    {
+      "conceptId": "no-se-preocupe",
+      "word": "No te preocupes",
+      "meaning": "Don’t worry.",
+      "examples": [
+        {
+          "es": "No te preocupes, lo vas a encontrar.",
+          "en": "Don’t worry, you’re going to find it."
+        }
+      ],
+      "note": "No te preocupes is tú. No se preocupe is usted."
+    }
+  ],
+  73: [
+    {
+      "conceptId": "con-carino",
+      "word": "Con cariño",
+      "meaning": "Nicely. With affection.",
+      "examples": [
+        {
+          "es": "Si lo hubieras hecho con cariño, lo habría hecho.",
+          "en": "If you had done it nicely, I would have done it."
+        }
+      ],
+      "note": "Hacer algo con cariño means to do it nicely."
+    },
+    {
+      "conceptId": "que-suerte",
+      "word": "Qué suerte",
+      "meaning": "What luck.",
+      "examples": [
+        {
+          "es": "¡Qué suerte! Muchas gracias.",
+          "en": "What luck! Thanks so much."
+        }
+      ]
+    },
+    {
+      "conceptId": "gracias-a-dios",
+      "word": "Gracias a Dios",
+      "meaning": "Thank God.",
+      "examples": [
+        {
+          "es": "Gracias a Dios lo encontró.",
+          "en": "Thank God he found it."
+        }
+      ]
+    },
+    {
+      "conceptId": "como-si",
+      "word": "Como si",
+      "meaning": "As if.",
+      "examples": [
+        {
+          "es": "Habla como si fuera el jefe.",
+          "en": "He talks as if he were the boss."
+        }
+      ],
+      "note": "Como si takes the imperfect subjunctive: fuera, not es."
+    },
+    {
+      "conceptId": "ni-ni",
+      "word": "Ni … ni",
+      "meaning": "Neither … nor.",
+      "examples": [
+        {
+          "es": "No había ni comida ni dinero.",
+          "en": "There was neither food nor money."
+        }
+      ]
+    },
+    {
+      "conceptId": "dar-un-paso",
+      "word": "Dar un paso",
+      "meaning": "To take a step.",
+      "examples": [
+        {
+          "es": "Dio un paso atrás.",
+          "en": "He took a step back."
+        }
+      ],
+      "note": "Spanish gives a step: dar un paso."
+    },
+    {
+      "conceptId": "a-mi-lado",
+      "word": "A mi lado",
+      "meaning": "Next to me.",
+      "examples": [
+        {
+          "es": "Ponte aquí a mi lado.",
+          "en": "Get over here next to me."
+        }
+      ]
+    },
+    {
+      "conceptId": "tiene-de-todo",
+      "word": "Tiene de todo",
+      "meaning": "It has some of everything.",
+      "examples": [
+        {
+          "es": "La casa es pequeña, pero tiene de todo.",
+          "en": "The house is small, but it has some of everything."
+        }
+      ]
+    },
+    {
+      "conceptId": "me-tuve-que-ir",
+      "word": "Me tuve que ir",
+      "meaning": "I had to leave.",
+      "examples": [
+        {
+          "es": "Me tuve que ir de la ciudad.",
+          "en": "I had to leave the city."
+        }
+      ],
+      "note": "Me tuve que ir often means something forced the leaving."
+    },
+    {
+      "conceptId": "en-ese-caso",
+      "word": "En ese caso",
+      "meaning": "In that case.",
+      "examples": [
+        {
+          "es": "En ese caso no lo haría.",
+          "en": "In that case she wouldn’t do it."
+        }
+      ]
+    },
+    {
+      "conceptId": "hacer-un-trato",
+      "word": "Hacer un trato",
+      "meaning": "To make a deal.",
+      "examples": [
+        {
+          "es": "Hagamos un trato.",
+          "en": "Let’s make a deal."
+        }
+      ]
+    },
+    {
+      "conceptId": "el-arma",
+      "word": "El arma",
+      "meaning": "The weapon.",
+      "examples": [
+        {
+          "es": "Hay que encontrar el arma.",
+          "en": "We have to find the weapon."
+        }
+      ],
+      "note": "Arma is feminine, but it takes el: el arma nueva."
+    }
+  ],
+  74: [
+    {
+      "conceptId": "hubiera",
+      "word": "Si hubiera",
+      "meaning": "If I had.",
+      "examples": [
+        {
+          "es": "Si hubiera sabido, te habría avisado.",
+          "en": "If I had known, I would have told you."
+        }
+      ]
+    },
+    {
+      "conceptId": "habria-tenido-que",
+      "word": "Habría tenido que",
+      "meaning": "Would have had to.",
+      "examples": [
+        {
+          "es": "Habría tenido que irme.",
+          "en": "I would have had to leave."
+        }
+      ]
+    },
+    {
+      "conceptId": "de-veras",
+      "word": "¿De veras?",
+      "meaning": "Really?",
+      "examples": [
+        {
+          "es": "¿De veras?",
+          "en": "Really?"
+        }
+      ]
+    },
+    {
+      "conceptId": "en-serio",
+      "word": "En serio",
+      "meaning": "Seriously.",
+      "examples": [
+        {
+          "es": "¿En serio quieres ir?",
+          "en": "Do you seriously want to go?"
+        }
+      ]
+    },
+    {
+      "conceptId": "ni-bien",
+      "word": "Ni bien",
+      "meaning": "As soon as.",
+      "examples": [
+        {
+          "es": "Ni bien llegue, te aviso.",
+          "en": "As soon as I arrive, I’ll let you know."
+        }
+      ]
+    },
+    {
+      "conceptId": "sea-lo-que-sea",
+      "word": "Sea lo que sea",
+      "meaning": "No matter what.",
+      "examples": [
+        {
+          "es": "Sea lo que sea, te ayudo.",
+          "en": "No matter what, I’ll help you."
+        }
+      ]
+    },
+    {
+      "conceptId": "es-que",
+      "word": "Es que",
+      "meaning": "The thing is.",
+      "examples": [
+        {
+          "es": "Es que no la tengo.",
+          "en": "The thing is, I don’t have it."
+        }
+      ]
+    },
+    {
+      "conceptId": "por-suerte",
+      "word": "Por suerte",
+      "meaning": "Fortunately.",
+      "examples": [
+        {
+          "es": "Por suerte hay lugar.",
+          "en": "Fortunately there’s space."
+        }
+      ]
+    },
+    {
+      "conceptId": "me-tuve-que-ir",
+      "word": "Me tuve que ir",
+      "meaning": "I had to leave.",
+      "examples": [
+        {
+          "es": "Me tuve que ir.",
+          "en": "I had to leave."
+        }
+      ]
+    },
+    {
+      "conceptId": "de-nada",
+      "word": "De nada",
+      "meaning": "You’re welcome.",
+      "examples": [
+        {
+          "es": "De nada.",
+          "en": "You’re welcome."
+        }
+      ]
+    },
+    {
+      "conceptId": "haya",
+      "word": "Haya",
+      "meaning": "There be.",
+      "examples": [
+        {
+          "es": "Tal vez haya lugar.",
+          "en": "Maybe there’s space."
+        }
+      ]
+    },
+    {
+      "conceptId": "no-importa",
+      "word": "No importa",
+      "meaning": "It doesn’t matter.",
+      "examples": [
+        {
+          "es": "No importa.",
+          "en": "It doesn’t matter."
+        }
+      ]
+    }
+  ]
 }

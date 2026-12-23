@@ -25,7 +25,7 @@ export type ExerciseKind =
 
 export interface LessonMeta {
   number: number
-  module: 1 | 2 | 3
+  module: 1 | 2 | 3 | 4 | 5
   theme: string
   grammar: string
   canDo: string

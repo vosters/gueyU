@@ -157,9 +157,22 @@ export function ListeningExercise({
     function () {
       function onKeyDown(event: KeyboardEvent) {
         if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
-        const isP =
-          event.code === "KeyP" ||
-          (event.key.length === 1 && event.key.toLowerCase() === "p")
+        const key = event.key.length === 1 ? event.key.toLowerCase() : ""
+        const isP = event.code === "KeyP" || key === "p"
+        const isS = event.code === "KeyS" || key === "s"
+        if (isS) {
+          const target = event.target as HTMLElement | null
+          if (target) {
+            const tag = target.tagName
+            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return
+            if (target.isContentEditable) return
+          }
+          event.preventDefault()
+          event.stopPropagation()
+          stopSpeaking()
+          setSpeaker(null)
+          return
+        }
         if (!isP) return
         event.preventDefault()
         event.stopPropagation()
@@ -236,11 +249,13 @@ export function ListeningExercise({
           </Button>
           <Button
             variant="ghost"
+            className="gap-2"
             onClick={function () {
               stopSpeaking()
               setSpeaker(null)
             }}
           >
+            <ShortcutKey size="sm">S</ShortcutKey>
             Stop
           </Button>
         </div>

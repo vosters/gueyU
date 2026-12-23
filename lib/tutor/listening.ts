@@ -6256,5 +6256,4277 @@ export const LISTENING_SCENES: Record<number, ListeningScene> = {
         "quedo-al-pendiente"
       ]
     }
+  },
+  "43": {
+    "setup": "Paula and Andrés meet outside the gym.",
+    "speakers": {
+      "a": {
+        "name": "Paula",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Andrés",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Andrés, te ves más alto con esos tenis.",
+        "en": "Andrés, you look taller in those sneakers."
+      },
+      {
+        "speaker": "b",
+        "es": "Ojalá. Mi hermana es más alta que yo.",
+        "en": "I wish. My sister is taller than me."
+      },
+      {
+        "speaker": "a",
+        "es": "Hoy estoy ocupada, pero puedo quedarme un rato.",
+        "en": "I’m busy today, but I can stay a bit."
+      },
+      {
+        "speaker": "b",
+        "es": "Yo estoy preocupado. Mi jefe está de malas.",
+        "en": "I’m worried. My boss is in a bad mood."
+      },
+      {
+        "speaker": "a",
+        "es": "No estés triste. No estás loco por pedir el día.",
+        "en": "Don’t be sad. You’re not crazy for asking for the day."
+      },
+      {
+        "speaker": "b",
+        "es": "El jefe es mayor, y el gimnasio es pequeño.",
+        "en": "The boss is older, and the gym is small."
+      },
+      {
+        "speaker": "a",
+        "es": "Es un buen día para hablar con él.",
+        "en": "It’s a good day to talk to him."
+      },
+      {
+        "speaker": "b",
+        "es": "Va. Luego te busco en el primer piso.",
+        "en": "Okay. I’ll find you later on the first floor."
+      }
+    ],
+    "gist": {
+      "prompt": "What is this conversation mainly about?",
+      "answer": "Andrés is worried about work, and Paula stays a bit.",
+      "choices": [
+        "Andrés is worried about work, and Paula stays a bit.",
+        "They are renting a taller apartment.",
+        "Paula is quitting the gym.",
+        "Andrés is moving to the first floor."
+      ],
+      "conceptIds": [
+        "preocupado",
+        "ocupado"
+      ]
+    },
+    "detail": {
+      "prompt": "Who is taller than Andrés?",
+      "answer": "His sister",
+      "choices": [
+        "His sister",
+        "Paula",
+        "His boss",
+        "Nobody"
+      ],
+      "conceptIds": [
+        "alto"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Paula tell him he is not crazy?",
+      "answer": "He wants to ask for the day.",
+      "choices": [
+        "He wants to ask for the day.",
+        "He wants to quit his job tonight.",
+        "He wants to buy the gym.",
+        "He forgot his sister’s name."
+      ],
+      "conceptIds": [
+        "loco"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Mi hermana es más alta que yo.",
+      "choices": [
+        "Mi hermana es más alta que yo.",
+        "Mi hermana es más baja que yo.",
+        "Mi jefe es más alto que yo.",
+        "Paula es más alta que yo."
+      ],
+      "conceptIds": [
+        "alto"
+      ],
+      "rule": "Alta matches hermana.",
+      "line": 1
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "It’s a good day to talk to him.",
+      "choices": [
+        "It’s a good day to talk to him.",
+        "It’s a bad day to talk to him.",
+        "The gym is closed today.",
+        "He is busy today."
+      ],
+      "conceptIds": [
+        "buen"
+      ],
+      "rule": "Un buen día.",
+      "line": 6
+    },
+    "dictation": {
+      "line": 3,
+      "conceptIds": [
+        "preocupado"
+      ],
+      "rule": "Estar preocupado."
+    }
+  },
+  "44": {
+    "setup": "Lucía and Marco compare two apartments.",
+    "speakers": {
+      "a": {
+        "name": "Lucía",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Marco",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "El depa nuevo es pequeño, pero la renta es importante.",
+        "en": "The new apartment is small, but the rent matters."
+      },
+      {
+        "speaker": "b",
+        "es": "¿Es posible pagar menos?",
+        "en": "Is it possible to pay less?"
+      },
+      {
+        "speaker": "a",
+        "es": "No es igual al de antes. El otro era raro.",
+        "en": "It isn’t the same as the last one. The other one was strange."
+      },
+      {
+        "speaker": "b",
+        "es": "Este es normal. Es necesario firmar hoy.",
+        "en": "This one is normal. It’s necessary to sign today."
+      },
+      {
+        "speaker": "a",
+        "es": "Estoy segura. El barrio es seguro.",
+        "en": "I’m sure. The neighborhood is safe."
+      },
+      {
+        "speaker": "b",
+        "es": "Ven rápido, antes de que llegue alguien más.",
+        "en": "Come quickly, before someone else arrives."
+      },
+      {
+        "speaker": "a",
+        "es": "No es imposible. Solo hay que decidir.",
+        "en": "It isn’t impossible. We just have to decide."
+      },
+      {
+        "speaker": "b",
+        "es": "Es diferente a lo que pensé, pero me gusta.",
+        "en": "It’s different from what I thought, but I like it."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they deciding?",
+      "answer": "Whether to take the new apartment today.",
+      "choices": [
+        "Whether to take the new apartment today.",
+        "Whether to buy a car.",
+        "Whether to leave the city.",
+        "Whether to paint the old apartment."
+      ],
+      "conceptIds": [
+        "nuevo",
+        "necesario"
+      ]
+    },
+    "detail": {
+      "prompt": "What does Lucía say about the neighborhood?",
+      "answer": "It is safe.",
+      "choices": [
+        "It is safe.",
+        "It is strange.",
+        "It is far.",
+        "It is closed."
+      ],
+      "conceptIds": [
+        "seguro"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Marco say to come quickly?",
+      "answer": "Someone else might take the apartment.",
+      "choices": [
+        "Someone else might take the apartment.",
+        "The metro is about to close.",
+        "Lucía is late for work.",
+        "The rent already went up."
+      ],
+      "conceptIds": [
+        "rapido"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "¿Es posible pagar menos?",
+      "choices": [
+        "¿Es posible pagar menos?",
+        "¿Es necesario pagar menos?",
+        "¿Es imposible pagar menos?",
+        "¿Es normal pagar menos?"
+      ],
+      "conceptIds": [
+        "posible"
+      ],
+      "rule": "Es posible.",
+      "line": 1
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "I’m sure. The neighborhood is safe.",
+      "choices": [
+        "I’m sure. The neighborhood is safe.",
+        "I’m safe. The neighborhood is sure.",
+        "I’m tired. The neighborhood is new.",
+        "I’m busy. The neighborhood is small."
+      ],
+      "conceptIds": [
+        "seguro"
+      ],
+      "rule": "Estoy segura is sure. Es seguro is safe.",
+      "line": 4
+    },
+    "dictation": {
+      "line": 3,
+      "conceptIds": [
+        "normal",
+        "necesario"
+      ],
+      "rule": "Es necesario firmar hoy."
+    }
+  },
+  "45": {
+    "setup": "Elena tells Raúl about Sunday.",
+    "speakers": {
+      "a": {
+        "name": "Elena",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Raúl",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Mi familia llega el domingo.",
+        "en": "My family arrives on Sunday."
+      },
+      {
+        "speaker": "b",
+        "es": "¿Vienen tu padre y tu madre?",
+        "en": "Are your father and mother coming?"
+      },
+      {
+        "speaker": "a",
+        "es": "Sí. Mi hijo y mi hija se quedan con mi abuela.",
+        "en": "Yes. My son and my daughter stay with my grandmother."
+      },
+      {
+        "speaker": "b",
+        "es": "¿Y tu esposa?",
+        "en": "And your wife?"
+      },
+      {
+        "speaker": "a",
+        "es": "Trabaja ese día. Mi hermano recoge a todos.",
+        "en": "She works that day. My brother picks everyone up."
+      },
+      {
+        "speaker": "b",
+        "es": "En la terminal hay mucha gente.",
+        "en": "There are a lot of people at the station."
+      },
+      {
+        "speaker": "a",
+        "es": "Por eso salimos temprano.",
+        "en": "That’s why we leave early."
+      },
+      {
+        "speaker": "b",
+        "es": "Si quieres, una mujer de mi oficina puede ayudar.",
+        "en": "If you want, a woman from my office can help."
+      }
+    ],
+    "gist": {
+      "prompt": "What is Elena arranging?",
+      "answer": "Her family’s arrival on Sunday.",
+      "choices": [
+        "Her family’s arrival on Sunday.",
+        "A new job for her brother.",
+        "A school trip for her daughter.",
+        "A move to Puebla."
+      ],
+      "conceptIds": [
+        "familia"
+      ]
+    },
+    "detail": {
+      "prompt": "Who picks everyone up?",
+      "answer": "Elena’s brother",
+      "choices": [
+        "Elena’s brother",
+        "Elena’s wife",
+        "Raúl’s mother",
+        "A man at the station"
+      ],
+      "conceptIds": [
+        "hermano"
+      ]
+    },
+    "inference": {
+      "prompt": "Why do they leave early?",
+      "answer": "The station will be crowded.",
+      "choices": [
+        "The station will be crowded.",
+        "The children are sick.",
+        "The bus leaves at night.",
+        "Elena’s wife asked them to."
+      ],
+      "conceptIds": [
+        "gente"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Mi familia llega el domingo.",
+      "choices": [
+        "Mi familia llega el domingo.",
+        "Mi familia llega el lunes.",
+        "Mi hermano llega el domingo.",
+        "Mi madre llega el domingo."
+      ],
+      "conceptIds": [
+        "familia"
+      ],
+      "rule": "Familia.",
+      "line": 0
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "There are a lot of people at the station.",
+      "choices": [
+        "There are a lot of people at the station.",
+        "There is one person at the station.",
+        "The station is closed.",
+        "The family is already home."
+      ],
+      "conceptIds": [
+        "gente"
+      ],
+      "rule": "Hay mucha gente.",
+      "line": 5
+    },
+    "dictation": {
+      "line": 2,
+      "conceptIds": [
+        "hijo",
+        "hija",
+        "abuelo"
+      ],
+      "rule": "Hijo, hija, abuela."
+    }
+  },
+  "46": {
+    "setup": "Sofía arrives late to meet Diego.",
+    "speakers": {
+      "a": {
+        "name": "Sofía",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Diego",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Hola, buenos días. Perdón por llegar tarde.",
+        "en": "Hi, good morning. Sorry for arriving late."
+      },
+      {
+        "speaker": "b",
+        "es": "No hay de qué. Siéntate.",
+        "en": "Don’t mention it. Sit down."
+      },
+      {
+        "speaker": "a",
+        "es": "¿Me pasas la sal, por favor?",
+        "en": "Can you pass me the salt, please?"
+      },
+      {
+        "speaker": "b",
+        "es": "Claro. Qué genial que viniste.",
+        "en": "Sure. How great that you came."
+      },
+      {
+        "speaker": "a",
+        "es": "Estoy segura de que el café está bueno.",
+        "en": "I’m sure the coffee is good."
+      },
+      {
+        "speaker": "b",
+        "es": "Suerte en la junta.",
+        "en": "Good luck in the meeting."
+      },
+      {
+        "speaker": "a",
+        "es": "Gracias. Luego te marco.",
+        "en": "Thanks. I’ll call you later."
+      },
+      {
+        "speaker": "b",
+        "es": "Adiós, nos vemos.",
+        "en": "Bye, see you."
+      }
+    ],
+    "gist": {
+      "prompt": "What happens first?",
+      "answer": "Sofía arrives late and apologizes.",
+      "choices": [
+        "Sofía arrives late and apologizes.",
+        "Diego cancels the meeting.",
+        "They argue about the bill.",
+        "Sofía leaves without ordering."
+      ],
+      "conceptIds": [
+        "hola",
+        "perdon"
+      ]
+    },
+    "detail": {
+      "prompt": "What does Sofía ask Diego to pass?",
+      "answer": "The salt",
+      "choices": [
+        "The salt",
+        "The coffee",
+        "The phone",
+        "The bill"
+      ],
+      "conceptIds": [
+        "por-favor"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Diego wish her luck?",
+      "answer": "She has a meeting.",
+      "choices": [
+        "She has a meeting.",
+        "She is taking a test at school.",
+        "She is moving apartments.",
+        "She lost her keys."
+      ],
+      "conceptIds": [
+        "suerte"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "¿Me pasas la sal, por favor?",
+      "choices": [
+        "¿Me pasas la sal, por favor?",
+        "¿Me pasas el café, por favor?",
+        "¿Me pasas la cuenta, por favor?",
+        "¿Me ayudas, por favor?"
+      ],
+      "conceptIds": [
+        "por-favor"
+      ],
+      "rule": "Por favor.",
+      "line": 2
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "Good luck in the meeting.",
+      "choices": [
+        "Good luck in the meeting.",
+        "See you at the meeting.",
+        "The meeting was canceled.",
+        "I’m late for the meeting."
+      ],
+      "conceptIds": [
+        "suerte"
+      ],
+      "rule": "Suerte.",
+      "line": 5
+    },
+    "dictation": {
+      "line": 7,
+      "conceptIds": [
+        "adios"
+      ],
+      "rule": "Adiós, nos vemos."
+    }
+  },
+  "47": {
+    "setup": "Carmen cannot find her keys, and Iván helps.",
+    "speakers": {
+      "a": {
+        "name": "Carmen",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Iván",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Dime qué pasó. Te oyes nerviosa.",
+        "en": "Tell me what happened. You sound nervous."
+      },
+      {
+        "speaker": "b",
+        "es": "Mira, no encuentro las llaves.",
+        "en": "Look, I can’t find the keys."
+      },
+      {
+        "speaker": "a",
+        "es": "Escucha: las dejaste en la mesa.",
+        "en": "Listen: you left them on the table."
+      },
+      {
+        "speaker": "b",
+        "es": "No están. Entra y busca en la cocina.",
+        "en": "They’re not there. Go in and look in the kitchen."
+      },
+      {
+        "speaker": "a",
+        "es": "Va. Yo pongo el agua.",
+        "en": "Okay. I’ll put the water on."
+      },
+      {
+        "speaker": "b",
+        "es": "Si no aparecen, te ayudo a comprar otras.",
+        "en": "If they don’t turn up, I’ll help you buy others."
+      },
+      {
+        "speaker": "a",
+        "es": "Gracias. Luego comemos.",
+        "en": "Thanks. Then we eat."
+      },
+      {
+        "speaker": "b",
+        "es": "Aquí están. Estaban en la puerta.",
+        "en": "Here they are. They were in the door."
+      }
+    ],
+    "gist": {
+      "prompt": "What is the problem?",
+      "answer": "Carmen cannot find her keys.",
+      "choices": [
+        "Carmen cannot find her keys.",
+        "Iván burned the food.",
+        "The kitchen door is locked from outside.",
+        "They cannot buy coffee."
+      ],
+      "conceptIds": [
+        "encontrar"
+      ]
+    },
+    "detail": {
+      "prompt": "Where does Carmen ask Iván to look?",
+      "answer": "In the kitchen",
+      "choices": [
+        "In the kitchen",
+        "In the car",
+        "At the store",
+        "On the bed"
+      ],
+      "conceptIds": [
+        "buscar",
+        "entrar"
+      ]
+    },
+    "inference": {
+      "prompt": "Where were the keys?",
+      "answer": "In the door",
+      "choices": [
+        "In the door",
+        "On the table",
+        "In the kitchen",
+        "At the store"
+      ],
+      "conceptIds": [
+        "encontrar"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Mira, no encuentro las llaves.",
+      "choices": [
+        "Mira, no encuentro las llaves.",
+        "Mira, no compro las llaves.",
+        "Escucha, no encuentro las llaves.",
+        "Dime, no busco las llaves."
+      ],
+      "conceptIds": [
+        "mirar",
+        "encontrar"
+      ],
+      "rule": "No encuentro.",
+      "line": 1
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "If they don’t turn up, I’ll help you buy others.",
+      "choices": [
+        "If they don’t turn up, I’ll help you buy others.",
+        "If they don’t turn up, I’ll eat first.",
+        "If they turn up, I’ll put the water on.",
+        "If they don’t turn up, I’ll look on the table."
+      ],
+      "conceptIds": [
+        "ayudar",
+        "comprar"
+      ],
+      "rule": "Te ayudo a comprar.",
+      "line": 5
+    },
+    "dictation": {
+      "line": 3,
+      "conceptIds": [
+        "entrar",
+        "buscar"
+      ],
+      "rule": "Entra y busca en la cocina."
+    }
+  },
+  "48": {
+    "setup": "Mónica is leaving the apartment, and Pablo is still inside.",
+    "speakers": {
+      "a": {
+        "name": "Mónica",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Pablo",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Dejé la ropa en la cama y el libro en el baño.",
+        "en": "I left the clothes on the bed and the book in the bathroom."
+      },
+      {
+        "speaker": "b",
+        "es": "La comida está en la mesa.",
+        "en": "The food is on the table."
+      },
+      {
+        "speaker": "a",
+        "es": "¿Me pasas el teléfono?",
+        "en": "Can you pass me the phone?"
+      },
+      {
+        "speaker": "b",
+        "es": "Aquí está. ¿Vas a la tienda?",
+        "en": "Here it is. Are you going to the store?"
+      },
+      {
+        "speaker": "a",
+        "es": "Sí, y luego a la escuela por mi hija.",
+        "en": "Yes, and then to the school for my daughter."
+      },
+      {
+        "speaker": "b",
+        "es": "El carro está afuera. En México casi todos dicen carro.",
+        "en": "The car is outside. In Mexico almost everyone says carro."
+      },
+      {
+        "speaker": "a",
+        "es": "Coche también se entiende.",
+        "en": "Coche is also understood."
+      },
+      {
+        "speaker": "b",
+        "es": "Cierra la puerta al salir.",
+        "en": "Close the door when you leave."
+      }
+    ],
+    "gist": {
+      "prompt": "What is Mónica about to do?",
+      "answer": "Go to the store and then the school.",
+      "choices": [
+        "Go to the store and then the school.",
+        "Cook dinner and stay home.",
+        "Look for a book at the library.",
+        "Return the car."
+      ],
+      "conceptIds": [
+        "tienda",
+        "escuela"
+      ]
+    },
+    "detail": {
+      "prompt": "Where is the food?",
+      "answer": "On the table",
+      "choices": [
+        "On the table",
+        "On the bed",
+        "In the bathroom",
+        "In the car"
+      ],
+      "conceptIds": [
+        "comida"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Pablo mention carro?",
+      "answer": "That is the usual word in Mexico.",
+      "choices": [
+        "That is the usual word in Mexico.",
+        "The car is broken.",
+        "Mónica asked him to sell it.",
+        "Coche is the only word people use."
+      ],
+      "conceptIds": [
+        "carro",
+        "coche"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "¿Me pasas el teléfono?",
+      "choices": [
+        "¿Me pasas el teléfono?",
+        "¿Me pasas el libro?",
+        "¿Me pasas la ropa?",
+        "¿Me pasas la comida?"
+      ],
+      "conceptIds": [
+        "telefono"
+      ],
+      "rule": "El teléfono.",
+      "line": 2
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "Close the door when you leave.",
+      "choices": [
+        "Close the door when you leave.",
+        "Open the door when you arrive.",
+        "Lock the car when you leave.",
+        "Close the store when you leave."
+      ],
+      "conceptIds": [
+        "puerta"
+      ],
+      "rule": "La puerta.",
+      "line": 7
+    },
+    "dictation": {
+      "line": 0,
+      "conceptIds": [
+        "ropa",
+        "cama",
+        "libro",
+        "bano"
+      ],
+      "rule": "Ropa, cama, libro, baño."
+    }
+  },
+  "49": {
+    "setup": "Two friends wait for coffee near a shop that closes soon.",
+    "speakers": {
+      "a": {
+        "name": "Nora",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Hugo",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "El café está demasiado caliente.",
+        "en": "The coffee is too hot."
+      },
+      {
+        "speaker": "b",
+        "es": "Espera un minuto. Yo siempre pido el de olla.",
+        "en": "Wait a minute. I always order the pot coffee."
+      },
+      {
+        "speaker": "a",
+        "es": "Todavía no llega el mío.",
+        "en": "Mine still hasn’t arrived."
+      },
+      {
+        "speaker": "b",
+        "es": "Tampoco quiero el de la esquina: está bastante lejos.",
+        "en": "I don’t want the one on the corner either: it’s pretty far."
+      },
+      {
+        "speaker": "a",
+        "es": "Además, la tienda cierra pronto.",
+        "en": "Besides, the store closes soon."
+      },
+      {
+        "speaker": "b",
+        "es": "El baño está arriba, a la derecha.",
+        "en": "The bathroom is upstairs, on the right."
+      },
+      {
+        "speaker": "a",
+        "es": "¿Y la caja?",
+        "en": "And the register?"
+      },
+      {
+        "speaker": "b",
+        "es": "Adentro, no afuera.",
+        "en": "Inside, not outside."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they doing?",
+      "answer": "Waiting for coffee and asking where things are.",
+      "choices": [
+        "Waiting for coffee and asking where things are.",
+        "Buying a car.",
+        "Looking for a school.",
+        "Leaving the city."
+      ],
+      "conceptIds": [
+        "demasiado",
+        "todavia"
+      ]
+    },
+    "detail": {
+      "prompt": "Where is the bathroom?",
+      "answer": "Upstairs, on the right",
+      "choices": [
+        "Upstairs, on the right",
+        "Downstairs, on the left",
+        "Outside, by the corner",
+        "Inside the car"
+      ],
+      "conceptIds": [
+        "arriba",
+        "derecha"
+      ]
+    },
+    "inference": {
+      "prompt": "Why don’t they go to the corner place?",
+      "answer": "It is pretty far, and the store closes soon.",
+      "choices": [
+        "It is pretty far, and the store closes soon.",
+        "The coffee there is free.",
+        "Hugo works there.",
+        "The bathroom is closed."
+      ],
+      "conceptIds": [
+        "bastante",
+        "pronto",
+        "tampoco"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "El café está demasiado caliente.",
+      "choices": [
+        "El café está demasiado caliente.",
+        "El café está muy frío.",
+        "El café está bastante lejos.",
+        "El café todavía no llega."
+      ],
+      "conceptIds": [
+        "demasiado"
+      ],
+      "rule": "Demasiado caliente.",
+      "line": 0
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "Besides, the store closes soon.",
+      "choices": [
+        "Besides, the store closes soon.",
+        "Besides, the store opens soon.",
+        "The store is pretty far.",
+        "The store is upstairs."
+      ],
+      "conceptIds": [
+        "ademas",
+        "pronto"
+      ],
+      "rule": "Además and pronto.",
+      "line": 4
+    },
+    "dictation": {
+      "line": 7,
+      "conceptIds": [
+        "adentro",
+        "afuera"
+      ],
+      "rule": "Adentro, no afuera."
+    }
+  },
+  "50": {
+    "setup": "Ana and Beto talk about a café they went back to.",
+    "speakers": {
+      "a": {
+        "name": "Ana",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Beto",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "La última vez el café estaba malo.",
+        "en": "Last time the coffee was bad."
+      },
+      {
+        "speaker": "b",
+        "es": "Hoy pedí el segundo, y está correcto.",
+        "en": "Today I ordered the second one, and it’s correct."
+      },
+      {
+        "speaker": "a",
+        "es": "El vaso es bonito.",
+        "en": "The glass is pretty."
+      },
+      {
+        "speaker": "b",
+        "es": "La próxima semana vuelvo.",
+        "en": "Next week I’ll come back."
+      },
+      {
+        "speaker": "a",
+        "es": "El trato fue perfecto, y el lugar está tranquilo.",
+        "en": "The service was perfect, and the place is calm."
+      },
+      {
+        "speaker": "b",
+        "es": "Mi abuela dice que la taza es hermosa.",
+        "en": "My grandmother says the cup is beautiful."
+      },
+      {
+        "speaker": "a",
+        "es": "Vinimos juntos.",
+        "en": "We came together."
+      },
+      {
+        "speaker": "b",
+        "es": "Tranquilo. Nos vemos la próxima semana.",
+        "en": "Don’t worry. See you next week."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they talking about?",
+      "answer": "A café visit that went better than last time.",
+      "choices": [
+        "A café visit that went better than last time.",
+        "A closed store.",
+        "A family trip to Puebla.",
+        "A lost phone."
+      ],
+      "conceptIds": [
+        "ultimo",
+        "malo"
+      ]
+    },
+    "detail": {
+      "prompt": "When will Beto come back?",
+      "answer": "Next week",
+      "choices": [
+        "Next week",
+        "Tomorrow morning",
+        "Last week",
+        "In a minute"
+      ],
+      "conceptIds": [
+        "proximo"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Ana say the place is calm?",
+      "answer": "The visit went well this time.",
+      "choices": [
+        "The visit went well this time.",
+        "The café is closed.",
+        "The coffee is still bad.",
+        "They arrived separately."
+      ],
+      "conceptIds": [
+        "tranquilo",
+        "perfecto"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "La última vez el café estaba malo.",
+      "choices": [
+        "La última vez el café estaba malo.",
+        "La próxima vez el café estaba malo.",
+        "La última vez el café estaba bueno.",
+        "La última semana el café estaba malo."
+      ],
+      "conceptIds": [
+        "ultimo",
+        "malo"
+      ],
+      "rule": "Última and malo.",
+      "line": 0
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "We came together.",
+      "choices": [
+        "We came together.",
+        "We came separately.",
+        "We came late.",
+        "We came yesterday."
+      ],
+      "conceptIds": [
+        "junto"
+      ],
+      "rule": "Juntos.",
+      "line": 6
+    },
+    "dictation": {
+      "line": 3,
+      "conceptIds": [
+        "proximo"
+      ],
+      "rule": "La próxima semana."
+    }
+  },
+  "51": {
+    "setup": "Diana and Omar are outside a clothing store.",
+    "speakers": {
+      "a": {
+        "name": "Diana",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Omar",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Quiero la camisa negra, no la blanca.",
+        "en": "I want the black shirt, not the white one."
+      },
+      {
+        "speaker": "b",
+        "es": "La roja es más larga.",
+        "en": "The red one is longer."
+      },
+      {
+        "speaker": "a",
+        "es": "Luego quiero un café especial.",
+        "en": "Then I want a special coffee."
+      },
+      {
+        "speaker": "b",
+        "es": "El libro de la vitrina está interesante.",
+        "en": "The book in the window looks interesting."
+      },
+      {
+        "speaker": "a",
+        "es": "La tienda está abierta. A las ocho está cerrada.",
+        "en": "The store is open. At eight it’s closed."
+      },
+      {
+        "speaker": "b",
+        "es": "Hoy el café de enfrente está peor.",
+        "en": "Today the coffee across the street is worse."
+      },
+      {
+        "speaker": "a",
+        "es": "Y el pan está duro.",
+        "en": "And the bread is hard."
+      },
+      {
+        "speaker": "b",
+        "es": "Qué día tan lindo para caminar.",
+        "en": "What a lovely day to walk."
+      }
+    ],
+    "gist": {
+      "prompt": "What is Diana doing?",
+      "answer": "Choosing a shirt and planning coffee.",
+      "choices": [
+        "Choosing a shirt and planning coffee.",
+        "Closing the store.",
+        "Looking for her brother.",
+        "Returning a red car."
+      ],
+      "conceptIds": [
+        "negro",
+        "especial"
+      ]
+    },
+    "detail": {
+      "prompt": "When does the store close?",
+      "answer": "At eight",
+      "choices": [
+        "At eight",
+        "At noon",
+        "Next week",
+        "It is already closed"
+      ],
+      "conceptIds": [
+        "cerrado"
+      ]
+    },
+    "inference": {
+      "prompt": "Why might they skip the coffee across the street?",
+      "answer": "Today it is worse.",
+      "choices": [
+        "Today it is worse.",
+        "It is a special coffee.",
+        "The store is open.",
+        "The shirt is black."
+      ],
+      "conceptIds": [
+        "peor"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Quiero la camisa negra, no la blanca.",
+      "choices": [
+        "Quiero la camisa negra, no la blanca.",
+        "Quiero la camisa blanca, no la negra.",
+        "Quiero la camisa roja, no la negra.",
+        "Quiero el carro negro."
+      ],
+      "conceptIds": [
+        "negro",
+        "blanco"
+      ],
+      "rule": "Negra and blanca.",
+      "line": 0
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "The store is open. At eight it’s closed.",
+      "choices": [
+        "The store is open. At eight it’s closed.",
+        "The store is closed. At eight it’s open.",
+        "The store is far. At eight it opens.",
+        "The door is hard. At eight it opens."
+      ],
+      "conceptIds": [
+        "abierto",
+        "cerrado"
+      ],
+      "rule": "Abierta and cerrada.",
+      "line": 4
+    },
+    "dictation": {
+      "line": 1,
+      "conceptIds": [
+        "rojo",
+        "largo"
+      ],
+      "rule": "La roja es más larga."
+    }
+  },
+  "52": {
+    "setup": "Ana and Luis leave a movie and look for the next street.",
+    "speakers": {
+      "a": {
+        "name": "Ana",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Luis",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "La película es divertida. Tu hermano es gracioso.",
+        "en": "The movie is fun. Your brother is funny."
+      },
+      {
+        "speaker": "b",
+        "es": "La señora de la taquilla fue muy amable.",
+        "en": "The woman at the ticket window was very kind."
+      },
+      {
+        "speaker": "a",
+        "es": "Tuve un día terrible. El tráfico está horrible.",
+        "en": "I had a terrible day. The traffic is horrible."
+      },
+      {
+        "speaker": "b",
+        "es": "Aun así, la tarde está agradable.",
+        "en": "Even so, the afternoon is pleasant."
+      },
+      {
+        "speaker": "a",
+        "es": "El servicio del cine fue excelente.",
+        "en": "The service at the cinema was excellent."
+      },
+      {
+        "speaker": "b",
+        "es": "La siguiente calle es Reforma. ¿Ya estás preparada?",
+        "en": "The next street is Reforma. Are you ready?"
+      },
+      {
+        "speaker": "a",
+        "es": "Sí. Qué lugar tan precioso.",
+        "en": "Yes. What a lovely place."
+      },
+      {
+        "speaker": "b",
+        "es": "No seas tonta, el café está a dos cuadras.",
+        "en": "Don’t be silly, the café is two blocks away."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they doing?",
+      "answer": "Leaving a movie and talking about the day.",
+      "choices": [
+        "Leaving a movie and talking about the day.",
+        "Buying a car.",
+        "Closing a store.",
+        "Looking for a lost phone."
+      ],
+      "conceptIds": [
+        "divertido"
+      ]
+    },
+    "detail": {
+      "prompt": "Which street is next?",
+      "answer": "Reforma",
+      "choices": [
+        "Reforma",
+        "Juárez",
+        "Insurgentes",
+        "The cinema"
+      ],
+      "conceptIds": [
+        "siguiente"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Luis say the afternoon is pleasant?",
+      "answer": "Ana had a hard day, and he is softening it.",
+      "choices": [
+        "Ana had a hard day, and he is softening it.",
+        "The movie was cancelled.",
+        "The street is closed.",
+        "They are lost."
+      ],
+      "conceptIds": [
+        "agradable",
+        "terrible"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "La película es divertida. Tu hermano es gracioso.",
+      "choices": [
+        "La película es divertida. Tu hermano es gracioso.",
+        "La película es horrible. Tu hermano es amable.",
+        "La película es simple. Tu hermano es tonto.",
+        "La película es excelente. Tu hermano es inteligente."
+      ],
+      "conceptIds": [
+        "divertido",
+        "gracioso"
+      ],
+      "rule": "Divertida and gracioso.",
+      "line": 0
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "The next street is Reforma. Are you ready?",
+      "choices": [
+        "The next street is Reforma. Are you ready?",
+        "The last street is Reforma. Are you lost?",
+        "The next street is closed.",
+        "The street is dangerous."
+      ],
+      "conceptIds": [
+        "siguiente",
+        "preparado"
+      ],
+      "rule": "Siguiente and preparada.",
+      "line": 5
+    },
+    "dictation": {
+      "line": 2,
+      "conceptIds": [
+        "terrible",
+        "horrible"
+      ],
+      "rule": "Terrible and horrible."
+    }
+  },
+  "53": {
+    "setup": "Ana writes to a friend after getting lost on the way over.",
+    "speakers": {
+      "a": {
+        "name": "Ana",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Diego",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Estoy perdida. Creo que estás equivocado.",
+        "en": "I’m lost. I think you’re wrong."
+      },
+      {
+        "speaker": "b",
+        "es": "Esa calle es peligrosa de noche. Ven por la otra.",
+        "en": "That street is dangerous at night. Come the other way."
+      },
+      {
+        "speaker": "a",
+        "es": "Tengo mi propio carro, pero el documento todavía no es oficial.",
+        "en": "I have my own car, but the document isn’t official yet."
+      },
+      {
+        "speaker": "b",
+        "es": "Ella es capaz de ayudarte. No es un error humano.",
+        "en": "She is able to help you. It isn’t a human error."
+      },
+      {
+        "speaker": "a",
+        "es": "Estoy orgullosa de haber llegado.",
+        "en": "I’m proud I made it."
+      },
+      {
+        "speaker": "b",
+        "es": "Querida Ana, gracias por esperar.",
+        "en": "Dear Ana, thanks for waiting."
+      },
+      {
+        "speaker": "a",
+        "es": "Estoy muerta de cansancio.",
+        "en": "I’m dead tired."
+      },
+      {
+        "speaker": "b",
+        "es": "Nos vemos en un lugar público, no aquí.",
+        "en": "We’ll meet in a public place, not here."
+      }
+    ],
+    "gist": {
+      "prompt": "What happened to Ana?",
+      "answer": "She got lost on the way.",
+      "choices": [
+        "She got lost on the way.",
+        "She sold her car.",
+        "She closed the office.",
+        "She missed the movie."
+      ],
+      "conceptIds": [
+        "perdido"
+      ]
+    },
+    "detail": {
+      "prompt": "Why should she avoid that street?",
+      "answer": "It is dangerous at night.",
+      "choices": [
+        "It is dangerous at night.",
+        "It is a public place.",
+        "It is official.",
+        "It is closed."
+      ],
+      "conceptIds": [
+        "peligroso"
+      ]
+    },
+    "inference": {
+      "prompt": "Why isn’t she driving with that document?",
+      "answer": "It isn’t official yet.",
+      "choices": [
+        "It isn’t official yet.",
+        "The car is fake.",
+        "She is proud of the car.",
+        "The street is pleasant."
+      ],
+      "conceptIds": [
+        "oficial",
+        "propio"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Estoy perdida. Creo que estás equivocado.",
+      "choices": [
+        "Estoy perdida. Creo que estás equivocado.",
+        "Estoy ocupada. Creo que estás listo.",
+        "Estoy cansada. Creo que estás seguro.",
+        "Estoy preparada. Creo que estás amable."
+      ],
+      "conceptIds": [
+        "perdido",
+        "equivocado"
+      ],
+      "rule": "Perdida and equivocado.",
+      "line": 0
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "I’m dead tired.",
+      "choices": [
+        "I’m dead tired.",
+        "I’m lost.",
+        "I’m proud.",
+        "I’m ready."
+      ],
+      "conceptIds": [
+        "muerto"
+      ],
+      "rule": "Muerta de cansancio.",
+      "line": 6
+    },
+    "dictation": {
+      "line": 2,
+      "conceptIds": [
+        "propio",
+        "oficial"
+      ],
+      "rule": "Propio and oficial."
+    }
+  },
+  "54": {
+    "setup": "Two neighbors meet in the lobby of their building.",
+    "speakers": {
+      "a": {
+        "name": "Marisol",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Héctor",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Con permiso, ¿me deja pasar? El elevador ya viene.",
+        "en": "Excuse me, can I get by? The elevator is coming."
+      },
+      {
+        "speaker": "b",
+        "es": "Adelante. Cuidado con la puerta.",
+        "en": "Go ahead. Careful with the door."
+      },
+      {
+        "speaker": "a",
+        "es": "Perdón, te pisé. Fue sin querer.",
+        "en": "Sorry, I stepped on your foot. It was an accident."
+      },
+      {
+        "speaker": "b",
+        "es": "No pasa nada.",
+        "en": "It’s fine."
+      },
+      {
+        "speaker": "a",
+        "es": "¿Le detengo la puerta? Trae las bolsas.",
+        "en": "Do you want me to hold the door? You’ve got the bags."
+      },
+      {
+        "speaker": "b",
+        "es": "Sí, gracias. Pase usted primero.",
+        "en": "Yes, thanks. After you."
+      },
+      {
+        "speaker": "a",
+        "es": "Disculpe, lo siento, llegué tarde a la junta de vecinos.",
+        "en": "Excuse me, I’m sorry, I was late to the neighbors’ meeting."
+      },
+      {
+        "speaker": "b",
+        "es": "No se preocupe. Todavía no empezamos.",
+        "en": "Don’t worry. We haven’t started yet."
+      }
+    ],
+    "gist": {
+      "prompt": "Where are they?",
+      "answer": "In the lobby of their building.",
+      "choices": [
+        "In the lobby of their building.",
+        "At a restaurant.",
+        "On a bus to Puebla.",
+        "At the supermarket."
+      ],
+      "conceptIds": [
+        "con-permiso"
+      ]
+    },
+    "detail": {
+      "prompt": "What does Marisol offer to hold?",
+      "answer": "The door",
+      "choices": [
+        "The door",
+        "The elevator",
+        "A bag",
+        "The phone"
+      ],
+      "conceptIds": [
+        "detener-puerta",
+        "puerta"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Marisol say lo siento?",
+      "answer": "She was late to the neighbors’ meeting.",
+      "choices": [
+        "She was late to the neighbors’ meeting.",
+        "She broke the elevator.",
+        "She lost the bags.",
+        "She closed the store."
+      ],
+      "conceptIds": [
+        "lo-siento"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Con permiso, ¿me deja pasar? El elevador ya viene.",
+      "choices": [
+        "Con permiso, ¿me deja pasar? El elevador ya viene.",
+        "Lo siento, ¿me deja pasar? El elevador ya viene.",
+        "Con permiso, ¿le detengo la puerta?",
+        "Perdón, el elevador ya se fue."
+      ],
+      "conceptIds": [
+        "con-permiso",
+        "me-deja-pasar"
+      ],
+      "rule": "Con permiso asks to pass.",
+      "line": 0
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "Do you want me to hold the door? You’ve got the bags.",
+      "choices": [
+        "Do you want me to hold the door? You’ve got the bags.",
+        "Can I get by? You’ve got the bags.",
+        "I’m sorry I dropped the bags.",
+        "Don’t worry, the door is closed."
+      ],
+      "conceptIds": [
+        "detener-puerta"
+      ],
+      "rule": "¿Le detengo la puerta?",
+      "line": 4
+    },
+    "dictation": {
+      "line": 2,
+      "conceptIds": [
+        "perdon",
+        "fue-sin-querer"
+      ],
+      "rule": "Perdón, fue sin querer."
+    }
+  },
+  "55": {
+    "setup": "A short check-in before a family visit.",
+    "speakers": {
+      "a": {
+        "name": "Lila",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Tomás",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Hola. Mi hermano está ocupado, así que yo busco el carro.",
+        "en": "Hi. My brother is busy, so I’m looking for the car."
+      },
+      {
+        "speaker": "b",
+        "es": "El depa nuevo es pequeño, pero el barrio es seguro.",
+        "en": "The new apartment is small, but the neighborhood is safe."
+      },
+      {
+        "speaker": "a",
+        "es": "Mi familia llega pronto.",
+        "en": "My family arrives soon."
+      },
+      {
+        "speaker": "b",
+        "es": "¿Me ayudas, por favor?",
+        "en": "Can you help me, please?"
+      },
+      {
+        "speaker": "a",
+        "es": "Claro. La comida está adentro.",
+        "en": "Sure. The food is inside."
+      },
+      {
+        "speaker": "b",
+        "es": "Estoy seguro. No encuentro el teléfono.",
+        "en": "I’m sure. I can’t find the phone."
+      },
+      {
+        "speaker": "a",
+        "es": "Está en la mesa. Es importante llegar pronto.",
+        "en": "It’s on the table. It’s important to arrive soon."
+      },
+      {
+        "speaker": "b",
+        "es": "Suerte. Adiós.",
+        "en": "Good luck. Bye."
+      }
+    ],
+    "gist": {
+      "prompt": "What is Lila doing?",
+      "answer": "Looking for the car because her brother is busy.",
+      "choices": [
+        "Looking for the car because her brother is busy.",
+        "Signing a new lease.",
+        "Closing the store.",
+        "Waiting at school."
+      ],
+      "conceptIds": [
+        "buscar",
+        "carro",
+        "ocupado"
+      ]
+    },
+    "detail": {
+      "prompt": "Where is the food?",
+      "answer": "Inside",
+      "choices": [
+        "Inside",
+        "In the car",
+        "At the store",
+        "Upstairs"
+      ],
+      "conceptIds": [
+        "comida",
+        "adentro"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Lila say it is important to arrive soon?",
+      "answer": "Her family is arriving soon.",
+      "choices": [
+        "Her family is arriving soon.",
+        "The neighborhood is unsafe.",
+        "The store already closed.",
+        "Tomás is moving out tonight."
+      ],
+      "conceptIds": [
+        "familia",
+        "pronto",
+        "importante"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "¿Me ayudas, por favor?",
+      "choices": [
+        "¿Me ayudas, por favor?",
+        "¿Me pasas el teléfono?",
+        "¿Me buscas el carro?",
+        "¿Me dices la hora?"
+      ],
+      "conceptIds": [
+        "ayudar",
+        "por-favor"
+      ],
+      "rule": "Por favor.",
+      "line": 3
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "I’m sure. I can’t find the phone.",
+      "choices": [
+        "I’m sure. I can’t find the phone.",
+        "I’m safe. I can’t find the car.",
+        "I’m busy. I can’t find the food.",
+        "I’m worried. I can’t find the keys."
+      ],
+      "conceptIds": [
+        "seguro",
+        "encontrar",
+        "telefono"
+      ],
+      "rule": "Estoy seguro is sure.",
+      "line": 5
+    },
+    "dictation": {
+      "line": 2,
+      "conceptIds": [
+        "familia",
+        "pronto"
+      ],
+      "rule": "Mi familia llega pronto."
+    }
+  },
+  "56": {
+    "setup": "Two coworkers leave a late meeting and compare notes.",
+    "speakers": {
+      "a": {
+        "name": "Renata",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Omar",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Desde ya, gracias por quedarte. ¿Qué tal la junta?",
+        "en": "Thanks in advance for staying. How was the meeting?"
+      },
+      {
+        "speaker": "b",
+        "es": "Larga. Yo pienso lo mismo: al menos ya terminó.",
+        "en": "Long. I think the same: at least it’s over."
+      },
+      {
+        "speaker": "a",
+        "es": "Tal vez el jefe mande el resumen mañana.",
+        "en": "Maybe the boss will send the summary tomorrow."
+      },
+      {
+        "speaker": "b",
+        "es": "Llámame ya mismo si cambia la hora.",
+        "en": "Call me right now if the time changes."
+      },
+      {
+        "speaker": "a",
+        "es": "No voy a preguntar una y otra vez.",
+        "en": "I’m not going to ask again and again."
+      },
+      {
+        "speaker": "b",
+        "es": "Yo no salgo a menos que me avisen.",
+        "en": "I’m not leaving unless they let me know."
+      },
+      {
+        "speaker": "a",
+        "es": "Claro, desde ya. Nos vemos.",
+        "en": "Sure, of course. See you."
+      },
+      {
+        "speaker": "b",
+        "es": "Al menos sabemos dónde está el archivo.",
+        "en": "At least we know where the file is."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they talking about?",
+      "answer": "A late meeting and what happens next.",
+      "choices": [
+        "A late meeting and what happens next.",
+        "A trip to the beach.",
+        "A doctor’s appointment.",
+        "Buying a car."
+      ],
+      "conceptIds": [
+        "desde-ya",
+        "que-tal"
+      ]
+    },
+    "detail": {
+      "prompt": "What does Omar want if the time changes?",
+      "answer": "A call right now",
+      "choices": [
+        "A call right now",
+        "A new job",
+        "The meeting notes next week",
+        "Coffee"
+      ],
+      "conceptIds": [
+        "ya-mismo"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Renata thank Omar at the start?",
+      "answer": "He stayed for the meeting.",
+      "choices": [
+        "He stayed for the meeting.",
+        "He fixed her car.",
+        "He paid the bill.",
+        "He found her keys."
+      ],
+      "conceptIds": [
+        "desde-ya"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Desde ya, gracias por quedarte. ¿Qué tal la junta?",
+      "choices": [
+        "Desde ya, gracias por quedarte. ¿Qué tal la junta?",
+        "Larga. Yo pienso lo mismo: al menos ya terminó.",
+        "Tal vez el jefe mande el resumen mañana.",
+        "Llámame ya mismo si cambia la hora."
+      ],
+      "conceptIds": [
+        "desde-ya",
+        "que-tal"
+      ],
+      "rule": "Desde ya, gracias por quedarte. ¿Qué tal la junta?",
+      "line": 0
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "Call me right now if the time changes.",
+      "choices": [
+        "Call me right now if the time changes.",
+        "I’m not going to ask again and again.",
+        "I’m not leaving unless they let me know.",
+        "Sure, of course. See you."
+      ],
+      "conceptIds": [
+        "ya-mismo"
+      ],
+      "rule": "Llámame ya mismo si cambia la hora.",
+      "line": 3
+    },
+    "dictation": {
+      "line": 4,
+      "conceptIds": [
+        "desde-ya"
+      ],
+      "rule": "No voy a preguntar una y otra vez."
+    }
+  },
+  "57": {
+    "setup": "Two neighbors talk about a building meeting that keeps running late.",
+    "speakers": {
+      "a": {
+        "name": "Paola",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Iván",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Cada vez más gente llega tarde a la junta.",
+        "en": "More and more people arrive late to the meeting."
+      },
+      {
+        "speaker": "b",
+        "es": "Por tal razón cambiamos la hora.",
+        "en": "For that reason we changed the time."
+      },
+      {
+        "speaker": "a",
+        "es": "Vamos a empezar al mismo tiempo, no todo a la vez.",
+        "en": "We’re going to start at the same time, not everything at once."
+      },
+      {
+        "speaker": "b",
+        "es": "Luis lo va a hacer él mismo.",
+        "en": "Luis is going to do it himself."
+      },
+      {
+        "speaker": "a",
+        "es": "Está muy seguro de sí mismo.",
+        "en": "He’s very sure of himself."
+      },
+      {
+        "speaker": "b",
+        "es": "Y, como tal, casi nunca pide ayuda.",
+        "en": "And, as such, he almost never asks for help."
+      },
+      {
+        "speaker": "a",
+        "es": "Por alguna razón hoy hay menos gente.",
+        "en": "For some reason there are fewer people today."
+      },
+      {
+        "speaker": "b",
+        "es": "Cada vez menos vecinos vienen.",
+        "en": "Fewer and fewer neighbors come."
+      }
+    ],
+    "gist": {
+      "prompt": "What problem do they mention first?",
+      "answer": "More and more people arrive late.",
+      "choices": [
+        "More and more people arrive late.",
+        "The elevator is broken.",
+        "There is no water.",
+        "The store is closed."
+      ],
+      "conceptIds": [
+        "cada-vez-mas"
+      ]
+    },
+    "detail": {
+      "prompt": "Who is going to do it himself?",
+      "answer": "Luis",
+      "choices": [
+        "Luis",
+        "Paola",
+        "The doorman",
+        "Iván’s sister"
+      ],
+      "conceptIds": [
+        "el-mismo"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Iván say Luis almost never asks for help?",
+      "answer": "Luis is very sure of himself.",
+      "choices": [
+        "Luis is very sure of himself.",
+        "Luis is sick.",
+        "Luis lost his keys.",
+        "Luis already left."
+      ],
+      "conceptIds": [
+        "seguro-de-si-mismo",
+        "como-tal"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Por tal razón cambiamos la hora.",
+      "choices": [
+        "Por tal razón cambiamos la hora.",
+        "Vamos a empezar al mismo tiempo, no todo a la vez.",
+        "Luis lo va a hacer él mismo.",
+        "Está muy seguro de sí mismo."
+      ],
+      "conceptIds": [
+        "cada-vez-mas"
+      ],
+      "rule": "Por tal razón cambiamos la hora.",
+      "line": 1
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "He’s very sure of himself.",
+      "choices": [
+        "He’s very sure of himself.",
+        "And, as such, he almost never asks for help.",
+        "For some reason there are fewer people today.",
+        "Fewer and fewer neighbors come."
+      ],
+      "conceptIds": [
+        "el-mismo"
+      ],
+      "rule": "Está muy seguro de sí mismo.",
+      "line": 4
+    },
+    "dictation": {
+      "line": 0,
+      "conceptIds": [
+        "cada-vez-mas"
+      ],
+      "rule": "Cada vez más gente llega tarde a la junta."
+    }
+  },
+  "58": {
+    "setup": "Two friends look for a lost folder before leaving the office.",
+    "speakers": {
+      "a": {
+        "name": "Sofía",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Mateo",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Tienes razón: no estamos de acuerdo.",
+        "en": "You’re right: we don’t agree."
+      },
+      {
+        "speaker": "b",
+        "es": "Todo el mundo lo buscó por todas partes.",
+        "en": "Everyone looked for it everywhere."
+      },
+      {
+        "speaker": "a",
+        "es": "A veces pasa. Es momento de irnos.",
+        "en": "Sometimes that happens. It’s time to go."
+      },
+      {
+        "speaker": "b",
+        "es": "Lo más difícil para mí es esperar.",
+        "en": "The hardest thing for me is waiting."
+      },
+      {
+        "speaker": "a",
+        "es": "O sea, ya lo buscamos desde la mañana hasta la noche.",
+        "en": "I mean, we already looked from morning to night."
+      },
+      {
+        "speaker": "b",
+        "es": "Está claro que no está aquí.",
+        "en": "It’s clear that it isn’t here."
+      },
+      {
+        "speaker": "a",
+        "es": "Después entendí que había estado mal.",
+        "en": "Later I understood that it had been wrong."
+      },
+      {
+        "speaker": "b",
+        "es": "De acuerdo. Mañana seguimos.",
+        "en": "Agreed. We’ll continue tomorrow."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they doing?",
+      "answer": "Looking for a lost folder and deciding to leave.",
+      "choices": [
+        "Looking for a lost folder and deciding to leave.",
+        "Ordering dinner.",
+        "Planning a wedding.",
+        "Fixing a bike."
+      ],
+      "conceptIds": [
+        "por-todas-partes",
+        "es-momento-de"
+      ]
+    },
+    "detail": {
+      "prompt": "What is the hardest thing for Mateo?",
+      "answer": "Waiting",
+      "choices": [
+        "Waiting",
+        "Driving",
+        "Cooking",
+        "Calling his boss"
+      ],
+      "conceptIds": [
+        "lo-mas-dificil"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Sofía say está claro?",
+      "answer": "They already searched and the folder is not there.",
+      "choices": [
+        "They already searched and the folder is not there.",
+        "The office is closed on Sunday.",
+        "Mateo found the folder.",
+        "They agree on the new plan."
+      ],
+      "conceptIds": [
+        "esta-claro"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "A veces pasa. Es momento de irnos.",
+      "choices": [
+        "A veces pasa. Es momento de irnos.",
+        "Lo más difícil para mí es esperar.",
+        "O sea, ya lo buscamos desde la mañana hasta la noche.",
+        "Está claro que no está aquí."
+      ],
+      "conceptIds": [
+        "por-todas-partes",
+        "es-momento-de"
+      ],
+      "rule": "A veces pasa. Es momento de irnos.",
+      "line": 2
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "You’re right: we don’t agree.",
+      "choices": [
+        "You’re right: we don’t agree.",
+        "Everyone looked for it everywhere.",
+        "Sometimes that happens. It’s time to go.",
+        "The hardest thing for me is waiting."
+      ],
+      "conceptIds": [
+        "lo-mas-dificil"
+      ],
+      "rule": "Tienes razón: no estamos de acuerdo.",
+      "line": 0
+    },
+    "dictation": {
+      "line": 1,
+      "conceptIds": [
+        "tienes-razon"
+      ],
+      "rule": "Todo el mundo lo buscó por todas partes."
+    }
+  },
+  "59": {
+    "setup": "A new neighbor asks how long the other person has lived in the building.",
+    "speakers": {
+      "a": {
+        "name": "Camila",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Diego",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "¿Y tú qué haces aquí? Hace tres años que vivo en este edificio.",
+        "en": "And what are you doing here? I’ve been living in this building for three years."
+      },
+      {
+        "speaker": "b",
+        "es": "Busco la llave. ¿Cómo se hace para entrar?",
+        "en": "I’m looking for the key. How do you get in?"
+      },
+      {
+        "speaker": "a",
+        "es": "Si se puede, te ayudo. Puede que no sea seguro dejarla así.",
+        "en": "If it’s possible, I’ll help you. It might not be safe to leave it like that."
+      },
+      {
+        "speaker": "b",
+        "es": "Eso puede ser un problema.",
+        "en": "That might be a problem."
+      },
+      {
+        "speaker": "a",
+        "es": "No voy a hacerlo sin ti. Al hacerlo, avísame.",
+        "en": "I’m not going to do it without you. When you do it, let me know."
+      },
+      {
+        "speaker": "b",
+        "es": "Bueno, hazlo. Hace dos horas que no encuentro la llave.",
+        "en": "Fine, do it. I haven’t found the key for two hours."
+      },
+      {
+        "speaker": "a",
+        "es": "Solo se puede entrar con la tarjeta.",
+        "en": "You can only get in with the card."
+      },
+      {
+        "speaker": "b",
+        "es": "Entonces no voy a poder hacerlo solo.",
+        "en": "Then I’m not going to be able to do it alone."
+      }
+    ],
+    "gist": {
+      "prompt": "What is Diego trying to do?",
+      "answer": "Get into the building after losing the key.",
+      "choices": [
+        "Get into the building after losing the key.",
+        "Sell the apartment.",
+        "Call a doctor.",
+        "Cook dinner."
+      ],
+      "conceptIds": [
+        "que-haces-aqui",
+        "se-puede"
+      ]
+    },
+    "detail": {
+      "prompt": "How long has Camila lived there?",
+      "answer": "Three years",
+      "choices": [
+        "Three years",
+        "Two hours",
+        "One week",
+        "Ten years"
+      ],
+      "conceptIds": [
+        "hace-que"
+      ]
+    },
+    "inference": {
+      "prompt": "Why can’t Diego get in alone?",
+      "answer": "Entry needs the card, and he can’t do it by himself.",
+      "choices": [
+        "Entry needs the card, and he can’t do it by himself.",
+        "Camila locked him out on purpose.",
+        "The building is closed forever.",
+        "He does not live in Mexico."
+      ],
+      "conceptIds": [
+        "se-puede",
+        "hacerlo"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "¿Y tú qué haces aquí? Hace tres años que vivo en este edificio.",
+      "choices": [
+        "¿Y tú qué haces aquí? Hace tres años que vivo en este edificio.",
+        "Busco la llave. ¿Cómo se hace para entrar?",
+        "Si se puede, te ayudo. Puede que no sea seguro dejarla así.",
+        "Eso puede ser un problema."
+      ],
+      "conceptIds": [
+        "que-haces-aqui",
+        "se-puede"
+      ],
+      "rule": "¿Y tú qué haces aquí? Hace tres años que vivo en este edificio.",
+      "line": 0
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "If it’s possible, I’ll help you. It might not be safe to leave it like that.",
+      "choices": [
+        "If it’s possible, I’ll help you. It might not be safe to leave it like that.",
+        "That might be a problem.",
+        "I’m not going to do it without you. When you do it, let me know.",
+        "Fine, do it. I haven’t found the key for two hours."
+      ],
+      "conceptIds": [
+        "hace-que"
+      ],
+      "rule": "Si se puede, te ayudo. Puede que no sea seguro dejarla así.",
+      "line": 2
+    },
+    "dictation": {
+      "line": 4,
+      "conceptIds": [
+        "hace-que"
+      ],
+      "rule": "No voy a hacerlo sin ti. Al hacerlo, avísame."
+    }
+  },
+  "60": {
+    "setup": "Two siblings argue about weekend plans.",
+    "speakers": {
+      "a": {
+        "name": "Lucía",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Andrés",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Quiero a mi familia, pero quiero más tiempo libre.",
+        "en": "I love my family, but I want more free time."
+      },
+      {
+        "speaker": "b",
+        "es": "Cuando quise decir que sí, dije otra cosa.",
+        "en": "When I meant to say yes, I said something else."
+      },
+      {
+        "speaker": "a",
+        "es": "No pude salir porque la puerta no abría.",
+        "en": "I couldn’t get out because the door wouldn’t open."
+      },
+      {
+        "speaker": "b",
+        "es": "¿Podrías ayudarme con eso?",
+        "en": "Could you help me with that?"
+      },
+      {
+        "speaker": "a",
+        "es": "Puedes hacer lo que quieras el domingo.",
+        "en": "You can do whatever you want on Sunday."
+      },
+      {
+        "speaker": "b",
+        "es": "No me gusta que hagas planes sin mí.",
+        "en": "I don’t like you making plans without me."
+      },
+      {
+        "speaker": "a",
+        "es": "Nadie hace que yo quiera quedarme.",
+        "en": "Nobody makes me want to stay."
+      },
+      {
+        "speaker": "b",
+        "es": "Cuando pueda, lo arreglo.",
+        "en": "When I can, I’ll fix it."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they talking about?",
+      "answer": "Family, free time, and weekend plans.",
+      "choices": [
+        "Family, free time, and weekend plans.",
+        "A missed flight.",
+        "A broken phone.",
+        "A school exam."
+      ],
+      "conceptIds": [
+        "querer-a"
+      ]
+    },
+    "detail": {
+      "prompt": "Why couldn’t Lucía get out?",
+      "answer": "The door wouldn’t open.",
+      "choices": [
+        "The door wouldn’t open.",
+        "It was raining.",
+        "Andrés took her keys.",
+        "The bus never came."
+      ],
+      "conceptIds": [
+        "no-pude"
+      ]
+    },
+    "inference": {
+      "prompt": "How does Andrés ask for help?",
+      "answer": "Softly, with podrías.",
+      "choices": [
+        "Softly, with podrías.",
+        "With a command.",
+        "By hanging up.",
+        "By saying he doesn’t care."
+      ],
+      "conceptIds": [
+        "podrias"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "¿Podrías ayudarme con eso?",
+      "choices": [
+        "¿Podrías ayudarme con eso?",
+        "Puedes hacer lo que quieras el domingo.",
+        "No me gusta que hagas planes sin mí.",
+        "Nadie hace que yo quiera quedarme."
+      ],
+      "conceptIds": [
+        "querer-a"
+      ],
+      "rule": "¿Podrías ayudarme con eso?",
+      "line": 3
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "You can do whatever you want on Sunday.",
+      "choices": [
+        "You can do whatever you want on Sunday.",
+        "I don’t like you making plans without me.",
+        "Nobody makes me want to stay.",
+        "When I can, I’ll fix it."
+      ],
+      "conceptIds": [
+        "no-pude"
+      ],
+      "rule": "Puedes hacer lo que quieras el domingo.",
+      "line": 4
+    },
+    "dictation": {
+      "line": 1,
+      "conceptIds": [
+        "querer-a"
+      ],
+      "rule": "Cuando quise decir que sí, dije otra cosa."
+    }
+  },
+  "61": {
+    "setup": "Two friends try to find a book one of them lent out.",
+    "speakers": {
+      "a": {
+        "name": "Elena",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Raúl",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Ni siquiera sé dónde está el libro.",
+        "en": "I don’t even know where the book is."
+      },
+      {
+        "speaker": "b",
+        "es": "¿Siquiera preguntaste en la biblioteca?",
+        "en": "Did you even ask at the library?"
+      },
+      {
+        "speaker": "a",
+        "es": "Igual, yo creo que puede haber problemas.",
+        "en": "Still, I think there might be problems."
+      },
+      {
+        "speaker": "b",
+        "es": "Es medio difícil encontrarlo ahora.",
+        "en": "It’s kind of hard to find it now."
+      },
+      {
+        "speaker": "a",
+        "es": "No es nada fácil. Nunca jamás presto libros.",
+        "en": "It isn’t easy at all. I’m never ever lending books."
+      },
+      {
+        "speaker": "b",
+        "es": "Basta. Dale, vamos a buscarlo.",
+        "en": "Stop. Sure, let’s go look for it."
+      },
+      {
+        "speaker": "a",
+        "es": "¿Habías oído acerca de este libro?",
+        "en": "Had you heard about this book?"
+      },
+      {
+        "speaker": "b",
+        "es": "Casi. Tampoco lo he leído.",
+        "en": "Almost. I haven’t read it either."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they looking for?",
+      "answer": "A book.",
+      "choices": [
+        "A book.",
+        "A dog.",
+        "A ticket.",
+        "A restaurant."
+      ],
+      "conceptIds": [
+        "ni-siquiera"
+      ]
+    },
+    "detail": {
+      "prompt": "Where does Raúl ask if Elena checked?",
+      "answer": "The library",
+      "choices": [
+        "The library",
+        "The airport",
+        "The hospital",
+        "The bank"
+      ],
+      "conceptIds": [
+        "siquiera"
+      ]
+    },
+    "inference": {
+      "prompt": "How does Elena feel about lending books now?",
+      "answer": "She never wants to lend them again.",
+      "choices": [
+        "She never wants to lend them again.",
+        "She wants to open a bookstore.",
+        "She already found the book.",
+        "She does not care about reading."
+      ],
+      "conceptIds": [
+        "jamas"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Ni siquiera sé dónde está el libro.",
+      "choices": [
+        "Ni siquiera sé dónde está el libro.",
+        "¿Siquiera preguntaste en la biblioteca?",
+        "Igual, yo creo que puede haber problemas.",
+        "Es medio difícil encontrarlo ahora."
+      ],
+      "conceptIds": [
+        "ni-siquiera"
+      ],
+      "rule": "Ni siquiera sé dónde está el libro.",
+      "line": 0
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "It’s kind of hard to find it now.",
+      "choices": [
+        "It’s kind of hard to find it now.",
+        "It isn’t easy at all. I’m never ever lending books.",
+        "Stop. Sure, let’s go look for it.",
+        "Had you heard about this book?"
+      ],
+      "conceptIds": [
+        "siquiera"
+      ],
+      "rule": "Es medio difícil encontrarlo ahora.",
+      "line": 3
+    },
+    "dictation": {
+      "line": 5,
+      "conceptIds": [
+        "ni-siquiera"
+      ],
+      "rule": "Basta. Dale, vamos a buscarlo."
+    }
+  },
+  "62": {
+    "setup": "Two coworkers review why a client left.",
+    "speakers": {
+      "a": {
+        "name": "Jimena",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Pablo",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "En primer lugar, hace un mes hablé con Ignacio.",
+        "en": "In the first place, I talked with Ignacio a month ago."
+      },
+      {
+        "speaker": "b",
+        "es": "En cuanto a la casa, cuanto más busco, más encuentro.",
+        "en": "As for the house, the more I search, the more I find."
+      },
+      {
+        "speaker": "a",
+        "es": "Por cierto, lo hicieron justo después.",
+        "en": "By the way, they did it right after."
+      },
+      {
+        "speaker": "b",
+        "es": "Hay como mil personas en la lista.",
+        "en": "There are about a thousand people on the list."
+      },
+      {
+        "speaker": "a",
+        "es": "Una vez que ella esté aquí, lo hacemos.",
+        "en": "Once she’s here, we’ll do it."
+      },
+      {
+        "speaker": "b",
+        "es": "Hay muchos reportes, los cuales son buenos.",
+        "en": "There are many reports, which are good."
+      },
+      {
+        "speaker": "a",
+        "es": "Se llevó todo, hasta la casa.",
+        "en": "They took everything, even the house."
+      },
+      {
+        "speaker": "b",
+        "es": "Estaba aquí ayer, lo cual era raro.",
+        "en": "He was here yesterday, which was strange."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they reviewing?",
+      "answer": "A client situation and some reports.",
+      "choices": [
+        "A client situation and some reports.",
+        "A birthday party.",
+        "A soccer game.",
+        "A cooking class."
+      ],
+      "conceptIds": [
+        "en-primer-lugar"
+      ]
+    },
+    "detail": {
+      "prompt": "When did Jimena talk with Ignacio?",
+      "answer": "A month ago",
+      "choices": [
+        "A month ago",
+        "Yesterday",
+        "Next week",
+        "This morning"
+      ],
+      "conceptIds": [
+        "hace-un-mes"
+      ]
+    },
+    "inference": {
+      "prompt": "When will they do the work?",
+      "answer": "Once she is here.",
+      "choices": [
+        "Once she is here.",
+        "Never.",
+        "Last year.",
+        "Only if the list is empty."
+      ],
+      "conceptIds": [
+        "una-vez-que"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Por cierto, lo hicieron justo después.",
+      "choices": [
+        "Por cierto, lo hicieron justo después.",
+        "Hay como mil personas en la lista.",
+        "Una vez que ella esté aquí, lo hacemos.",
+        "Hay muchos reportes, los cuales son buenos."
+      ],
+      "conceptIds": [
+        "en-primer-lugar"
+      ],
+      "rule": "Por cierto, lo hicieron justo después.",
+      "line": 2
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "Once she’s here, we’ll do it.",
+      "choices": [
+        "Once she’s here, we’ll do it.",
+        "There are many reports, which are good.",
+        "They took everything, even the house.",
+        "He was here yesterday, which was strange."
+      ],
+      "conceptIds": [
+        "hace-un-mes"
+      ],
+      "rule": "Una vez que ella esté aquí, lo hacemos.",
+      "line": 4
+    },
+    "dictation": {
+      "line": 0,
+      "conceptIds": [
+        "en-primer-lugar"
+      ],
+      "rule": "En primer lugar, hace un mes hablé con Ignacio."
+    }
+  },
+  "63": {
+    "setup": "Two friends pick something to read on a quiet afternoon.",
+    "speakers": {
+      "a": {
+        "name": "Nora",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Hugo",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "No sé, me da igual. Me da lo mismo el libro.",
+        "en": "I don’t know, it’s all the same to me. I don’t care which book."
+      },
+      {
+        "speaker": "b",
+        "es": "Supongo que sí. Por supuesto que puedes elegir.",
+        "en": "I suppose so. Of course you can choose."
+      },
+      {
+        "speaker": "a",
+        "es": "Dime qué quieres leer.",
+        "en": "Tell me what you want to read."
+      },
+      {
+        "speaker": "b",
+        "es": "Hay quien dice que nadie termina este.",
+        "en": "There are those who say nobody finishes this one."
+      },
+      {
+        "speaker": "a",
+        "es": "En cuanto llegue, se lo digo.",
+        "en": "As soon as I arrive, I’ll tell him."
+      },
+      {
+        "speaker": "b",
+        "es": "Ya le dije a mi papá que estaba aquí.",
+        "en": "I already told my dad that I was here."
+      },
+      {
+        "speaker": "a",
+        "es": "Dame algo y lo leo.",
+        "en": "Give me something and I’ll read it."
+      },
+      {
+        "speaker": "b",
+        "es": "Por supuesto. Dinos qué te gusta.",
+        "en": "Of course. Tell us what you like."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they deciding?",
+      "answer": "What to read.",
+      "choices": [
+        "What to read.",
+        "Where to eat.",
+        "Who to call.",
+        "When to leave town."
+      ],
+      "conceptIds": [
+        "me-da-igual"
+      ]
+    },
+    "detail": {
+      "prompt": "Who did Hugo already tell?",
+      "answer": "His dad",
+      "choices": [
+        "His dad",
+        "Nora’s boss",
+        "The librarian",
+        "A neighbor"
+      ],
+      "conceptIds": [
+        "le-redundante"
+      ]
+    },
+    "inference": {
+      "prompt": "How does Nora feel about which book they pick?",
+      "answer": "She doesn’t care.",
+      "choices": [
+        "She doesn’t care.",
+        "She hates every book.",
+        "She already finished it.",
+        "She wants to buy a new one."
+      ],
+      "conceptIds": [
+        "me-da-igual",
+        "me-da-lo-mismo"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Dime qué quieres leer.",
+      "choices": [
+        "Dime qué quieres leer.",
+        "Hay quien dice que nadie termina este.",
+        "En cuanto llegue, se lo digo.",
+        "Ya le dije a mi papá que estaba aquí."
+      ],
+      "conceptIds": [
+        "me-da-igual"
+      ],
+      "rule": "Dime qué quieres leer.",
+      "line": 2
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "I don’t know, it’s all the same to me. I don’t care which book.",
+      "choices": [
+        "I don’t know, it’s all the same to me. I don’t care which book.",
+        "I suppose so. Of course you can choose.",
+        "Tell me what you want to read.",
+        "There are those who say nobody finishes this one."
+      ],
+      "conceptIds": [
+        "le-redundante"
+      ],
+      "rule": "No sé, me da igual. Me da lo mismo el libro.",
+      "line": 0
+    },
+    "dictation": {
+      "line": 4,
+      "conceptIds": [
+        "me-da-igual"
+      ],
+      "rule": "En cuanto llegue, se lo digo."
+    }
+  },
+  "64": {
+    "setup": "A sister calls her brother over to look at a problem.",
+    "speakers": {
+      "a": {
+        "name": "Mariana",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Leo",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Ponte aquí, a mi lado. ¡Ven!",
+        "en": "Get over here, next to me. Come on!"
+      },
+      {
+        "speaker": "b",
+        "es": "Me puse feliz cuando llegué.",
+        "en": "I got happy when I arrived."
+      },
+      {
+        "speaker": "a",
+        "es": "Se puso a pensar y luego se dio cuenta.",
+        "en": "He started thinking and then he realized."
+      },
+      {
+        "speaker": "b",
+        "es": "No le hagas caso.",
+        "en": "Don’t pay attention to him."
+      },
+      {
+        "speaker": "a",
+        "es": "Los pudo poner en mi contra.",
+        "en": "He was able to turn them against me."
+      },
+      {
+        "speaker": "b",
+        "es": "Habló de que estaba cansada.",
+        "en": "She talked about how she was tired."
+      },
+      {
+        "speaker": "a",
+        "es": "Deberías venir. Hubo un problema.",
+        "en": "You should come. There was a problem."
+      },
+      {
+        "speaker": "b",
+        "es": "Así supe la verdad.",
+        "en": "That’s how I found out the truth."
+      }
+    ],
+    "gist": {
+      "prompt": "What does Mariana want Leo to do?",
+      "answer": "Come over and look at a problem.",
+      "choices": [
+        "Come over and look at a problem.",
+        "Buy groceries.",
+        "Cancel a trip.",
+        "Paint the kitchen."
+      ],
+      "conceptIds": [
+        "ven",
+        "deberia"
+      ]
+    },
+    "detail": {
+      "prompt": "What happened after someone started thinking?",
+      "answer": "He realized something.",
+      "choices": [
+        "He realized something.",
+        "He fell asleep.",
+        "He left the city.",
+        "He called a taxi."
+      ],
+      "conceptIds": [
+        "ponerse-a"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Mariana say no le hagas caso?",
+      "answer": "Someone tried to turn people against her.",
+      "choices": [
+        "Someone tried to turn people against her.",
+        "The radio is too loud.",
+        "Leo forgot his keys.",
+        "The store is closed."
+      ],
+      "conceptIds": [
+        "hacer-caso",
+        "poner-en-contra"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Ponte aquí, a mi lado. ¡Ven!",
+      "choices": [
+        "Ponte aquí, a mi lado. ¡Ven!",
+        "Me puse feliz cuando llegué.",
+        "Se puso a pensar y luego se dio cuenta.",
+        "No le hagas caso."
+      ],
+      "conceptIds": [
+        "ven",
+        "deberia"
+      ],
+      "rule": "Ponte aquí, a mi lado. ¡Ven!",
+      "line": 0
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "You should come. There was a problem.",
+      "choices": [
+        "You should come. There was a problem.",
+        "That’s how I found out the truth.",
+        "Get over here, next to me. Come on!",
+        "I got happy when I arrived."
+      ],
+      "conceptIds": [
+        "ponerse-a"
+      ],
+      "rule": "Deberías venir. Hubo un problema.",
+      "line": 6
+    },
+    "dictation": {
+      "line": 3,
+      "conceptIds": [
+        "ponerse"
+      ],
+      "rule": "No le hagas caso."
+    }
+  },
+  "65": {
+    "setup": "Two roommates realize the fridge is empty before a visit.",
+    "speakers": {
+      "a": {
+        "name": "Valeria",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Tomás",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Me di cuenta de que no había nadie en la tienda.",
+        "en": "I realized nobody was in the store."
+      },
+      {
+        "speaker": "b",
+        "es": "Me hace falta tiempo. ¿Le haces caso a tu mamá?",
+        "en": "I need time. Do you listen to your mom?"
+      },
+      {
+        "speaker": "a",
+        "es": "Hagamos de cuenta que somos hermanos y compartimos.",
+        "en": "Let’s pretend we’re siblings and share."
+      },
+      {
+        "speaker": "b",
+        "es": "Eso no tiene sentido. No tiene la culpa.",
+        "en": "That doesn’t make sense. It isn’t his fault."
+      },
+      {
+        "speaker": "a",
+        "es": "De hecho, mis papás me dijeron que me tengo que ir.",
+        "en": "In fact, my parents told me I have to leave."
+      },
+      {
+        "speaker": "b",
+        "es": "¿De veras? Quiero ir a Oaxaca de vuelta.",
+        "en": "Really? I want to go back to Oaxaca."
+      },
+      {
+        "speaker": "a",
+        "es": "Nos hacen falta un par de cosas.",
+        "en": "We need a couple of things."
+      },
+      {
+        "speaker": "b",
+        "es": "Me doy cuenta de que hay que tener cuidado.",
+        "en": "I’m realizing we have to be careful."
+      }
+    ],
+    "gist": {
+      "prompt": "What did Valeria notice?",
+      "answer": "Nobody was in the store.",
+      "choices": [
+        "Nobody was in the store.",
+        "The bus was free.",
+        "Tomás was asleep.",
+        "The visit was canceled."
+      ],
+      "conceptIds": [
+        "darse-cuenta"
+      ]
+    },
+    "detail": {
+      "prompt": "Where does Tomás want to go again?",
+      "answer": "Oaxaca",
+      "choices": [
+        "Oaxaca",
+        "The store",
+        "His office",
+        "The airport"
+      ],
+      "conceptIds": [
+        "de-vuelta"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Valeria say de hecho?",
+      "answer": "She is adding that her parents told her to leave.",
+      "choices": [
+        "She is adding that her parents told her to leave.",
+        "She found the missing keys.",
+        "She wants to cook.",
+        "She disagrees about the weather."
+      ],
+      "conceptIds": [
+        "de-hecho"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "¿De veras? Quiero ir a Oaxaca de vuelta.",
+      "choices": [
+        "¿De veras? Quiero ir a Oaxaca de vuelta.",
+        "Nos hacen falta un par de cosas.",
+        "Me doy cuenta de que hay que tener cuidado.",
+        "Me di cuenta de que no había nadie en la tienda."
+      ],
+      "conceptIds": [
+        "darse-cuenta"
+      ],
+      "rule": "¿De veras? Quiero ir a Oaxaca de vuelta.",
+      "line": 5
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "I need time. Do you listen to your mom?",
+      "choices": [
+        "I need time. Do you listen to your mom?",
+        "Let’s pretend we’re siblings and share.",
+        "That doesn’t make sense. It isn’t his fault.",
+        "In fact, my parents told me I have to leave."
+      ],
+      "conceptIds": [
+        "de-vuelta"
+      ],
+      "rule": "Me hace falta tiempo. ¿Le haces caso a tu mamá?",
+      "line": 1
+    },
+    "dictation": {
+      "line": 2,
+      "conceptIds": [
+        "darse-cuenta"
+      ],
+      "rule": "Hagamos de cuenta que somos hermanos y compartimos."
+    }
+  },
+  "66": {
+    "setup": "Two friends wrap up a long search and decide what to do next.",
+    "speakers": {
+      "a": {
+        "name": "Inés",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Marco",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "De todas formas, vine a buscarlo.",
+        "en": "One way or another, I came to look for him."
+      },
+      {
+        "speaker": "b",
+        "es": "Al final el niño tenía razón.",
+        "en": "In the end the kid was right."
+      },
+      {
+        "speaker": "a",
+        "es": "Bueno, en fin, esa es la historia.",
+        "en": "Well, anyway, that’s the story."
+      },
+      {
+        "speaker": "b",
+        "es": "¿Me das una mano? Vamos a dar una vuelta.",
+        "en": "Can you give me a hand? Let’s take a walk."
+      },
+      {
+        "speaker": "a",
+        "es": "Necesito un par de días. El agua está fría.",
+        "en": "I need a couple of days. The water is cold."
+      },
+      {
+        "speaker": "b",
+        "es": "Entra por la puerta de atrás.",
+        "en": "Come in through the back door."
+      },
+      {
+        "speaker": "a",
+        "es": "No estaba en ningún lado. En ese entonces el pueblo era chico.",
+        "en": "It wasn’t anywhere. Back then the town was small."
+      },
+      {
+        "speaker": "b",
+        "es": "Bajo ese punto de vista, es mala idea.",
+        "en": "From that point of view, it’s a bad idea."
+      }
+    ],
+    "gist": {
+      "prompt": "How does Inés close the story?",
+      "answer": "She says anyway, that’s the story.",
+      "choices": [
+        "She says anyway, that’s the story.",
+        "She asks for the bill.",
+        "She starts a new argument.",
+        "She leaves without speaking."
+      ],
+      "conceptIds": [
+        "en-fin"
+      ]
+    },
+    "detail": {
+      "prompt": "Which door does Marco mention?",
+      "answer": "The back door",
+      "choices": [
+        "The back door",
+        "The elevator door",
+        "The car door",
+        "The store door"
+      ],
+      "conceptIds": [
+        "puerta-de-atras"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Inés say she needs a couple of days?",
+      "answer": "The search was long and she wants a pause.",
+      "choices": [
+        "The search was long and she wants a pause.",
+        "She is moving to another country tonight.",
+        "She lost her job.",
+        "The water is boiling."
+      ],
+      "conceptIds": [
+        "un-par-de"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "¿Me das una mano? Vamos a dar una vuelta.",
+      "choices": [
+        "¿Me das una mano? Vamos a dar una vuelta.",
+        "Necesito un par de días. El agua está fría.",
+        "Entra por la puerta de atrás.",
+        "No estaba en ningún lado. En ese entonces el pueblo era chico."
+      ],
+      "conceptIds": [
+        "en-fin"
+      ],
+      "rule": "¿Me das una mano? Vamos a dar una vuelta.",
+      "line": 3
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "In the end the kid was right.",
+      "choices": [
+        "In the end the kid was right.",
+        "Well, anyway, that’s the story.",
+        "Can you give me a hand? Let’s take a walk.",
+        "I need a couple of days. The water is cold."
+      ],
+      "conceptIds": [
+        "puerta-de-atras"
+      ],
+      "rule": "Al final el niño tenía razón.",
+      "line": 1
+    },
+    "dictation": {
+      "line": 0,
+      "conceptIds": [
+        "de-todas-formas"
+      ],
+      "rule": "De todas formas, vine a buscarlo."
+    }
+  },
+  "67": {
+    "setup": "A short check-in before two friends meet.",
+    "speakers": {
+      "a": {
+        "name": "Carla",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Emilio",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Desde ya, gracias. Tienes razón: me da igual el lugar.",
+        "en": "Thanks in advance. You’re right: I don’t care about the place."
+      },
+      {
+        "speaker": "b",
+        "es": "Puede que llegue tarde. Ni siquiera sé la dirección.",
+        "en": "I might arrive late. I don’t even know the address."
+      },
+      {
+        "speaker": "a",
+        "es": "De hecho, me hace falta una mano.",
+        "en": "In fact, I need a hand."
+      },
+      {
+        "speaker": "b",
+        "es": "De todas formas, en cuanto llegue, te aviso ya mismo.",
+        "en": "One way or another, as soon as I arrive, I’ll let you know right away."
+      },
+      {
+        "speaker": "a",
+        "es": "No salgo a menos que me avisen.",
+        "en": "I’m not leaving unless they let me know."
+      },
+      {
+        "speaker": "b",
+        "es": "Todo el mundo estaba de acuerdo.",
+        "en": "Everyone agreed."
+      },
+      {
+        "speaker": "a",
+        "es": "Me di cuenta de que no tenía sentido.",
+        "en": "I realized it didn’t make sense."
+      },
+      {
+        "speaker": "b",
+        "es": "Al final dimos una vuelta.",
+        "en": "In the end we took a walk."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they arranging?",
+      "answer": "Meeting up, with thanks and a possible late arrival.",
+      "choices": [
+        "Meeting up, with thanks and a possible late arrival.",
+        "A job interview.",
+        "A hospital visit.",
+        "A flight change."
+      ],
+      "conceptIds": [
+        "desde-ya",
+        "puede-que"
+      ]
+    },
+    "detail": {
+      "prompt": "What does Emilio not even know?",
+      "answer": "The address",
+      "choices": [
+        "The address",
+        "Carla’s name",
+        "The time of the movie",
+        "The price"
+      ],
+      "conceptIds": [
+        "ni-siquiera"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Carla say she needs a hand?",
+      "answer": "She is adding a real request after agreeing on the place.",
+      "choices": [
+        "She is adding a real request after agreeing on the place.",
+        "She broke her phone.",
+        "She wants to cancel.",
+        "She already left town."
+      ],
+      "conceptIds": [
+        "de-hecho",
+        "hacer-falta"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Puede que llegue tarde. Ni siquiera sé la dirección.",
+      "choices": [
+        "Puede que llegue tarde. Ni siquiera sé la dirección.",
+        "De hecho, me hace falta una mano.",
+        "De todas formas, en cuanto llegue, te aviso ya mismo.",
+        "No salgo a menos que me avisen."
+      ],
+      "conceptIds": [
+        "desde-ya",
+        "puede-que"
+      ],
+      "rule": "Puede que llegue tarde. Ni siquiera sé la dirección.",
+      "line": 1
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "One way or another, as soon as I arrive, I’ll let you know right away.",
+      "choices": [
+        "One way or another, as soon as I arrive, I’ll let you know right away.",
+        "I’m not leaving unless they let me know.",
+        "Everyone agreed.",
+        "I realized it didn’t make sense."
+      ],
+      "conceptIds": [
+        "ni-siquiera"
+      ],
+      "rule": "De todas formas, en cuanto llegue, te aviso ya mismo.",
+      "line": 3
+    },
+    "dictation": {
+      "line": 0,
+      "conceptIds": [
+        "desde-ya"
+      ],
+      "rule": "Desde ya, gracias. Tienes razón: me da igual el lugar."
+    }
+  },
+  "68": {
+    "setup": "Two coworkers review who completed each part of a report.",
+    "speakers": {
+      "a": {
+        "name": "Paula",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Ernesto",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Me vi cansada, pero terminé mi parte yo misma.",
+        "en": "I looked tired, but I finished my part myself."
+      },
+      {
+        "speaker": "b",
+        "es": "Tú misma dijiste que querías revisarlo. ¿Vienes conmigo?",
+        "en": "You yourself said you wanted to review it. Are you coming with me?"
+      },
+      {
+        "speaker": "a",
+        "es": "Ana se quedó una copia para sí misma.",
+        "en": "Ana kept a copy for herself."
+      },
+      {
+        "speaker": "b",
+        "es": "Ella misma terminó esa parte y luego habló consigo misma.",
+        "en": "She finished that part herself and then talked to herself."
+      },
+      {
+        "speaker": "a",
+        "es": "Nosotros mismos revisamos todo y guardamos una copia para nosotros.",
+        "en": "We reviewed everything ourselves and kept a copy for us."
+      },
+      {
+        "speaker": "b",
+        "es": "Los demás se prepararon y lo hicieron ellos mismos.",
+        "en": "The others got themselves ready and did it themselves."
+      },
+      {
+        "speaker": "a",
+        "es": "Después se ayudaron el uno al otro.",
+        "en": "Afterward they helped each other."
+      },
+      {
+        "speaker": "b",
+        "es": "Sí, y hablaron entre sí antes de enviarlo.",
+        "en": "Yes, and they talked among themselves before sending it."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they talking about?",
+      "answer": "Who completed each part of a report.",
+      "choices": [
+        "Who completed each part of a report.",
+        "A missed flight.",
+        "A restaurant bill.",
+        "A broken elevator."
+      ],
+      "conceptIds": [
+        "el-mismo",
+        "reflexive-se"
+      ]
+    },
+    "detail": {
+      "prompt": "Who kept a copy for herself?",
+      "answer": "Ana",
+      "choices": [
+        "Ana",
+        "Paula",
+        "Ernesto",
+        "The office manager"
+      ],
+      "conceptIds": [
+        "self-forms-third-singular",
+        "mi-preposicion"
+      ]
+    },
+    "inference": {
+      "prompt": "What does se ayudaron mean here?",
+      "answer": "They helped each other.",
+      "choices": [
+        "They helped each other.",
+        "They each helped themselves.",
+        "They called Ana.",
+        "They left the office."
+      ],
+      "conceptIds": [
+        "uno-al-otro"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Tú misma dijiste que querías revisarlo. ¿Vienes conmigo?",
+      "choices": [
+        "Tú misma dijiste que querías revisarlo. ¿Vienes conmigo?",
+        "Tú mismo dijiste que querías revisarlo. ¿Vienes contigo?",
+        "Me vi cansada, pero terminé mi parte yo misma.",
+        "Ana se quedó una copia para sí misma."
+      ],
+      "conceptIds": [
+        "self-forms-tu",
+        "el-mismo",
+        "conmigo"
+      ],
+      "rule": "Tú misma for emphasis; conmigo after con for the speaker.",
+      "line": 1
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "We reviewed everything ourselves and kept a copy for us.",
+      "choices": [
+        "We reviewed everything ourselves and kept a copy for us.",
+        "They reviewed everything by themselves.",
+        "I reviewed my own copy.",
+        "You reviewed everything with us."
+      ],
+      "conceptIds": [
+        "self-forms-nosotros",
+        "el-mismo"
+      ],
+      "rule": "Nosotros mismos for emphasis; para nosotros after a preposition.",
+      "line": 4
+    },
+    "dictation": {
+      "line": 5,
+      "conceptIds": [
+        "self-forms-third-plural",
+        "reflexive-se",
+        "el-mismo"
+      ],
+      "rule": "Los demás se prepararon y lo hicieron ellos mismos."
+    }
+  },
+  "69": {
+    "setup": "Two coworkers realize they missed a meeting and talk about what they would have done.",
+    "speakers": {
+      "a": {
+        "name": "Elena",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Raúl",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Si hubiera sabido el horario, te habría avisado.",
+        "en": "If I had known the schedule, I would have told you."
+      },
+      {
+        "speaker": "b",
+        "es": "Yo también. Si hubiera tenido tiempo, habría ido.",
+        "en": "Me too. If I had had time, I would have gone."
+      },
+      {
+        "speaker": "a",
+        "es": "Tal vez haya lugar en la siguiente junta.",
+        "en": "Maybe there’s space in the next meeting."
+      },
+      {
+        "speaker": "b",
+        "es": "Una vez que Marta haya salido, preguntamos.",
+        "en": "Once Marta has left, we’ll ask."
+      },
+      {
+        "speaker": "a",
+        "es": "El guardia me dijo que habría tenido que irme esa noche.",
+        "en": "The guard told me I would have had to leave that night."
+      },
+      {
+        "speaker": "b",
+        "es": "Si él hubiera sido más claro, no habría pasado.",
+        "en": "If he had been clearer, it wouldn’t have happened."
+      },
+      {
+        "speaker": "a",
+        "es": "De hecho, habría tenido que llamar antes.",
+        "en": "In fact, I would have had to call earlier."
+      },
+      {
+        "speaker": "b",
+        "es": "Sí. No habría ido ahí sin avisar.",
+        "en": "Yes. I wouldn’t have gone there without letting you know."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they talking about?",
+      "answer": "A missed meeting and what they would have done.",
+      "choices": [
+        "A missed meeting and what they would have done.",
+        "A birthday party.",
+        "A broken phone.",
+        "A new job."
+      ],
+      "conceptIds": [
+        "hubiera",
+        "conditional-perfect"
+      ]
+    },
+    "detail": {
+      "prompt": "When will they ask about the next meeting?",
+      "answer": "Once Marta has left.",
+      "choices": [
+        "Once Marta has left.",
+        "Right now.",
+        "Tomorrow morning.",
+        "After lunch only."
+      ],
+      "conceptIds": [
+        "una-vez-que-haya"
+      ]
+    },
+    "inference": {
+      "prompt": "What does habría tenido que irme mean here?",
+      "answer": "I would have had to leave.",
+      "choices": [
+        "I would have had to leave.",
+        "I already left.",
+        "I want to stay.",
+        "I never arrived."
+      ],
+      "conceptIds": [
+        "habria-tenido-que"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Tal vez haya lugar en la siguiente junta.",
+      "choices": [
+        "Tal vez haya lugar en la siguiente junta.",
+        "Tal vez hay lugar en la siguiente junta.",
+        "Si hubiera sabido el horario, te habría avisado.",
+        "De hecho, habría tenido que llamar antes."
+      ],
+      "conceptIds": [
+        "haya"
+      ],
+      "rule": "Haya, not hay.",
+      "line": 2
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "If he had been clearer, it wouldn’t have happened.",
+      "choices": [
+        "If he had been clearer, it wouldn’t have happened.",
+        "If he is clear, it will happen.",
+        "He was clear and it happened.",
+        "He never spoke."
+      ],
+      "conceptIds": [
+        "hubiera"
+      ],
+      "rule": "Si hubiera sido.",
+      "line": 5
+    },
+    "dictation": {
+      "line": 0,
+      "conceptIds": [
+        "hubiera",
+        "conditional-perfect"
+      ],
+      "rule": "Si hubiera sabido el horario, te habría avisado."
+    }
+  },
+  "70": {
+    "setup": "Two friends react to surprising news and thank each other.",
+    "speakers": {
+      "a": {
+        "name": "Sofía",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Diego",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "¿De veras? No lo sabía.",
+        "en": "Really? I didn’t know."
+      },
+      {
+        "speaker": "b",
+        "es": "De hecho, el guardia le dijo que habría tenido que irse.",
+        "en": "In fact, the guard told him he would have had to leave."
+      },
+      {
+        "speaker": "a",
+        "es": "¿En serio quieres ir?",
+        "en": "Do you seriously want to go?"
+      },
+      {
+        "speaker": "b",
+        "es": "En verdad, no estoy seguro.",
+        "en": "Actually, I’m not sure."
+      },
+      {
+        "speaker": "a",
+        "es": "Realmente no sé la hora.",
+        "en": "I really don’t know the time."
+      },
+      {
+        "speaker": "b",
+        "es": "En serio, no es broma.",
+        "en": "Seriously, it’s not a joke."
+      },
+      {
+        "speaker": "a",
+        "es": "De verdad, gracias.",
+        "en": "Really, thank you."
+      },
+      {
+        "speaker": "b",
+        "es": "De nada.",
+        "en": "You’re welcome."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they doing?",
+      "answer": "Reacting to surprising news and thanking each other.",
+      "choices": [
+        "Reacting to surprising news and thanking each other.",
+        "Ordering food.",
+        "Buying tickets.",
+        "Fixing a car."
+      ],
+      "conceptIds": [
+        "de-veras",
+        "de-hecho"
+      ]
+    },
+    "detail": {
+      "prompt": "What did the guard say?",
+      "answer": "He would have had to leave.",
+      "choices": [
+        "He would have had to leave.",
+        "He could stay.",
+        "He was late for lunch.",
+        "He found the keys."
+      ],
+      "conceptIds": [
+        "de-hecho",
+        "habria-tenido-que"
+      ]
+    },
+    "inference": {
+      "prompt": "Why does Diego say en verdad?",
+      "answer": "He is not sure he wants to go.",
+      "choices": [
+        "He is not sure he wants to go.",
+        "He already left.",
+        "He is joking.",
+        "He is thanking Sofía."
+      ],
+      "conceptIds": [
+        "en-verdad"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "¿En serio quieres ir?",
+      "choices": [
+        "¿En serio quieres ir?",
+        "¿De veras quieres ir ahora?",
+        "Realmente no sé la hora.",
+        "De nada."
+      ],
+      "conceptIds": [
+        "en-serio"
+      ],
+      "rule": "¿En serio quieres ir?",
+      "line": 2
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "Really? I didn’t know.",
+      "choices": [
+        "Really? I didn’t know.",
+        "You’re welcome.",
+        "I already knew.",
+        "Don’t go."
+      ],
+      "conceptIds": [
+        "de-veras"
+      ],
+      "rule": "¿De veras?",
+      "line": 0
+    },
+    "dictation": {
+      "line": 7,
+      "conceptIds": [
+        "de-nada"
+      ],
+      "rule": "De nada."
+    }
+  },
+  "71": {
+    "setup": "Two friends make a plan that has to happen either way.",
+    "speakers": {
+      "a": {
+        "name": "Camila",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Andrés",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Ni bien llegue, te aviso.",
+        "en": "As soon as I arrive, I’ll let you know."
+      },
+      {
+        "speaker": "b",
+        "es": "Sea lo que sea, te ayudo.",
+        "en": "No matter what, I’ll help you."
+      },
+      {
+        "speaker": "a",
+        "es": "Toma el que sea. No importa.",
+        "en": "Take whichever one. It doesn’t matter."
+      },
+      {
+        "speaker": "b",
+        "es": "Sí o sí tengo que ir.",
+        "en": "I have to go, one way or another."
+      },
+      {
+        "speaker": "a",
+        "es": "Entonces lo arreglamos de una vez por todas.",
+        "en": "Then we’ll fix it once and for all."
+      },
+      {
+        "speaker": "b",
+        "es": "Hay que tener cuidado.",
+        "en": "You have to be careful."
+      },
+      {
+        "speaker": "a",
+        "es": "No importa, igual vamos.",
+        "en": "It doesn’t matter, we’re going anyway."
+      },
+      {
+        "speaker": "b",
+        "es": "Sí o sí vamos mañana.",
+        "en": "We’re going tomorrow, no matter what."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they planning?",
+      "answer": "A plan that has to happen either way.",
+      "choices": [
+        "A plan that has to happen either way.",
+        "A cancelled trip.",
+        "A quiet night at home.",
+        "A job interview."
+      ],
+      "conceptIds": [
+        "si-o-si",
+        "sea-lo-que-sea"
+      ]
+    },
+    "detail": {
+      "prompt": "When will Camila let Andrés know?",
+      "answer": "As soon as she arrives.",
+      "choices": [
+        "As soon as she arrives.",
+        "Next week.",
+        "Never.",
+        "After the meeting only."
+      ],
+      "conceptIds": [
+        "ni-bien"
+      ]
+    },
+    "inference": {
+      "prompt": "What does sí o sí tengo que ir mean?",
+      "answer": "I have to go, one way or another.",
+      "choices": [
+        "I have to go, one way or another.",
+        "I might stay.",
+        "I already went.",
+        "I don’t want to go."
+      ],
+      "conceptIds": [
+        "si-o-si"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Sea lo que sea, te ayudo.",
+      "choices": [
+        "Sea lo que sea, te ayudo.",
+        "Sea lo que sea, me voy.",
+        "Ni bien llegue, te aviso.",
+        "Hay que tener cuidado."
+      ],
+      "conceptIds": [
+        "sea-lo-que-sea"
+      ],
+      "rule": "Sea lo que sea.",
+      "line": 1
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "Then we’ll fix it once and for all.",
+      "choices": [
+        "Then we’ll fix it once and for all.",
+        "We’ll wait another month.",
+        "We already fixed it.",
+        "It doesn’t matter."
+      ],
+      "conceptIds": [
+        "de-una-vez-por-todas"
+      ],
+      "rule": "De una vez por todas.",
+      "line": 4
+    },
+    "dictation": {
+      "line": 0,
+      "conceptIds": [
+        "ni-bien"
+      ],
+      "rule": "Ni bien llegue, te aviso."
+    }
+  },
+  "72": {
+    "setup": "Two friends explain a delay and reassure each other.",
+    "speakers": {
+      "a": {
+        "name": "Lucía",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Mateo",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Es que no la tengo. Se me olvidó en casa.",
+        "en": "The thing is, I don’t have it. I left it at home."
+      },
+      {
+        "speaker": "b",
+        "es": "No te preocupes. Por suerte hay otra copia.",
+        "en": "Don’t worry. Fortunately there’s another copy."
+      },
+      {
+        "speaker": "a",
+        "es": "Es más, ya hablé con ella.",
+        "en": "What’s more, I already talked with her."
+      },
+      {
+        "speaker": "b",
+        "es": "Para entonces ya se habrá ido.",
+        "en": "By then she will already have left."
+      },
+      {
+        "speaker": "a",
+        "es": "Era tiempo de estar en casa.",
+        "en": "It was time to be home."
+      },
+      {
+        "speaker": "b",
+        "es": "Estuve mejor que nunca cuando llegué.",
+        "en": "I felt better than ever when I arrived."
+      },
+      {
+        "speaker": "a",
+        "es": "No seas así. Sobre todo hoy.",
+        "en": "Don’t be like that. Especially today."
+      },
+      {
+        "speaker": "b",
+        "es": "Qué bueno que seas tú. Gracias.",
+        "en": "How nice that it’s you. Thanks."
+      }
+    ],
+    "gist": {
+      "prompt": "What is happening?",
+      "answer": "They explain a delay and reassure each other.",
+      "choices": [
+        "They explain a delay and reassure each other.",
+        "They order dinner.",
+        "They miss a flight.",
+        "They buy a house."
+      ],
+      "conceptIds": [
+        "es-que",
+        "por-suerte"
+      ]
+    },
+    "detail": {
+      "prompt": "Why doesn’t Lucía have it?",
+      "answer": "She left it at home.",
+      "choices": [
+        "She left it at home.",
+        "She sold it.",
+        "Mateo took it.",
+        "It never existed."
+      ],
+      "conceptIds": [
+        "es-que"
+      ]
+    },
+    "inference": {
+      "prompt": "What does para entonces ya se habrá ido mean?",
+      "answer": "By then she will already have left.",
+      "choices": [
+        "By then she will already have left.",
+        "She just arrived.",
+        "She is staying all day.",
+        "She never left."
+      ],
+      "conceptIds": [
+        "para-entonces"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Qué bueno que seas tú. Gracias.",
+      "choices": [
+        "Qué bueno que seas tú. Gracias.",
+        "Qué bueno que eres tú. Gracias.",
+        "No seas así. Sobre todo hoy.",
+        "Es que no la tengo. Se me olvidó en casa."
+      ],
+      "conceptIds": [
+        "que-bueno-que"
+      ],
+      "rule": "Seas, not eres.",
+      "line": 7
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "Don’t worry. Fortunately there’s another copy.",
+      "choices": [
+        "Don’t worry. Fortunately there’s another copy.",
+        "There is no copy.",
+        "You have to leave.",
+        "I don’t care."
+      ],
+      "conceptIds": [
+        "no-se-preocupe",
+        "por-suerte"
+      ],
+      "rule": "Por suerte.",
+      "line": 1
+    },
+    "dictation": {
+      "line": 0,
+      "conceptIds": [
+        "es-que"
+      ],
+      "rule": "Es que no la tengo. Se me olvidó en casa."
+    }
+  },
+  "73": {
+    "setup": "Two roommates settle a problem in the apartment.",
+    "speakers": {
+      "a": {
+        "name": "Paula",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Iván",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Si lo hubieras hecho con cariño, no estaríamos así.",
+        "en": "If you had done it nicely, we wouldn’t be like this."
+      },
+      {
+        "speaker": "b",
+        "es": "Tienes razón. Hagamos un trato.",
+        "en": "You’re right. Let’s make a deal."
+      },
+      {
+        "speaker": "a",
+        "es": "La casa es pequeña, pero tiene de todo.",
+        "en": "The house is small, but it has some of everything."
+      },
+      {
+        "speaker": "b",
+        "es": "Ponte aquí a mi lado y lo vemos.",
+        "en": "Get over here next to me and we’ll look at it."
+      },
+      {
+        "speaker": "a",
+        "es": "Me tuve que ir temprano, por eso no lo vi.",
+        "en": "I had to leave early, that’s why I didn’t see it."
+      },
+      {
+        "speaker": "b",
+        "es": "En ese caso no lo haría otra vez.",
+        "en": "In that case I wouldn’t do it again."
+      },
+      {
+        "speaker": "a",
+        "es": "No había ni café ni pan.",
+        "en": "There was neither coffee nor bread."
+      },
+      {
+        "speaker": "b",
+        "es": "Gracias a Dios ya hay. ¡Qué suerte!",
+        "en": "Thank God there is now. What luck!"
+      }
+    ],
+    "gist": {
+      "prompt": "What are they doing?",
+      "answer": "Settling a problem in the apartment.",
+      "choices": [
+        "Settling a problem in the apartment.",
+        "Planning a wedding.",
+        "Buying a car.",
+        "Studying for an exam."
+      ],
+      "conceptIds": [
+        "hacer-un-trato",
+        "me-tuve-que-ir"
+      ]
+    },
+    "detail": {
+      "prompt": "Why didn’t Paula see it?",
+      "answer": "She had to leave early.",
+      "choices": [
+        "She had to leave early.",
+        "She was asleep all day.",
+        "Iván hid it.",
+        "She was out of town for a month."
+      ],
+      "conceptIds": [
+        "me-tuve-que-ir"
+      ]
+    },
+    "inference": {
+      "prompt": "What does hagamos un trato mean?",
+      "answer": "Let’s make a deal.",
+      "choices": [
+        "Let’s make a deal.",
+        "Let’s leave.",
+        "Let’s eat.",
+        "Let’s call the landlord."
+      ],
+      "conceptIds": [
+        "hacer-un-trato"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Ponte aquí a mi lado y lo vemos.",
+      "choices": [
+        "Ponte aquí a mi lado y lo vemos.",
+        "Ponte aquí atrás y lo vemos.",
+        "La casa es pequeña, pero tiene de todo.",
+        "Hagamos un trato."
+      ],
+      "conceptIds": [
+        "a-mi-lado"
+      ],
+      "rule": "A mi lado.",
+      "line": 3
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "There was neither coffee nor bread.",
+      "choices": [
+        "There was neither coffee nor bread.",
+        "There was coffee and bread.",
+        "We need a weapon.",
+        "Thank God."
+      ],
+      "conceptIds": [
+        "ni-ni"
+      ],
+      "rule": "Ni … ni.",
+      "line": 6
+    },
+    "dictation": {
+      "line": 4,
+      "conceptIds": [
+        "me-tuve-que-ir"
+      ],
+      "rule": "Me tuve que ir temprano, por eso no lo vi."
+    }
+  },
+  "74": {
+    "setup": "Two friends recap a hard week and make a new plan.",
+    "speakers": {
+      "a": {
+        "name": "Natalia",
+        "voice": "coral"
+      },
+      "b": {
+        "name": "Hugo",
+        "voice": "ash"
+      }
+    },
+    "lines": [
+      {
+        "speaker": "a",
+        "es": "Si hubiera sabido, te habría avisado.",
+        "en": "If I had known, I would have told you."
+      },
+      {
+        "speaker": "b",
+        "es": "De hecho, habría tenido que irme.",
+        "en": "In fact, I would have had to leave."
+      },
+      {
+        "speaker": "a",
+        "es": "¿De veras? ¿En serio quieres ir ahora?",
+        "en": "Really? Do you seriously want to go now?"
+      },
+      {
+        "speaker": "b",
+        "es": "Sí. Ni bien llegue, te aviso.",
+        "en": "Yes. As soon as I arrive, I’ll let you know."
+      },
+      {
+        "speaker": "a",
+        "es": "Sea lo que sea, te ayudo.",
+        "en": "No matter what, I’ll help you."
+      },
+      {
+        "speaker": "b",
+        "es": "Es que no la tengo. Por suerte hay otra.",
+        "en": "The thing is, I don’t have it. Fortunately there’s another one."
+      },
+      {
+        "speaker": "a",
+        "es": "Me tuve que ir temprano.",
+        "en": "I had to leave early."
+      },
+      {
+        "speaker": "b",
+        "es": "No importa. De nada, igual.",
+        "en": "It doesn’t matter. You’re welcome, anyway."
+      }
+    ],
+    "gist": {
+      "prompt": "What are they doing?",
+      "answer": "Recapping a hard week and making a new plan.",
+      "choices": [
+        "Recapping a hard week and making a new plan.",
+        "Ordering coffee only.",
+        "Watching a movie.",
+        "Moving furniture."
+      ],
+      "conceptIds": [
+        "hubiera",
+        "sea-lo-que-sea"
+      ]
+    },
+    "detail": {
+      "prompt": "When will Hugo let Natalia know?",
+      "answer": "As soon as he arrives.",
+      "choices": [
+        "As soon as he arrives.",
+        "Next month.",
+        "Never.",
+        "After she leaves."
+      ],
+      "conceptIds": [
+        "ni-bien"
+      ]
+    },
+    "inference": {
+      "prompt": "What does habría tenido que irme mean?",
+      "answer": "I would have had to leave.",
+      "choices": [
+        "I would have had to leave.",
+        "I want to stay.",
+        "I already arrived.",
+        "I don’t care."
+      ],
+      "conceptIds": [
+        "habria-tenido-que"
+      ]
+    },
+    "ear": {
+      "prompt": "Which line did you hear?",
+      "answer": "Sea lo que sea, te ayudo.",
+      "choices": [
+        "Sea lo que sea, te ayudo.",
+        "Sea lo que sea, me voy.",
+        "Si hubiera sabido, te habría avisado.",
+        "Me tuve que ir temprano."
+      ],
+      "conceptIds": [
+        "sea-lo-que-sea"
+      ],
+      "rule": "Sea lo que sea.",
+      "line": 4
+    },
+    "meaning": {
+      "prompt": "What does this line mean?",
+      "answer": "Really? Do you seriously want to go now?",
+      "choices": [
+        "Really? Do you seriously want to go now?",
+        "You’re welcome.",
+        "I had to leave early.",
+        "It doesn’t matter."
+      ],
+      "conceptIds": [
+        "de-veras",
+        "en-serio"
+      ],
+      "rule": "De veras and en serio.",
+      "line": 2
+    },
+    "dictation": {
+      "line": 0,
+      "conceptIds": [
+        "hubiera",
+        "conditional-perfect"
+      ],
+      "rule": "Si hubiera sabido, te habría avisado."
+    }
   }
 }

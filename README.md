@@ -4,7 +4,7 @@ Personalized Mexican Spanish practice for Michael. Daily study runs on short les
 
 ## What is coursework
 
-- Tutor path: 42 themes with overview / chunk / grammar / listening / conversation / recap nodes
+- Tutor path: 74 themes with overview / chunk / grammar / listening / conversation / recap nodes. Module 4 covers high-frequency everyday words. Module 5 covers the idiom and set-phrase lessons from the Accelerated Spanish workbooks, then myself, himself, and the other self forms, then the remaining workbook phrases such as hubiera and de veras.
 - Review: curated English → Spanish phrases with spaced repetition
 - Dialogues in theme packs are short, purpose-built practice — not imported lesson prose
 

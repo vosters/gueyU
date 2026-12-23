@@ -303,7 +303,7 @@ export const MODULE_2: Record<number, LessonDef> = {
   28: {
     dialogue: "He vivido aquí tres meses y el hobby ya se convirtió en un negocio. Ayer se me cayó el celular, pero el evento salió bien. Si tuviera más calma, me retiraría, aunque la verdad no quiero.",
     dialogueEn: "I've lived here three months and the hobby has already become a business. Yesterday I dropped my phone, but the event turned out well. If I had more calm, I'd retire, though honestly I don't want to.",
-    grammarRule: "B1 check. Use the construction the English sentence is aiming at: accidental se, convertirse en, a perfect tense, or the conditional.",
+    grammarRule: "Module 2 check. Use the construction the English sentence is aiming at: accidental se, convertirse en, a perfect tense, or the conditional.",
     pairs: [
       { es: "He vivido aquí tres meses.", en: "I've lived here for three months.", conceptIds: ["present-perfect"] },
       { es: "Se convirtió en un negocio.", en: "It became a business.", conceptIds: ["convertirse-en"] },

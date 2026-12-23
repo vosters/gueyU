@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Lesson structure
 
-gueyU is a Mexican Spanish tutor. The path is 42 themes. Assessment lessons are 7, 14, 28, and 42.
+gueyU is a Mexican Spanish tutor. The path is 74 themes. Assessment lessons are 7, 14, 28, 42, 55, 67, and 74. Module 4, lessons 43–55, teaches high-frequency everyday words that the earlier themes did not cover: common adjectives, family, greetings, everyday verbs, home nouns, and small words such as demasiado and todavía. Lesson 54 teaches passing people and apologizing: con permiso, perdón, disculpe, and lo siento. Module 5, lessons 56–74, teaches the idiom and set-phrase lessons from the Accelerated Spanish workbooks for lessons 7–11. Lesson 67 is the first Module 5 assessment. Lesson 68 teaches the self forms subject by subject. It first explains the four jobs—form with the verb, emphasis with mismo, form after a preposition, and form after con—then gives the same ordered row for yo, tú, él/ella/usted, nosotros/as, and ellos/ellas/ustedes. Each other is a separate final contrast. Lessons 69–73 teach workbook phrases the first Module 5 pass skipped, including hubiera, habría tenido que, de veras, de hecho, ni bien, sea lo que sea, and es que. Lesson 74 is the workbook catch-up check.
 
 When the user changes how a lesson is built, what a section shows, or how a word is explained, update this rule in the same turn so later chats follow the new structure.
 
@@ -16,7 +16,7 @@ When the user changes how a lesson is built, what a section shows, or how a word
 | Theme, grammar label, can-do, assessment flag | `lib/tutor/curriculum.ts` |
 | Concept catalog and stable concept ids | `lib/tutor/concepts.ts` |
 | Concept mastery engine | `lib/tutor/concept-mastery.ts` |
-| Dialogue, pairs, grammar drills, talk turns | `lib/tutor/packs/module1.ts`, `module2.ts`, `module3.ts` |
+| Dialogue, pairs, grammar drills, talk turns | `lib/tutor/packs/module1.ts`, `module2.ts`, `module3.ts`, `module4.ts`, `module5.ts` |
 | Listening scenes | `lib/tutor/listening.ts` |
 | Overview word blocks | `lib/tutor/overviews.ts` |
 | Types for pairs, talk, overview words | `lib/tutor/lesson-types.ts` |

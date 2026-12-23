@@ -1,0 +1,546 @@
+import type { LessonDef } from "../lesson-types"
+
+export const MODULE_4: Record<number, LessonDef> = {
+  43: {
+    dialogue:
+      "Mi hermano es más alto que yo, pero yo soy más fuerte. Hoy está ocupado y un poco preocupado. Su jefe es viejo y muy serio. Yo estoy triste porque se canceló la junta. No estoy loco: sí era importante.",
+    dialogueEn:
+      "My brother is taller than me, but I’m stronger. Today he’s busy and a little worried. His boss is old and very serious. I’m sad because the meeting was canceled. I’m not crazy: it really was important.",
+    grammarRule:
+      "Most adjectives follow the noun and agree with it: un hombre alto, una mujer alta. A few shorten before a masculine singular noun: un buen día, el primer piso.",
+    focusNotes: [
+      "Fuerte and triste keep one form for both genders. Alto and bajo change: alto, alta, bajo, baja.",
+      "Viejo is normal for things. For a person, mayor is kinder.",
+      "Estar ocupado, estar preocupado, and estar triste describe a state today, not a personality.",
+    ],
+    pairs: [
+      { es: "Mi hermano es más alto que yo.", en: "My brother is taller than me.", rule: "Alto agrees: alto, alta, altos, altas. Más alto que means taller than.", conceptIds: ["alto"] },
+      { es: "La mesa es baja.", en: "The table is low.", rule: "Bajo is short for a person and low for a thing.", conceptIds: ["bajo"] },
+      { es: "Yo soy más fuerte.", en: "I’m stronger.", rule: "Fuerte does not change for gender. Más fuerte que.", conceptIds: ["fuerte"] },
+      { es: "Hoy está ocupado.", en: "He’s busy today.", rule: "Estar ocupado is a state. Ser ocupado would mean a busy kind of person.", conceptIds: ["ocupado"] },
+      { es: "Está un poco preocupado.", en: "He’s a little worried.", rule: "Preocupado agrees: preocupado, preocupada.", conceptIds: ["preocupado"] },
+      { es: "Estoy triste porque se canceló.", en: "I’m sad because it was canceled.", rule: "Estar triste is how you feel now.", conceptIds: ["triste"] },
+      { es: "No estoy loco.", en: "I’m not crazy.", rule: "Loco agrees: loco, loca. ¿Estás loco? is common and blunt.", conceptIds: ["loco"] },
+      { es: "Su jefe es viejo.", en: "His boss is old.", rule: "Viejo for a person can sound blunt. Mayor is safer.", conceptIds: ["viejo", "mayor"] },
+      { es: "El departamento es pequeño.", en: "The apartment is small.", rule: "Pequeño agrees: pequeño, pequeña.", conceptIds: ["pequeno"] },
+      { es: "Es un buen día para caminar.", en: "It’s a good day to walk.", rule: "Bueno becomes buen before a masculine singular noun.", conceptIds: ["buen"] },
+      { es: "Vivo en el primer piso.", en: "I live on the first floor.", rule: "Primero becomes primer before a masculine singular noun.", conceptIds: ["primer", "primero"] },
+      { es: "Una mujer alta entró a la oficina.", en: "A tall woman walked into the office.", rule: "Alta matches mujer. The adjective follows the noun.", conceptIds: ["alto"] },
+    ],
+    grammar: [
+      { es: "Mi hermana es más alta que yo.", en: "My sister is taller than me.", rule: "Alta matches hermana.", conceptIds: ["alto"] },
+      { es: "Estoy ocupada hoy.", en: "I’m busy today.", rule: "A woman says ocupada. Estar, not ser.", conceptIds: ["ocupado"] },
+      { es: "El sillón es bajo.", en: "The armchair is low.", rule: "Bajo for a low thing.", conceptIds: ["bajo"] },
+      { es: "Un buen café, por favor.", en: "A good coffee, please.", rule: "Buen, not bueno, before café.", conceptIds: ["buen"] },
+      { es: "Mi abuelo es mayor.", en: "My grandfather is elderly.", rule: "Mayor is the kinder word for an older person.", conceptIds: ["mayor", "viejo"] },
+      { es: "La caja es pequeña.", en: "The box is small.", rule: "Pequeña matches caja.", conceptIds: ["pequeno"] },
+    ],
+    talk: [
+      { prompt: "Describe a alguien de tu familia: si es alto o bajo, y cómo está hoy.", accept: ["Mi hermano es alto. Hoy está ocupado.", "Mi mamá es baja. Hoy está preocupada."], conceptIds: ["alto", "bajo", "ocupado", "preocupado"] },
+      { prompt: "Alguien dice que tu plan es una locura. Contesta sin enojarte.", accept: ["No estoy loco. Era importante.", "No estoy loca. Sí era importante."], conceptIds: ["loco"] },
+      { prompt: "Di que estás triste y por qué, en una frase.", accept: ["Estoy triste porque se canceló la junta.", "Estoy triste porque no vino."], conceptIds: ["triste"] },
+      { prompt: "Pide un buen café y di que el lugar es pequeño.", accept: ["Un buen café, por favor. El lugar es pequeño."], conceptIds: ["buen", "pequeno"] },
+    ],
+  },
+  44: {
+    dialogue:
+      "El depa nuevo es pequeño, pero la renta es importante. ¿Es posible pagar menos? No es igual al de antes. El otro era raro y estaba lejos. Este es normal, y es necesario firmar hoy. Rápido, antes de que llegue alguien más.",
+    dialogueEn:
+      "The new apartment is small, but the rent matters. Is it possible to pay less? It isn’t the same as the last one. The other one was strange and far away. This one is normal, and we need to sign today. Quickly, before someone else arrives.",
+    grammarRule:
+      "Ser names what something is like: es nuevo, es importante. Estar names a state: está ocupado, está cerrado. Seguro changes: es seguro means it is safe, estoy seguro means I am sure.",
+    focusNotes: [
+      "Nuevo usually follows the noun: un depa nuevo. Before the noun it can mean another one: un nuevo intento.",
+      "Igual a means the same as. Diferente de or diferente a both appear; en México, diferente a is common.",
+      "Rápido can be an adjective or an adverb: un camión rápido, ven rápido.",
+    ],
+    pairs: [
+      { es: "El depa nuevo es pequeño.", en: "The new apartment is small.", rule: "Nuevo follows the noun and agrees: nuevo, nueva.", conceptIds: ["nuevo", "pequeno"] },
+      { es: "La renta es importante.", en: "The rent is important.", rule: "Importante does not change for gender. Es importante + infinitive also works.", conceptIds: ["importante"] },
+      { es: "¿Es posible pagar menos?", en: "Is it possible to pay less?", rule: "Es posible + infinitive.", conceptIds: ["posible"] },
+      { es: "No es igual al de antes.", en: "It isn’t the same as the last one.", rule: "Igual a, not igual que, when you mean the same as a thing.", conceptIds: ["igual"] },
+      { es: "El otro era raro.", en: "The other one was strange.", rule: "Raro is strange or odd, not rare in everyday talk.", conceptIds: ["raro"] },
+      { es: "Este es normal.", en: "This one is normal.", rule: "Normal stays normal for both genders.", conceptIds: ["normal"] },
+      { es: "Es necesario firmar hoy.", en: "It’s necessary to sign today.", rule: "Es necesario + infinitive.", conceptIds: ["necesario"] },
+      { es: "Ven rápido.", en: "Come quickly.", rule: "Rápido after a verb is an adverb: quickly.", conceptIds: ["rapido"] },
+      { es: "Estoy seguro de que sí.", en: "I’m sure that yes.", rule: "Estoy seguro means I am sure. Es seguro means it is safe.", conceptIds: ["seguro"] },
+      { es: "El barrio es seguro.", en: "The neighborhood is safe.", rule: "Ser seguro is safe. Estar seguro is sure.", conceptIds: ["seguro"] },
+      { es: "No es imposible.", en: "It isn’t impossible.", rule: "Imposible is the opposite of posible.", conceptIds: ["imposible", "posible"] },
+      { es: "Es diferente a lo que pensé.", en: "It’s different from what I thought.", rule: "Diferente a is the everyday Mexican form.", conceptIds: ["diferente"] },
+    ],
+    grammar: [
+      { es: "Tengo un celular nuevo.", en: "I have a new phone.", rule: "Nuevo after the noun.", conceptIds: ["nuevo"] },
+      { es: "Es importante llegar temprano.", en: "It’s important to arrive early.", rule: "Es importante + infinitive.", conceptIds: ["importante"] },
+      { es: "Estoy seguro.", en: "I’m sure.", rule: "Estar seguro: sure.", conceptIds: ["seguro"] },
+      { es: "La calle es segura de noche.", en: "The street is safe at night.", rule: "Ser seguro: safe. Segura matches calle.", conceptIds: ["seguro"] },
+      { es: "No es igual a la foto.", en: "It isn’t the same as the photo.", rule: "Igual a.", conceptIds: ["igual"] },
+      { es: "Es necesario esperar.", en: "It’s necessary to wait.", rule: "Es necesario + infinitive.", conceptIds: ["necesario"] },
+    ],
+    talk: [
+      { prompt: "Estás viendo un departamento. Di si es nuevo, si la renta es importante, y si es posible pagar menos.", accept: ["Es nuevo. La renta es importante. ¿Es posible pagar menos?"], conceptIds: ["nuevo", "importante", "posible"] },
+      { prompt: "Alguien pregunta si estás seguro. Contesta, y luego di si el barrio es seguro.", accept: ["Sí, estoy seguro. El barrio es seguro."], conceptIds: ["seguro"] },
+      { prompt: "Compara dos lugares: uno es normal y el otro era raro.", accept: ["Este es normal. El otro era raro."], conceptIds: ["normal", "raro"] },
+      { prompt: "Di que es necesario firmar hoy, y pide que vengan rápido.", accept: ["Es necesario firmar hoy. Vengan rápido."], conceptIds: ["necesario", "rapido"] },
+    ],
+  },
+  45: {
+    dialogue:
+      "Mi familia llega el domingo. Mi padre y mi madre vienen en camión. Mi hijo y mi hija se quedan con mi abuela. Mi esposa trabaja ese día, y mi hermano recoge a todos en la terminal. Hay mucha gente, así que salimos temprano.",
+    dialogueEn:
+      "My family arrives on Sunday. My father and my mother come by bus. My son and my daughter stay with my grandmother. My wife works that day, and my brother picks everyone up at the station. There are a lot of people, so we leave early.",
+    grammarRule:
+      "Family nouns take the article or a possessive: mi padre, la madre de Ana. Padres can mean parents. Hermanos can mean siblings, not only brothers.",
+    focusNotes: [
+      "Papá and mamá are what you say at home. Padre and madre are a bit more careful.",
+      "Esposo and esposa are spouse. Marido is also common for husband.",
+      "Hombre and mujer are man and woman. Un hombre, una mujer.",
+    ],
+    pairs: [
+      { es: "Mi familia llega el domingo.", en: "My family arrives on Sunday.", rule: "Familia is singular even when you mean the people in it.", conceptIds: ["familia"] },
+      { es: "Mi padre viene en camión.", en: "My father comes by bus.", rule: "Padre. At home, mi papá is more natural.", conceptIds: ["padre"] },
+      { es: "Mi madre trabaja ese día.", en: "My mother works that day.", rule: "Madre. At home, mi mamá.", conceptIds: ["madre"] },
+      { es: "Mi hijo se queda con mi abuela.", en: "My son stays with my grandmother.", rule: "Hijo is son. Hija is daughter.", conceptIds: ["hijo", "abuelo"] },
+      { es: "Mi hija tiene ocho años.", en: "My daughter is eight.", rule: "Hija. Tener + años for age.", conceptIds: ["hija"] },
+      { es: "Mi esposa trabaja el domingo.", en: "My wife works on Sunday.", rule: "Esposa. Esposo is husband.", conceptIds: ["esposa", "esposo"] },
+      { es: "Mi hermano recoge a todos.", en: "My brother picks everyone up.", rule: "Hermano. Hermanos can mean brothers and sisters.", conceptIds: ["hermano"] },
+      { es: "Hay mucha gente en la terminal.", en: "There are a lot of people at the station.", rule: "Gente is singular: hay mucha gente, not hay muchas gentes.", conceptIds: ["gente"] },
+      { es: "Un hombre preguntó por la salida.", en: "A man asked about the exit.", rule: "Hombre. Señora and señor are the polite titles.", conceptIds: ["hombre"] },
+      { es: "Una mujer espera en la puerta.", en: "A woman is waiting at the door.", rule: "Mujer.", conceptIds: ["mujer"] },
+      { es: "Mis padres llegan mañana.", en: "My parents arrive tomorrow.", rule: "Padres means parents, not only fathers.", conceptIds: ["padre", "madre"] },
+      { es: "Mi abuelo vive en Puebla.", en: "My grandfather lives in Puebla.", rule: "Abuelo. Abuela is grandmother.", conceptIds: ["abuelo"] },
+    ],
+    grammar: [
+      { es: "Mi papá viene el domingo.", en: "My dad comes on Sunday.", rule: "Papá at home. Padre is more careful.", conceptIds: ["padre"] },
+      { es: "Mis hermanos llegan juntos.", en: "My siblings arrive together.", rule: "Hermanos can mean the whole set of siblings.", conceptIds: ["hermano"] },
+      { es: "Hay mucha gente.", en: "There are a lot of people.", rule: "Gente stays singular.", conceptIds: ["gente"] },
+      { es: "Su esposa se llama Laura.", en: "His wife’s name is Laura.", rule: "Esposa.", conceptIds: ["esposa"] },
+      { es: "Mi hija se queda con mi madre.", en: "My daughter stays with my mother.", rule: "Hija and madre.", conceptIds: ["hija", "madre"] },
+      { es: "Toda la familia come aquí.", en: "The whole family eats here.", rule: "Familia takes singular verbs: come.", conceptIds: ["familia"] },
+    ],
+    talk: [
+      { prompt: "Di quiénes son tu padre y tu madre, o di que no viven aquí.", accept: ["Mi padre se llama Jorge. Mi madre se llama Ana.", "Mis padres no viven aquí."], conceptIds: ["padre", "madre"] },
+      { prompt: "¿Tienes hermanos? Contesta y di cuántos.", accept: ["Tengo un hermano.", "Tengo dos hermanos.", "No tengo hermanos."], conceptIds: ["hermano"] },
+      { prompt: "Di que tu familia llega el domingo y que hay mucha gente en la terminal.", accept: ["Mi familia llega el domingo. Hay mucha gente en la terminal."], conceptIds: ["familia", "gente"] },
+      { prompt: "Presenta a tu esposo o esposa, o di que vives con tu hijo o hija.", accept: ["Ella es mi esposa.", "Él es mi esposo.", "Vivo con mi hija."], conceptIds: ["esposo", "esposa", "hijo", "hija"] },
+    ],
+  },
+  46: {
+    dialogue:
+      "Hola, buenos días. Perdón por llegar tarde. No hay de qué. ¿Me pasas la sal, por favor? Claro. Qué genial que viniste. Estoy seguro de que el café está bueno. Suerte en la junta. Adiós, nos vemos.",
+    dialogueEn:
+      "Hi, good morning. Sorry for arriving late. Don’t mention it. Can you pass me the salt, please? Sure. How great that you came. I’m sure the coffee is good. Good luck in the meeting. Bye, see you.",
+    grammarRule:
+      "Hola opens. Por favor softens a request. Perdón is for a small fault. Gracias closes it. Buenos días is morning; buenas tardes starts after noon.",
+    focusNotes: [
+      "Claro means sure, or of course. It is not only the adjective clear.",
+      "Suerte on its own is good luck. Tener suerte is to be lucky.",
+      "Adiós is a real goodbye. Nos vemos is the everyday I’ll see you.",
+    ],
+    pairs: [
+      { es: "Hola, buenos días.", en: "Hi, good morning.", rule: "Buenos días until about noon.", conceptIds: ["hola", "buenos-dias"] },
+      { es: "Buenas tardes.", en: "Good afternoon.", rule: "Buenas tardes after noon, until evening.", conceptIds: ["buenas-tardes"] },
+      { es: "Perdón por llegar tarde.", en: "Sorry for arriving late.", rule: "Perdón is the short sorry. Disculpe is more careful.", conceptIds: ["perdon"] },
+      { es: "¿Me pasas la sal, por favor?", en: "Can you pass me the salt, please?", rule: "Por favor at the end of the request.", conceptIds: ["por-favor"] },
+      { es: "Claro.", en: "Sure.", rule: "Claro means of course. Claro que sí is warmer.", conceptIds: ["claro"] },
+      { es: "Qué genial que viniste.", en: "How great that you came.", rule: "Genial is great, awesome. Qué genial.", conceptIds: ["genial"] },
+      { es: "Estoy seguro de que sí.", en: "I’m sure that yes.", rule: "Estar seguro de que.", conceptIds: ["seguro"] },
+      { es: "Suerte en la junta.", en: "Good luck in the meeting.", rule: "Suerte is the wish. Buena suerte also works.", conceptIds: ["suerte"] },
+      { es: "Adiós, nos vemos.", en: "Bye, see you.", rule: "Adiós is goodbye. Nos vemos is lighter.", conceptIds: ["adios"] },
+      { es: "Gracias. No hay de qué.", en: "Thanks. Don’t mention it.", rule: "No hay de qué answers gracias.", conceptIds: ["gracias"] },
+      { es: "¿Me ayudas, por favor?", en: "Can you help me, please?", rule: "Por favor after the request.", conceptIds: ["por-favor", "ayudar"] },
+      { es: "Claro que sí.", en: "Of course.", rule: "Claro que sí is a clear yes.", conceptIds: ["claro"] },
+    ],
+    grammar: [
+      { es: "Hola, ¿cómo estás?", en: "Hi, how are you?", rule: "Hola is informal and fine with almost anyone you already know.", conceptIds: ["hola"] },
+      { es: "Buenos días, señora.", en: "Good morning, ma’am.", rule: "Buenos días plus a title is the careful greeting.", conceptIds: ["buenos-dias"] },
+      { es: "Perdón, ¿dónde está la salida?", en: "Sorry, where is the exit?", rule: "Perdón can also open a question to a stranger.", conceptIds: ["perdon"] },
+      { es: "Un café, por favor.", en: "A coffee, please.", rule: "Por favor.", conceptIds: ["por-favor"] },
+      { es: "Suerte.", en: "Good luck.", rule: "Suerte alone is enough.", conceptIds: ["suerte"] },
+      { es: "Adiós.", en: "Goodbye.", rule: "Adiós.", conceptIds: ["adios"] },
+    ],
+    talk: [
+      { prompt: "Llegas a una oficina a las diez de la mañana. Saluda.", accept: ["Hola, buenos días.", "Buenos días."], conceptIds: ["hola", "buenos-dias"] },
+      { prompt: "Llegaste tarde. Discúlpate y pide un café con por favor.", accept: ["Perdón por llegar tarde. Un café, por favor."], conceptIds: ["perdon", "por-favor"] },
+      { prompt: "Tu amigo tiene una junta. Deséale suerte y despídete.", accept: ["Suerte en la junta. Adiós.", "Suerte. Nos vemos."], conceptIds: ["suerte", "adios"] },
+      { prompt: "Alguien te pide algo fácil. Contesta que sí, con claro.", accept: ["Claro.", "Claro que sí."], conceptIds: ["claro"] },
+    ],
+  },
+  47: {
+    dialogue:
+      "Dime qué pasó. Mira, no encuentro las llaves. Escucha: las dejé en la mesa. Entra y busca en la cocina. Yo pongo el agua. Si no aparecen, te ayudo a comprar otras. Luego comemos.",
+    dialogueEn:
+      "Tell me what happened. Look, I can’t find the keys. Listen: I left them on the table. Go in and look in the kitchen. I’ll put the water on. If they don’t turn up, I’ll help you buy others. Then we eat.",
+    grammarRule:
+      "These verbs carry everyday talk: decir, mirar, escuchar, encontrar, entrar, poner, buscar, ayudar, comprar, comer. Decir and poner are irregular: digo, pongo.",
+    focusNotes: [
+      "Buscar already means to look for. Do not add para: busco las llaves.",
+      "Entrar a is the Mexican form: entro a la cocina.",
+      "Ayudar a + person: te ayudo. Ayudar a + infinitive: te ayudo a buscar.",
+    ],
+    pairs: [
+      { es: "Dime qué pasó.", en: "Tell me what happened.", rule: "Decir: digo, dices, dice. Dime is the tú command.", conceptIds: ["decir"] },
+      { es: "Mira, no encuentro las llaves.", en: "Look, I can’t find the keys.", rule: "Mirar is to look at. Encontrar is to find.", conceptIds: ["mirar", "encontrar"] },
+      { es: "Escucha un momento.", en: "Listen for a moment.", rule: "Escuchar is to listen. Oír is to hear.", conceptIds: ["escuchar"] },
+      { es: "Entra a la cocina.", en: "Go into the kitchen.", rule: "Entrar a, not entrar en, in everyday Mexican Spanish.", conceptIds: ["entrar"] },
+      { es: "Busca en la cocina.", en: "Look in the kitchen.", rule: "Buscar + the thing. No para.", conceptIds: ["buscar"] },
+      { es: "Yo pongo el agua.", en: "I’ll put the water on.", rule: "Poner: pongo, pones, pone. Puse in the past.", conceptIds: ["poner"] },
+      { es: "Te ayudo a buscar.", en: "I’ll help you look.", rule: "Ayudar a + infinitive.", conceptIds: ["ayudar", "buscar"] },
+      { es: "Hay que comprar otras.", en: "We have to buy others.", rule: "Comprar.", conceptIds: ["comprar"] },
+      { es: "Luego comemos.", en: "Then we eat.", rule: "Comer: como, comes, come.", conceptIds: ["comer"] },
+      { es: "No encuentro el teléfono.", en: "I can’t find the phone.", rule: "Encontrar: encuentro, encuentras. The stem changes.", conceptIds: ["encontrar"] },
+      { es: "¿Qué dices?", en: "What are you saying?", rule: "Dices is decir, not a form of dar.", conceptIds: ["decir"] },
+      { es: "Ponlo en la mesa.", en: "Put it on the table.", rule: "Pon is the tú command of poner. Ponlo.", conceptIds: ["poner"] },
+    ],
+    grammar: [
+      { es: "Digo la verdad.", en: "I tell the truth.", rule: "Digo, not deco.", conceptIds: ["decir"] },
+      { es: "Pongo las llaves aquí.", en: "I put the keys here.", rule: "Pongo.", conceptIds: ["poner"] },
+      { es: "Busco un departamento.", en: "I’m looking for an apartment.", rule: "Buscar, no buscar para.", conceptIds: ["buscar"] },
+      { es: "Entro a la oficina a las nueve.", en: "I go into the office at nine.", rule: "Entrar a.", conceptIds: ["entrar"] },
+      { es: "Te ayudo a cocinar.", en: "I’ll help you cook.", rule: "Ayudar a + infinitive.", conceptIds: ["ayudar"] },
+      { es: "Como en casa.", en: "I eat at home.", rule: "Como is comer, I eat.", conceptIds: ["comer"] },
+    ],
+    talk: [
+      { prompt: "No encuentras las llaves. Dile a alguien que mire y que busque en la cocina.", accept: ["Mira, no encuentro las llaves. Busca en la cocina."], conceptIds: ["mirar", "encontrar", "buscar"] },
+      { prompt: "Pide que te digan qué pasó, y que escuchen un momento.", accept: ["Dime qué pasó. Escucha un momento."], conceptIds: ["decir", "escuchar"] },
+      { prompt: "Ofrece ayuda: tú pones el agua y luego comen.", accept: ["Yo pongo el agua. Luego comemos."], conceptIds: ["poner", "comer"] },
+      { prompt: "Di que si no aparecen, ayudas a comprar otras.", accept: ["Si no aparecen, te ayudo a comprar otras."], conceptIds: ["ayudar", "comprar"] },
+    ],
+  },
+  48: {
+    dialogue:
+      "Dejé la ropa en la cama y el libro en el baño. La comida está en la mesa. ¿Me pasas el teléfono? Voy a la tienda, y luego a la escuela por mi hija. En México casi todos dicen carro. Coche también se entiende.",
+    dialogueEn:
+      "I left the clothes on the bed and the book in the bathroom. The food is on the table. Can you pass me the phone? I’m going to the store, and then to the school for my daughter. In Mexico almost everyone says carro. Coche is also understood.",
+    grammarRule:
+      "These nouns name the day’s things: cama, baño, comida, libro, ropa, carro, teléfono, escuela, tienda. Use el or la: la cama, el baño, la ropa.",
+    focusNotes: [
+      "Ropa is clothing in general, and it is singular: la ropa está limpia.",
+      "Carro is the everyday Mexican word. Coche is understood and more common in Spain.",
+      "Teléfono is the word on the frequency list. In speech, celular is what people usually say for a mobile phone.",
+    ],
+    pairs: [
+      { es: "Dejé la ropa en la cama.", en: "I left the clothes on the bed.", rule: "La ropa, la cama. Both feminine.", conceptIds: ["ropa", "cama"] },
+      { es: "El libro está en el baño.", en: "The book is in the bathroom.", rule: "El libro, el baño.", conceptIds: ["libro", "bano"] },
+      { es: "La comida está en la mesa.", en: "The food is on the table.", rule: "Comida is the meal, or food in general.", conceptIds: ["comida"] },
+      { es: "¿Me pasas el teléfono?", en: "Can you pass me the phone?", rule: "El teléfono. For a mobile, el celular is what you will hear.", conceptIds: ["telefono"] },
+      { es: "Voy a la tienda.", en: "I’m going to the store.", rule: "La tienda. Ir a.", conceptIds: ["tienda"] },
+      { es: "Luego voy a la escuela.", en: "Then I’m going to the school.", rule: "La escuela.", conceptIds: ["escuela"] },
+      { es: "El carro está afuera.", en: "The car is outside.", rule: "Carro in Mexico. Coche is the other common word.", conceptIds: ["carro", "coche"] },
+      { es: "Cierra la puerta del baño.", en: "Close the bathroom door.", rule: "La puerta.", conceptIds: ["puerta", "bano"] },
+      { es: "La cama es pequeña.", en: "The bed is small.", rule: "Cama is feminine.", conceptIds: ["cama", "pequeno"] },
+      { es: "Necesito comprar comida.", en: "I need to buy food.", rule: "Comida without an article when you mean food in general.", conceptIds: ["comida", "comprar"] },
+      { es: "Mi hija sale de la escuela a las dos.", en: "My daughter leaves school at two.", rule: "Salir de la escuela.", conceptIds: ["escuela", "hija"] },
+      { es: "El celular no tiene batería.", en: "The phone has no battery.", rule: "Celular is the everyday Mexican word for a mobile phone.", conceptIds: ["celular", "telefono"] },
+    ],
+    grammar: [
+      { es: "La ropa está en la cama.", en: "The clothes are on the bed.", rule: "Ropa is singular: está, not están.", conceptIds: ["ropa", "cama"] },
+      { es: "Voy al baño.", en: "I’m going to the bathroom.", rule: "Al baño.", conceptIds: ["bano"] },
+      { es: "El carro es nuevo.", en: "The car is new.", rule: "Carro in Mexico.", conceptIds: ["carro", "nuevo"] },
+      { es: "¿Dónde está mi teléfono?", en: "Where is my phone?", rule: "Teléfono or celular.", conceptIds: ["telefono"] },
+      { es: "La tienda abre a las nueve.", en: "The store opens at nine.", rule: "La tienda.", conceptIds: ["tienda"] },
+      { es: "Compré un libro.", en: "I bought a book.", rule: "Un libro.", conceptIds: ["libro"] },
+    ],
+    talk: [
+      { prompt: "Di dónde dejaste la ropa y el libro.", accept: ["Dejé la ropa en la cama.", "El libro está en el baño.", "Dejé la ropa en la cama y el libro en el baño."], conceptIds: ["ropa", "cama", "libro", "bano"] },
+      { prompt: "Pide el teléfono y di que vas a la tienda.", accept: ["¿Me pasas el teléfono? Voy a la tienda."], conceptIds: ["telefono", "tienda"] },
+      { prompt: "Di que en México dices carro, y que luego vas a la escuela.", accept: ["En México digo carro. Luego voy a la escuela."], conceptIds: ["carro", "escuela"] },
+      { prompt: "Di que la comida está en la mesa.", accept: ["La comida está en la mesa."], conceptIds: ["comida"] },
+    ],
+  },
+  49: {
+    dialogue:
+      "El café está demasiado caliente. Espera un minuto. Yo siempre pido el de olla, y todavía no llega. Tampoco quiero el de la esquina: está bastante lejos. Además, la tienda cierra pronto. El baño está arriba, a la derecha. La caja está adentro, no afuera.",
+    dialogueEn:
+      "The coffee is too hot. Wait a minute. I always order the pot coffee, and it still hasn’t arrived. I don’t want the one on the corner either: it’s pretty far. Besides, the store closes soon. The bathroom is upstairs, on the right. The register is inside, not outside.",
+    grammarRule:
+      "Demasiado means too much. Bastante means quite, or enough. Siempre is always. Todavía is still. Tampoco is neither. Además adds a point. Pronto is soon.",
+    focusNotes: [
+      "Demasiado caliente is too hot, not very hot. Muy caliente is very hot.",
+      "A la derecha, a la izquierda. Arriba is upstairs or up. Adentro is inside.",
+      "Minuto is the noun. Espera un minuto.",
+    ],
+    pairs: [
+      { es: "El café está demasiado caliente.", en: "The coffee is too hot.", rule: "Demasiado + adjective means too.", conceptIds: ["demasiado"] },
+      { es: "Espera un minuto.", en: "Wait a minute.", rule: "Un minuto.", conceptIds: ["minuto"] },
+      { es: "Siempre pido el de olla.", en: "I always order the pot coffee.", rule: "Siempre usually goes before the verb.", conceptIds: ["siempre"] },
+      { es: "Todavía no llega.", en: "It still hasn’t arrived.", rule: "Todavía no means still not.", conceptIds: ["todavia"] },
+      { es: "Tampoco quiero ese.", en: "I don’t want that one either.", rule: "Tampoco is the negative of también.", conceptIds: ["tampoco"] },
+      { es: "Está bastante lejos.", en: "It’s pretty far.", rule: "Bastante means quite, or enough.", conceptIds: ["bastante"] },
+      { es: "Además, cierra pronto.", en: "Besides, it closes soon.", rule: "Además adds another reason. Pronto is soon.", conceptIds: ["ademas", "pronto"] },
+      { es: "El baño está arriba.", en: "The bathroom is upstairs.", rule: "Arriba. Abajo is downstairs.", conceptIds: ["arriba"] },
+      { es: "Está a la derecha.", en: "It’s on the right.", rule: "A la derecha. A la izquierda is on the left.", conceptIds: ["derecha", "izquierda"] },
+      { es: "La caja está adentro.", en: "The register is inside.", rule: "Adentro is inside. Afuera is outside.", conceptIds: ["adentro"] },
+      { es: "No está afuera.", en: "It isn’t outside.", rule: "Afuera.", conceptIds: ["afuera", "adentro"] },
+      { es: "Gira a la izquierda.", en: "Turn left.", rule: "A la izquierda.", conceptIds: ["izquierda"] },
+    ],
+    grammar: [
+      { es: "Está demasiado caro.", en: "It’s too expensive.", rule: "Demasiado, not muy, when you mean too.", conceptIds: ["demasiado"] },
+      { es: "Todavía no estoy listo.", en: "I’m not ready yet.", rule: "Todavía no.", conceptIds: ["todavia"] },
+      { es: "Yo tampoco.", en: "Me neither.", rule: "Tampoco.", conceptIds: ["tampoco"] },
+      { es: "Llego pronto.", en: "I’ll arrive soon.", rule: "Pronto.", conceptIds: ["pronto"] },
+      { es: "El baño está a la derecha.", en: "The bathroom is on the right.", rule: "A la derecha.", conceptIds: ["derecha"] },
+      { es: "Siempre espero un minuto.", en: "I always wait a minute.", rule: "Siempre before the verb.", conceptIds: ["siempre", "minuto"] },
+    ],
+    talk: [
+      { prompt: "El café está demasiado caliente. Pide que esperen un minuto.", accept: ["Está demasiado caliente. Espera un minuto.", "El café está demasiado caliente. Esperen un minuto."], conceptIds: ["demasiado", "minuto"] },
+      { prompt: "Di que siempre pides lo mismo y que todavía no llega.", accept: ["Siempre pido lo mismo. Todavía no llega."], conceptIds: ["siempre", "todavia"] },
+      { prompt: "Alguien pregunta por el baño. Di que está arriba, a la derecha.", accept: ["Está arriba, a la derecha.", "El baño está arriba, a la derecha."], conceptIds: ["arriba", "derecha"] },
+      { prompt: "Di que tampoco quieres ir, porque está bastante lejos y además cierran pronto.", accept: ["Tampoco quiero ir. Está bastante lejos y además cierran pronto."], conceptIds: ["tampoco", "bastante", "ademas", "pronto"] },
+    ],
+  },
+  50: {
+    dialogue:
+      "La última vez el café estaba malo. Hoy pedí el segundo, y está correcto. El vaso es bonito. La próxima semana vuelvo. El trato fue perfecto, y el lugar está tranquilo. Mi abuela dice que la taza es hermosa. Vinimos juntos.",
+    dialogueEn:
+      "Last time the coffee was bad. Today I ordered the second one, and it’s correct. The glass is pretty. Next week I’ll come back. The service was perfect, and the place is calm. My grandmother says the cup is beautiful. We came together.",
+    grammarRule:
+      "Último and próximo usually come before the noun: la última vez, la próxima semana. Malo becomes mal before a masculine singular noun: mal tiempo.",
+    focusNotes: [
+      "Juntos means together. Junta, as a meeting, is a different word.",
+      "Correcto is right, as in the correct answer. Tranquilo is calm, and also “don’t worry.”",
+      "Hermoso and bonito both mean beautiful or pretty. Bonito is the lighter everyday word.",
+    ],
+    pairs: [
+      { es: "La última vez el café estaba malo.", en: "Last time the coffee was bad.", rule: "Última matches vez. Malo agrees: malo, mala.", conceptIds: ["ultimo", "malo"] },
+      { es: "Pedí el segundo.", en: "I ordered the second one.", rule: "Segundo. Segundo can also mean a second of time.", conceptIds: ["segundo"] },
+      { es: "Está correcto.", en: "It’s correct.", rule: "Correcto.", conceptIds: ["correcto"] },
+      { es: "El vaso es bonito.", en: "The glass is pretty.", rule: "Bonito agrees: bonito, bonita.", conceptIds: ["bonito"] },
+      { es: "La próxima semana vuelvo.", en: "Next week I’ll come back.", rule: "Próxima matches semana. Próximo usually comes before the noun.", conceptIds: ["proximo"] },
+      { es: "El trato fue perfecto.", en: "The service was perfect.", rule: "Perfecto agrees: perfecto, perfecta.", conceptIds: ["perfecto"] },
+      { es: "El lugar está tranquilo.", en: "The place is calm.", rule: "Tranquilo. Tranquilo also means don’t worry.", conceptIds: ["tranquilo"] },
+      { es: "La taza es hermosa.", en: "The cup is beautiful.", rule: "Hermosa matches taza.", conceptIds: ["hermoso"] },
+      { es: "Vinimos juntos.", en: "We came together.", rule: "Juntos. Juntas if everyone is feminine.", conceptIds: ["junto"] },
+      { es: "Hace mal tiempo.", en: "The weather is bad.", rule: "Malo becomes mal before a masculine singular noun.", conceptIds: ["malo"] },
+      { es: "Es la última vez.", en: "It’s the last time.", rule: "Última vez.", conceptIds: ["ultimo"] },
+      { es: "Tranquilo, no pasa nada.", en: "Don’t worry, it’s fine.", rule: "Tranquilo can calm someone down.", conceptIds: ["tranquilo"] },
+    ],
+    grammar: [
+      { es: "La última semana fue difícil.", en: "Last week was difficult.", rule: "Última before semana.", conceptIds: ["ultimo"] },
+      { es: "La comida estaba mala.", en: "The food was bad.", rule: "Mala matches comida.", conceptIds: ["malo"] },
+      { es: "Nos vemos la próxima semana.", en: "See you next week.", rule: "Próxima semana.", conceptIds: ["proximo"] },
+      { es: "La respuesta es correcta.", en: "The answer is correct.", rule: "Correcta matches respuesta.", conceptIds: ["correcto"] },
+      { es: "Quédate tranquila.", en: "Stay calm.", rule: "Tranquila if you are speaking to a woman.", conceptIds: ["tranquilo"] },
+      { es: "Llegamos juntos.", en: "We arrived together.", rule: "Juntos.", conceptIds: ["junto"] },
+    ],
+    talk: [
+      { prompt: "Di que la última vez la comida estaba mala, y que hoy está correcta.", accept: ["La última vez la comida estaba mala. Hoy está correcta."], conceptIds: ["ultimo", "malo", "correcto"] },
+      { prompt: "Di que vuelves la próxima semana y que el lugar está tranquilo.", accept: ["Vuelvo la próxima semana. El lugar está tranquilo."], conceptIds: ["proximo", "tranquilo"] },
+      { prompt: "Describe algo bonito o hermoso que viste hoy.", accept: ["El vaso es bonito.", "La taza es hermosa."], conceptIds: ["bonito", "hermoso"] },
+      { prompt: "Di que vinieron juntos y que el trato fue perfecto.", accept: ["Vinimos juntos. El trato fue perfecto."], conceptIds: ["junto", "perfecto"] },
+    ],
+  },
+  51: {
+    dialogue:
+      "Quiero la camisa negra, no la blanca. La roja es más larga. Es un café especial, y el libro está interesante. El barrio no es pobre, pero hoy el café está peor. La tienda está abierta. A las ocho está cerrada. El pan está duro.",
+    dialogueEn:
+      "I want the black shirt, not the white one. The red one is longer. It’s a special coffee, and the book is interesting. The neighborhood isn’t poor, but today the coffee is worse. The store is open. At eight it’s closed. The bread is hard.",
+    grammarRule:
+      "Colors follow the noun and agree: una camisa negra. Abierto and cerrado describe a state, so they take estar: la tienda está abierta.",
+    focusNotes: [
+      "Peor is worse. Mejor is better.",
+      "Largo is long. Corto is short for length, not for a person’s height.",
+      "Lindo is pretty, very common in Mexico. Bonito is close.",
+    ],
+    pairs: [
+      { es: "Quiero la camisa negra.", en: "I want the black shirt.", rule: "Negra matches camisa. The color follows the noun.", conceptIds: ["negro"] },
+      { es: "No la blanca.", en: "Not the white one.", rule: "Blanca.", conceptIds: ["blanco"] },
+      { es: "La roja es más larga.", en: "The red one is longer.", rule: "Roja and larga.", conceptIds: ["rojo", "largo"] },
+      { es: "Es un café especial.", en: "It’s a special coffee.", rule: "Especial does not change for gender.", conceptIds: ["especial"] },
+      { es: "El libro está interesante.", en: "The book is interesting.", rule: "Interesante. Estar here is how it feels right now; ser interesante is also common.", conceptIds: ["interesante"] },
+      { es: "El barrio no es pobre.", en: "The neighborhood isn’t poor.", rule: "Pobre does not change for gender.", conceptIds: ["pobre"] },
+      { es: "Hoy el café está peor.", en: "Today the coffee is worse.", rule: "Peor is worse. Mejor is better.", conceptIds: ["peor"] },
+      { es: "La tienda está abierta.", en: "The store is open.", rule: "Estar abierta.", conceptIds: ["abierto"] },
+      { es: "A las ocho está cerrada.", en: "At eight it’s closed.", rule: "Estar cerrada.", conceptIds: ["cerrado"] },
+      { es: "El pan está duro.", en: "The bread is hard.", rule: "Duro. A hard day can also be un día duro.", conceptIds: ["duro"] },
+      { es: "Qué vestido tan lindo.", en: "What a pretty dress.", rule: "Lindo is the everyday pretty in Mexico.", conceptIds: ["lindo"] },
+      { es: "La calle es larga.", en: "The street is long.", rule: "Larga matches calle.", conceptIds: ["largo"] },
+    ],
+    grammar: [
+      { es: "Tengo un carro negro.", en: "I have a black car.", rule: "Negro after the noun.", conceptIds: ["negro"] },
+      { es: "La puerta está cerrada.", en: "The door is closed.", rule: "Estar cerrada.", conceptIds: ["cerrado"] },
+      { es: "La tienda está abierta.", en: "The store is open.", rule: "Estar abierta.", conceptIds: ["abierto"] },
+      { es: "Este café está peor que el de ayer.", en: "This coffee is worse than yesterday’s.", rule: "Peor que.", conceptIds: ["peor"] },
+      { es: "Es una pregunta interesante.", en: "It’s an interesting question.", rule: "Interesante.", conceptIds: ["interesante"] },
+      { es: "Qué día tan lindo.", en: "What a lovely day.", rule: "Lindo.", conceptIds: ["lindo"] },
+    ],
+    talk: [
+      { prompt: "Pide una camisa negra, no blanca, y di que la roja es más larga.", accept: ["Quiero la camisa negra, no la blanca. La roja es más larga."], conceptIds: ["negro", "blanco", "rojo", "largo"] },
+      { prompt: "Di que la tienda está abierta ahora y cerrada a las ocho.", accept: ["La tienda está abierta. A las ocho está cerrada."], conceptIds: ["abierto", "cerrado"] },
+      { prompt: "Di que el café de hoy está peor y que el pan está duro.", accept: ["Hoy el café está peor. El pan está duro."], conceptIds: ["peor", "duro"] },
+      { prompt: "Di que el libro está interesante y que el barrio no es pobre.", accept: ["El libro está interesante. El barrio no es pobre."], conceptIds: ["interesante", "pobre"] },
+    ],
+  },
+  52: {
+    dialogue:
+      "La película es divertida y mi hermano es gracioso. La señora de la taquilla es amable. Tuve un día terrible: el tráfico está horrible. Aun así, la tarde está agradable. El servicio fue excelente. La siguiente calle es Reforma. Ya estoy preparado.",
+    dialogueEn:
+      "The movie is fun and my brother is funny. The woman at the ticket window is kind. I had a terrible day: the traffic is horrible. Even so, the afternoon is pleasant. The service was excellent. The next street is Reforma. I’m ready now.",
+    grammarRule:
+      "Opinion adjectives follow the noun and agree: una película divertida, un día terrible. Siguiente usually comes before the noun: la siguiente calle.",
+    focusNotes: [
+      "Divertido is fun. Gracioso is funny, the kind of person who makes you laugh.",
+      "Tonto is silly. It is lighter than estúpido.",
+      "Preparado with estar means ready.",
+    ],
+    pairs: [
+      { es: "La película es divertida.", en: "The movie is fun.", rule: "Divertida matches película.", conceptIds: ["divertido"] },
+      { es: "Mi hermano es gracioso.", en: "My brother is funny.", rule: "Gracioso is funny.", conceptIds: ["gracioso"] },
+      { es: "La señora es muy amable.", en: "The woman is very kind.", rule: "Amable does not change for gender.", conceptIds: ["amable"] },
+      { es: "Es una pregunta inteligente.", en: "It’s a smart question.", rule: "Inteligente.", conceptIds: ["inteligente"] },
+      { es: "El tráfico está horrible.", en: "The traffic is horrible.", rule: "Horrible.", conceptIds: ["horrible"] },
+      { es: "Tuve un día terrible.", en: "I had a terrible day.", rule: "Terrible.", conceptIds: ["terrible"] },
+      { es: "El servicio fue excelente.", en: "The service was excellent.", rule: "Excelente.", conceptIds: ["excelente"] },
+      { es: "Qué idea tan fantástica.", en: "What a fantastic idea.", rule: "Fantástica matches idea.", conceptIds: ["fantastico"] },
+      { es: "Fue un viaje maravilloso.", en: "It was a wonderful trip.", rule: "Maravilloso.", conceptIds: ["maravilloso"] },
+      { es: "La siguiente calle es Reforma.", en: "The next street is Reforma.", rule: "Siguiente usually comes before the noun.", conceptIds: ["siguiente"] },
+      { es: "La tarde está agradable.", en: "The afternoon is pleasant.", rule: "Agradable.", conceptIds: ["agradable"] },
+      { es: "Es una receta simple.", en: "It’s a simple recipe.", rule: "Simple.", conceptIds: ["simple"] },
+      { es: "Qué lugar tan precioso.", en: "What a lovely place.", rule: "Precioso.", conceptIds: ["precioso"] },
+      { es: "No seas tonto.", en: "Don’t be silly.", rule: "Tonto is silly, and it is blunt.", conceptIds: ["tonto"] },
+      { es: "Ya estoy preparado.", en: "I’m ready now.", rule: "Estar preparado means ready.", conceptIds: ["preparado"] },
+    ],
+    grammar: [
+      { es: "La fiesta fue divertida.", en: "The party was fun.", rule: "Divertida matches fiesta.", conceptIds: ["divertido"] },
+      { es: "El mesero es amable.", en: "The waiter is kind.", rule: "Amable.", conceptIds: ["amable"] },
+      { es: "La siguiente pregunta es fácil.", en: "The next question is easy.", rule: "Siguiente before the noun.", conceptIds: ["siguiente"] },
+      { es: "El plan es excelente.", en: "The plan is excellent.", rule: "Excelente.", conceptIds: ["excelente"] },
+      { es: "Estoy preparada.", en: "I’m ready.", rule: "A woman says preparada.", conceptIds: ["preparado"] },
+      { es: "Qué día tan maravilloso.", en: "What a wonderful day.", rule: "Maravilloso.", conceptIds: ["maravilloso"] },
+    ],
+    talk: [
+      { prompt: "Di que la película es divertida y que tu hermano es gracioso.", accept: ["La película es divertida. Mi hermano es gracioso."], conceptIds: ["divertido", "gracioso"] },
+      { prompt: "Di que el tráfico está horrible y que tuviste un día terrible.", accept: ["El tráfico está horrible. Tuve un día terrible."], conceptIds: ["horrible", "terrible"] },
+      { prompt: "Pregunta por la siguiente calle y di que ya estás preparado.", accept: ["¿Cuál es la siguiente calle? Ya estoy preparado.", "La siguiente calle es Reforma. Ya estoy preparado."], conceptIds: ["siguiente", "preparado"] },
+      { prompt: "Di que el servicio fue excelente y que la señora fue amable.", accept: ["El servicio fue excelente. La señora fue amable."], conceptIds: ["excelente", "amable"] },
+    ],
+  },
+  53: {
+    dialogue:
+      "Estoy perdido y creo que estás equivocado. Esa calle es peligrosa de noche. Tengo mi propio carro, pero el documento todavía no es oficial. Estoy orgulloso de haber llegado. Querida Ana, gracias por esperar. Estoy muerto de cansancio.",
+    dialogueEn:
+      "I’m lost and I think you’re wrong. That street is dangerous at night. I have my own car, but the document isn’t official yet. I’m proud I made it. Dear Ana, thanks for waiting. I’m dead tired.",
+    grammarRule:
+      "Estar perdido, estar equivocado, and estar orgulloso are states. Ser peligroso and ser oficial describe what something is.",
+    focusNotes: [
+      "Muerto can mean dead. Estoy muerto de cansancio means I’m exhausted.",
+      "Querido is dear, as in a letter: querida Ana.",
+      "Estúpido and idiota are blunt. Use them only with people who talk that way with you.",
+    ],
+    pairs: [
+      { es: "Estoy muerto de cansancio.", en: "I’m dead tired.", rule: "Estoy muerto here means exhausted.", conceptIds: ["muerto"] },
+      { es: "Querida Ana, gracias por esperar.", en: "Dear Ana, thanks for waiting.", rule: "Querida opens a note to a woman.", conceptIds: ["querido"] },
+      { es: "Esa es la verdadera razón.", en: "That is the real reason.", rule: "Verdadera matches razón.", conceptIds: ["verdadero"] },
+      { es: "Ella es capaz de hacerlo.", en: "She is able to do it.", rule: "Capaz de + infinitive.", conceptIds: ["capaz"] },
+      { es: "Esa calle es peligrosa de noche.", en: "That street is dangerous at night.", rule: "Peligrosa matches calle.", conceptIds: ["peligroso"] },
+      { es: "Estoy perdido.", en: "I’m lost.", rule: "Estar perdido.", conceptIds: ["perdido"] },
+      { es: "Estás equivocado.", en: "You’re wrong.", rule: "Estar equivocado means mistaken.", conceptIds: ["equivocado"] },
+      { es: "Ese billete es falso.", en: "That bill is fake.", rule: "Falso.", conceptIds: ["falso"] },
+      { es: "Estoy orgulloso de ti.", en: "I’m proud of you.", rule: "Orgulloso de.", conceptIds: ["orgulloso"] },
+      { es: "Tengo mi propio carro.", en: "I have my own car.", rule: "Propio usually comes before the noun.", conceptIds: ["propio", "carro"] },
+      { es: "Es un error humano.", en: "It’s a human error.", rule: "Humano.", conceptIds: ["humano"] },
+      { es: "Todavía no es oficial.", en: "It isn’t official yet.", rule: "Oficial. Todavía no.", conceptIds: ["oficial", "todavia"] },
+      { es: "Nos vemos en un lugar público.", en: "We’ll meet in a public place.", rule: "Público agrees: público, pública.", conceptIds: ["publico"] },
+      { es: "Fue un error estúpido.", en: "It was a stupid mistake.", rule: "Estúpido is blunt.", conceptIds: ["estupido"] },
+      { es: "Qué comentario tan idiota.", en: "What an idiotic comment.", rule: "Idiota does not change for gender.", conceptIds: ["idiota"] },
+    ],
+    grammar: [
+      { es: "Estoy perdida.", en: "I’m lost.", rule: "A woman says perdida.", conceptIds: ["perdido"] },
+      { es: "Creo que estás equivocada.", en: "I think you’re wrong.", rule: "Equivocada if you are speaking to a woman.", conceptIds: ["equivocado"] },
+      { es: "El barrio es peligroso de noche.", en: "The neighborhood is dangerous at night.", rule: "Peligroso.", conceptIds: ["peligroso"] },
+      { es: "Es mi propia decisión.", en: "It’s my own decision.", rule: "Propia matches decisión.", conceptIds: ["propio"] },
+      { es: "La noticia ya es oficial.", en: "The news is official now.", rule: "Oficial.", conceptIds: ["oficial"] },
+      { es: "Estoy orgullosa de ti.", en: "I’m proud of you.", rule: "A woman says orgullosa.", conceptIds: ["orgulloso"] },
+    ],
+    talk: [
+      { prompt: "Di que estás perdido y que la calle es peligrosa de noche.", accept: ["Estoy perdido. Esa calle es peligrosa de noche.", "Estoy perdida. Esa calle es peligrosa de noche."], conceptIds: ["perdido", "peligroso"] },
+      { prompt: "Di que tienes tu propio carro y que el documento todavía no es oficial.", accept: ["Tengo mi propio carro. El documento todavía no es oficial."], conceptIds: ["propio", "oficial", "todavia"] },
+      { prompt: "Di que estás orgulloso, o orgullosa, y que estás muerto de cansancio.", accept: ["Estoy orgulloso. Estoy muerto de cansancio.", "Estoy orgullosa. Estoy muerta de cansancio."], conceptIds: ["orgulloso", "muerto"] },
+      { prompt: "Dile a alguien que está equivocado, sin usar estúpido.", accept: ["Estás equivocado.", "Creo que estás equivocada."], conceptIds: ["equivocado"] },
+    ],
+  },
+  54: {
+    dialogue:
+      "En el elevador: con permiso, ¿me deja pasar? Perdón, te pisé sin querer. No pasa nada. ¿Le detengo la puerta? Sí, gracias. Adelante. Disculpe, lo siento, llegué tarde a la junta. No se preocupe.",
+    dialogueEn:
+      "In the elevator: excuse me, can I get by? Sorry, I stepped on your foot by accident. It’s fine. Do you want me to hold the door? Yes, thanks. Go ahead. Excuse me, I’m sorry, I was late to the meeting. Don’t worry.",
+    grammarRule:
+      "Con permiso is for passing or entering, before you do it. Perdón is a small sorry after a bump or an interruption. Lo siento is a real apology. Disculpe is the careful form with a stranger; disculpa is for tú.",
+    focusNotes: [
+      "Con permiso is not an apology. Say it before you squeeze past someone in a hallway, an elevator, or a crowded sidewalk.",
+      "If you bump someone, perdón or disculpe. Lo siento is heavier: you regret what happened.",
+      "¿Le detengo la puerta? is usted. ¿Te detengo la puerta? is tú. Adelante or pase lets the other person go first.",
+    ],
+    pairs: [
+      { es: "Con permiso, ¿me deja pasar?", en: "Excuse me, can I get by?", rule: "Con permiso before you pass. ¿Me deja pasar? asks them to let you through.", conceptIds: ["con-permiso", "me-deja-pasar"] },
+      { es: "Con permiso.", en: "Excuse me. Coming through.", rule: "Con permiso alone is enough in a crowded elevator or aisle.", conceptIds: ["con-permiso"] },
+      { es: "¿Puedo pasar?", en: "Can I get by?", rule: "¿Puedo pasar? asks to pass. Add con permiso to soften it.", conceptIds: ["me-deja-pasar", "con-permiso"] },
+      { es: "Perdón, te pisé.", en: "Sorry, I stepped on your foot.", rule: "Perdón after a small bump. This is tú.", conceptIds: ["perdon"] },
+      { es: "Disculpe, no lo vi.", en: "Excuse me, I didn’t see you.", rule: "Disculpe is the usted form for a stranger.", conceptIds: ["disculpe"] },
+      { es: "Disculpa, ¿me dejas pasar?", en: "Sorry, can you let me by?", rule: "Disculpa is the tú form.", conceptIds: ["disculpa", "me-deja-pasar"] },
+      { es: "Lo siento, llegué tarde.", en: "I’m sorry, I arrived late.", rule: "Lo siento is a real apology, heavier than perdón.", conceptIds: ["lo-siento"] },
+      { es: "Lo siento mucho.", en: "I’m very sorry.", rule: "Lo siento mucho when the other person was hurt or let down.", conceptIds: ["lo-siento"] },
+      { es: "¿Le detengo la puerta?", en: "Do you want me to hold the door for you?", rule: "¿Le detengo la puerta? is usted. Detener la puerta is to hold the door.", conceptIds: ["detener-puerta", "puerta"] },
+      { es: "¿Te detengo la puerta?", en: "Want me to hold the door?", rule: "Te detengo is the tú form.", conceptIds: ["detener-puerta"] },
+      { es: "Adelante.", en: "Go ahead.", rule: "Adelante lets the other person go first.", conceptIds: ["adelante"] },
+      { es: "Pase usted.", en: "After you.", rule: "Pase usted is the careful usted form. Después de usted also works.", conceptIds: ["pase-usted", "adelante"] },
+      { es: "No pasa nada.", en: "It’s fine. No harm done.", rule: "No pasa nada answers a small sorry.", conceptIds: ["no-pasa-nada"] },
+      { es: "Fue sin querer.", en: "It was an accident.", rule: "Sin querer means you did not mean to.", conceptIds: ["fue-sin-querer"] },
+      { es: "Cuidado.", en: "Careful.", rule: "Cuidado warns someone, or you say it as you squeeze by.", conceptIds: ["cuidado"] },
+      { es: "No se preocupe.", en: "Don’t worry.", rule: "No se preocupe is usted. No te preocupes is tú.", conceptIds: ["no-se-preocupe"] },
+    ],
+    grammar: [
+      { es: "Con permiso, voy a bajar.", en: "Excuse me, I’m getting off.", rule: "Con permiso before you move past someone.", conceptIds: ["con-permiso"] },
+      { es: "Perdón, fue sin querer.", en: "Sorry, it was an accident.", rule: "Perdón for the bump. Sin querer says you did not mean it.", conceptIds: ["perdon", "fue-sin-querer"] },
+      { es: "Lo siento, no debí decir eso.", en: "I’m sorry, I shouldn’t have said that.", rule: "Lo siento for a real apology.", conceptIds: ["lo-siento"] },
+      { es: "Disculpe, ¿me deja pasar?", en: "Excuse me, can I get by?", rule: "Disculpe + the request, with a stranger.", conceptIds: ["disculpe", "me-deja-pasar"] },
+      { es: "¿Le detengo la puerta?", en: "Shall I hold the door for you?", rule: "Le for usted.", conceptIds: ["detener-puerta"] },
+      { es: "Después de usted.", en: "After you.", rule: "Después de usted lets the other person go first.", conceptIds: ["despues-de-usted", "adelante"] },
+    ],
+    talk: [
+      { prompt: "Estás en un elevador lleno y necesitas bajar. Pide paso.", accept: ["Con permiso.", "Con permiso, ¿me deja pasar?", "Con permiso, voy a bajar."], conceptIds: ["con-permiso", "me-deja-pasar"] },
+      { prompt: "Le pisaste el pie a un vecino. Discúlpate y di que fue sin querer.", accept: ["Perdón, fue sin querer.", "Perdón, te pisé. Fue sin querer.", "Disculpa, te pisé. Fue sin querer."], conceptIds: ["perdon", "fue-sin-querer"] },
+      { prompt: "Alguien llega a la puerta del edificio con las manos ocupadas. Ofrece detenerla, de usted.", accept: ["¿Le detengo la puerta?", "¿Le abro la puerta?"], conceptIds: ["detener-puerta"] },
+      { prompt: "Llegaste tarde a una junta con tu jefa. Discúlpate con lo siento, no solo con perdón.", accept: ["Lo siento, llegué tarde.", "Lo siento mucho, llegué tarde."], conceptIds: ["lo-siento"] },
+    ],
+  },
+  55: {
+    dialogue:
+      "Hola. Mi hermano está ocupado, así que yo busco el carro. El depa nuevo es pequeño, pero el barrio es seguro. Mi familia llega pronto. ¿Me ayudas, por favor? La comida está adentro. Suerte, y adiós.",
+    dialogueEn:
+      "Hi. My brother is busy, so I’m looking for the car. The new apartment is small, but the neighborhood is safe. My family arrives soon. Can you help me, please? The food is inside. Good luck, and bye.",
+    grammarRule:
+      "Module 4 check. Use the everyday word the sentence needs, and make the adjective agree.",
+    focusNotes: [
+      "This check uses the Module 4 words: people, places, greetings, and the small words that hold a sentence together.",
+      "Estar for a state today: ocupado, triste, seguro as in sure. Ser for a quality: seguro as in safe, importante, nuevo.",
+    ],
+    pairs: [
+      { es: "Hola, buenos días.", en: "Hi, good morning.", rule: "Hola and buenos días.", conceptIds: ["hola", "buenos-dias"] },
+      { es: "Mi hermano está ocupado.", en: "My brother is busy.", rule: "Estar ocupado.", conceptIds: ["hermano", "ocupado"] },
+      { es: "Busco el carro.", en: "I’m looking for the car.", rule: "Buscar, and carro in Mexico.", conceptIds: ["buscar", "carro"] },
+      { es: "El depa nuevo es pequeño.", en: "The new apartment is small.", rule: "Nuevo and pequeño agree.", conceptIds: ["nuevo", "pequeno"] },
+      { es: "El barrio es seguro.", en: "The neighborhood is safe.", rule: "Ser seguro: safe.", conceptIds: ["seguro"] },
+      { es: "Mi familia llega pronto.", en: "My family arrives soon.", rule: "Familia and pronto.", conceptIds: ["familia", "pronto"] },
+      { es: "¿Me ayudas, por favor?", en: "Can you help me, please?", rule: "Ayudar and por favor.", conceptIds: ["ayudar", "por-favor"] },
+      { es: "La comida está adentro.", en: "The food is inside.", rule: "Comida and adentro.", conceptIds: ["comida", "adentro"] },
+      { es: "Estoy seguro.", en: "I’m sure.", rule: "Estar seguro: sure.", conceptIds: ["seguro"] },
+      { es: "Suerte. Adiós.", en: "Good luck. Bye.", rule: "Suerte and adiós.", conceptIds: ["suerte", "adios"] },
+      { es: "Es importante llegar pronto.", en: "It’s important to arrive soon.", rule: "Es importante + infinitive.", conceptIds: ["importante", "pronto"] },
+      { es: "No encuentro el teléfono.", en: "I can’t find the phone.", rule: "Encontrar.", conceptIds: ["encontrar", "telefono"] },
+    ],
+    grammar: [
+      { es: "Estoy preocupada.", en: "I’m worried.", rule: "Estar preocupada.", conceptIds: ["preocupado"] },
+      { es: "Mi madre viene el domingo.", en: "My mother comes on Sunday.", rule: "Madre.", conceptIds: ["madre"] },
+      { es: "Dime qué pasó.", en: "Tell me what happened.", rule: "Decir.", conceptIds: ["decir"] },
+      { es: "Está demasiado lejos.", en: "It’s too far.", rule: "Demasiado.", conceptIds: ["demasiado"] },
+      { es: "La tienda cierra pronto.", en: "The store closes soon.", rule: "Tienda and pronto.", conceptIds: ["tienda", "pronto"] },
+      { es: "Claro que sí.", en: "Of course.", rule: "Claro.", conceptIds: ["claro"] },
+    ],
+    talk: [
+      { prompt: "Saluda, di que tu hermano está ocupado, y pide ayuda con por favor.", accept: ["Hola. Mi hermano está ocupado. ¿Me ayudas, por favor?"], conceptIds: ["hola", "hermano", "ocupado", "ayudar", "por-favor"] },
+      { prompt: "Di que el departamento nuevo es pequeño y que el barrio es seguro.", accept: ["El departamento nuevo es pequeño. El barrio es seguro."], conceptIds: ["nuevo", "pequeno", "seguro"] },
+      { prompt: "Di que tu familia llega pronto y que la comida está adentro.", accept: ["Mi familia llega pronto. La comida está adentro."], conceptIds: ["familia", "pronto", "comida", "adentro"] },
+      { prompt: "Despídete y desea suerte.", accept: ["Suerte. Adiós.", "Suerte, nos vemos."], conceptIds: ["suerte", "adios"] },
+    ],
+  },
+}

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation"
 import { useEffect } from "react"
 import { Shell } from "./Shell"
 import { useTutor } from "./useTutor"
-import { getLessonMeta, NODE_LABELS } from "@/lib/tutor/curriculum"
+import { getLessonMeta, LAST_LESSON, NODE_LABELS } from "@/lib/tutor/curriculum"
 import { reviewConceptCount } from "@/lib/tutor/review"
 import { TodaysMastery } from "./TodaysMastery"
 import {
@@ -90,7 +90,7 @@ export function TutorHome() {
   const checks = lessonChecklist(state, lesson.number)
   const score = lessonProductionScore(state, lesson.number)
   const previous = lesson.number > 1 ? getLessonMeta(lesson.number - 1) : null
-  const following = lesson.number < 42 ? getLessonMeta(lesson.number + 1) : null
+  const following = lesson.number < LAST_LESSON ? getLessonMeta(lesson.number + 1) : null
 
   return (
     <Shell>
@@ -101,7 +101,7 @@ export function TutorHome() {
         Today
       </Headline>
       <Paragraph size="small" className="mt-2 mb-0">
-        Informal level: A2+ approaching B1. Listening is the weak skill.{" "}
+        Listening is the weak skill.{" "}
         {accomplishedCount(state)} themes accomplished in the app.
       </Paragraph>
 

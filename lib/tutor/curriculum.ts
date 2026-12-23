@@ -1,9 +1,11 @@
 import type { LessonMeta } from "./types"
 
-export const MODULE_LABELS: Record<1 | 2 | 3, string> = {
-  1: "Module 1 · A2 to B1",
-  2: "Module 2 · B1",
-  3: "Module 3 · B2",
+export const MODULE_LABELS: Record<1 | 2 | 3 | 4 | 5, string> = {
+  1: "Module 1",
+  2: "Module 2",
+  3: "Module 3",
+  4: "Module 4",
+  5: "Module 5",
 }
 
 export const NODE_ORDER = [
@@ -54,7 +56,7 @@ export const LESSONS: LessonMeta[] = [
   { number: 25, module: 2, theme: "Money and banking", grammar: "Por vs. para", canDo: "Explain a payment, a deadline, and a reason.", seedStatus: "not_started" },
   { number: 26, module: 2, theme: "Mexican culture", grammar: "Idioms and slang", canDo: "Follow a casual conversation in Mexico City.", seedStatus: "not_started" },
   { number: 27, module: 2, theme: "Storytelling", grammar: "Connectors", canDo: "Tell a story with a beginning, a turn, and a result.", seedStatus: "not_started" },
-  { number: 28, module: 2, theme: "B1 assessment", grammar: "All language skills", canDo: "Handle a B1 conversation across the topics so far.", seedStatus: "not_started", assessment: true },
+  { number: 28, module: 2, theme: "Module 2 assessment", grammar: "All language skills", canDo: "Handle a conversation across the topics so far.", seedStatus: "not_started", assessment: true },
   { number: 29, module: 3, theme: "Hypothetical situations", grammar: "Imperfect subjunctive", canDo: "Say what you would do if things were different.", seedStatus: "not_started" },
   { number: 30, module: 3, theme: "Regrets", grammar: "Conditional perfect", canDo: "Say what you would have done.", seedStatus: "not_started" },
   { number: 31, module: 3, theme: "Business strategy", grammar: "Complex argumentation", canDo: "Lay out a business decision with reasons and a caveat.", seedStatus: "not_started" },
@@ -68,8 +70,42 @@ export const LESSONS: LessonMeta[] = [
   { number: 39, module: 3, theme: "Professional communication", grammar: "Formal vs. informal", canDo: "Write and say the same point to a friend and to a partner.", seedStatus: "not_started" },
   { number: 40, module: 3, theme: "Debating", grammar: "Advanced connectors", canDo: "Concede a point and still hold your position.", seedStatus: "not_started" },
   { number: 41, module: 3, theme: "Spontaneous conversation", grammar: "Fluency", canDo: "Answer follow-up questions without stalling.", seedStatus: "not_started" },
-  { number: 42, module: 3, theme: "B2 assessment", grammar: "All language skills", canDo: "Sustain a B2 conversation on work, life, and opinions.", seedStatus: "not_started", assessment: true },
+  { number: 42, module: 3, theme: "Module 3 assessment", grammar: "All language skills", canDo: "Sustain a conversation on work, life, and opinions.", seedStatus: "not_started", assessment: true },
+  { number: 43, module: 4, theme: "Describing people", grammar: "Adjective agreement", canDo: "Describe how someone looks and how they are today.", seedStatus: "not_started" },
+  { number: 44, module: 4, theme: "Describing things", grammar: "Ser and estar with adjectives", canDo: "Say what something is like, and whether you are sure.", seedStatus: "not_started" },
+  { number: 45, module: 4, theme: "Family and people", grammar: "Possessives and family nouns", canDo: "Talk about your family and the people around you.", seedStatus: "not_started" },
+  { number: 46, module: 4, theme: "Greetings and reactions", grammar: "Set phrases", canDo: "Greet, ask, thank, and say goodbye.", seedStatus: "not_started" },
+  { number: 47, module: 4, theme: "Everyday verbs", grammar: "Present tense of common verbs", canDo: "Say, look, find, put, help, buy, and eat.", seedStatus: "not_started" },
+  { number: 48, module: 4, theme: "Home and daily things", grammar: "Gender of everyday nouns", canDo: "Name the things you use at home and on the way out.", seedStatus: "not_started" },
+  { number: 49, module: 4, theme: "Quantity, time, and place", grammar: "Small words that change the sentence", canDo: "Say too much, still, soon, and where something is.", seedStatus: "not_started" },
+  { number: 50, module: 4, theme: "More common adjectives", grammar: "Último, próximo, and malo", canDo: "Say last, next, bad, correct, and together.", seedStatus: "not_started" },
+  { number: 51, module: 4, theme: "Colors and states", grammar: "Colors after the noun", canDo: "Name a color and say whether a place is open or closed.", seedStatus: "not_started" },
+  { number: 52, module: 4, theme: "Praise and character", grammar: "Adjectives of opinion", canDo: "Praise something and describe how a person comes across.", seedStatus: "not_started" },
+  { number: 53, module: 4, theme: "Judgment and state", grammar: "Estar perdido, ser oficial", canDo: "Say what is true, wrong, ready, or risky.", seedStatus: "not_started" },
+  { number: 54, module: 4, theme: "Passing people and apologizing", grammar: "Con permiso, perdón, lo siento", canDo: "Get past someone, hold a door, and choose the right sorry.", seedStatus: "not_started" },
+  { number: 55, module: 4, theme: "Module 4 assessment", grammar: "Everyday words", canDo: "Use the everyday words from this module in a short conversation.", seedStatus: "not_started", assessment: true },
+  { number: 56, module: 5, theme: "Thanks, unless, and maybe", grammar: "Desde ya, a menos que, tal vez", canDo: "Thank someone in advance, say unless, and ask how something went.", seedStatus: "not_started" },
+  { number: 57, module: 5, theme: "More and more", grammar: "Cada vez más, él mismo", canDo: "Say more and more, at the same time, and that someone did it themselves.", seedStatus: "not_started" },
+  { number: 58, module: 5, theme: "You’re right", grammar: "Tienes razón, de acuerdo", canDo: "Agree, say everyone, and say it’s time to go.", seedStatus: "not_started" },
+  { number: 59, module: 5, theme: "It’s possible", grammar: "Se puede, puede que, hace … que", canDo: "Say how long something has lasted and whether it might be true.", seedStatus: "not_started" },
+  { number: 60, module: 5, theme: "Love, try, and make happen", grammar: "Querer a, no pude, hacer que", canDo: "Say who you love, what you tried, and what you can do.", seedStatus: "not_started" },
+  { number: 61, module: 5, theme: "Not even", grammar: "Ni siquiera, igual, medio", canDo: "Say not even, still, kind of, and not at all.", seedStatus: "not_started" },
+  { number: 62, module: 5, theme: "As for, once, and about", grammar: "En cuanto a, una vez que", canDo: "List a reason, say once, and talk about a number.", seedStatus: "not_started" },
+  { number: 63, module: 5, theme: "I don’t care", grammar: "Me da igual, por supuesto", canDo: "Say you don’t care, of course, and tell someone something.", seedStatus: "not_started" },
+  { number: 64, module: 5, theme: "Get started and listen", grammar: "Ponerse a, hacer caso, debería", canDo: "Tell someone to come over, start doing something, and say should.", seedStatus: "not_started" },
+  { number: 65, module: 5, theme: "Realize and need", grammar: "Darse cuenta, me hace falta", canDo: "Say you realized something, that you need it, and that it makes sense.", seedStatus: "not_started" },
+  { number: 66, module: 5, theme: "Anyway, a walk, a hand", grammar: "De todas formas, en fin", canDo: "Wrap up a story, ask for a hand, and take a walk.", seedStatus: "not_started" },
+  { number: 67, module: 5, theme: "Module 5 assessment", grammar: "Idioms and set phrases", canDo: "Use the idiom lessons in a short conversation.", seedStatus: "not_started", assessment: true },
+  { number: 68, module: 5, theme: "Every self-form", grammar: "Self forms by subject and job", canDo: "Pick the right form of myself, yourself, himself, herself, ourselves, or themselves.", seedStatus: "not_started" },
+  { number: 69, module: 5, theme: "If I had", grammar: "Hubiera, habría, habría tenido que", canDo: "Say what you would have done, and what you would have had to do.", seedStatus: "not_started" },
+  { number: 70, module: 5, theme: "Really, seriously, in fact", grammar: "De veras, de hecho, en serio", canDo: "React with really, say in fact, and answer thanks.", seedStatus: "not_started" },
+  { number: 71, module: 5, theme: "As soon as, no matter what", grammar: "Ni bien, sea lo que sea, sí o sí", canDo: "Say as soon as, no matter what, and once and for all.", seedStatus: "not_started" },
+  { number: 72, module: 5, theme: "The thing is", grammar: "Es que, es más, para entonces", canDo: "Open a reason, add a stronger point, and say by then.", seedStatus: "not_started" },
+  { number: 73, module: 5, theme: "Nicely, a deal, I had to leave", grammar: "Con cariño, ni … ni, me tuve que ir", canDo: "Say nicely, neither nor, and that you had to leave.", seedStatus: "not_started" },
+  { number: 74, module: 5, theme: "Workbook catch-up check", grammar: "Hubiera, de veras, ni bien", canDo: "Use the remaining workbook phrases in a short conversation.", seedStatus: "not_started", assessment: true },
 ]
+
+export const LAST_LESSON = LESSONS[LESSONS.length - 1].number
 
 export function getLessonMeta(number: number): LessonMeta {
   const lesson = LESSONS.find(function (item) {
