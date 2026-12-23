@@ -2,7 +2,8 @@ import { getLessonMeta, NODE_LABELS, NODE_ORDER } from "./curriculum"
 import { LESSON_DEFS } from "./lesson-data"
 import type { LessonDef } from "./lesson-types"
 import type { Exercise, LessonMeta, LessonNode, NodeKind } from "./types"
-import type { Pair } from "./lesson-types"
+import type { OverviewWord, Pair } from "./lesson-types"
+import { LESSON_OVERVIEWS } from "./overviews"
 
 function shuffle(items: string[], seed: string): string[] {
   const copy = items.slice()
@@ -69,18 +70,6 @@ function pairExercises(
   return exercises
 }
 
-function uniqueRules(pairs: Pair[], limit: number): string[] {
-  const seen: Record<string, boolean> = {}
-  const rules: string[] = []
-  for (let i = 0; i < pairs.length && rules.length < limit; i++) {
-    const rule = (pairs[i].rule || "").trim()
-    if (!rule || seen[rule]) continue
-    seen[rule] = true
-    rules.push(rule)
-  }
-  return rules
-}
-
 function normalizeKey(value: string): string {
   return value
     .toLowerCase()
@@ -106,14 +95,26 @@ function ruleForPair(def: LessonDef, pair: Pair): string | undefined {
   return undefined
 }
 
+function fallbackOverviewWords(meta: LessonMeta, def: LessonDef): OverviewWord[] {
+  return [
+    {
+      word: meta.grammar,
+      meaning: def.grammarRule,
+      examples: def.pairs.slice(0, 4).map(function (pair) {
+        return { es: pair.es, en: pair.en }
+      }),
+    },
+  ]
+}
+
 function buildOverview(meta: LessonMeta, def: LessonDef) {
+  const words = LESSON_OVERVIEWS[meta.number]
   return {
     theme: meta.theme,
     canDo: meta.canDo,
     grammarFocus: meta.grammar,
     grammarRule: def.grammarRule,
-    watchFor: def.focusNotes && def.focusNotes.length > 0 ? def.focusNotes : undefined,
-    patterns: uniqueRules(def.pairs, 8),
+    words: words && words.length > 0 ? words : fallbackOverviewWords(meta, def),
   }
 }
 

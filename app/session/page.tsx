@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation"
 import { SessionPlayer } from "@/components/tutor/SessionPlayer"
 import { Shell } from "@/components/tutor/Shell"
 import type { NodeKind } from "@/lib/tutor/types"
+import { Muted } from "@/components/ui/typography"
 
 const NODES: NodeKind[] = [
   "overview",
@@ -34,7 +35,7 @@ export default function SessionPage() {
     <Suspense
       fallback={
         <Shell>
-          <p className="text-sm opacity-70">Loading the lesson…</p>
+          <Muted as="p">Loading the lesson…</Muted>
         </Shell>
       }
     >

@@ -10,12 +10,11 @@ import {
   streak,
   totalMinutes,
 } from "@/lib/tutor/progress"
-import { Alert, BackLink, Card, StatCard } from "@/components/atoms"
+import { Alert, BackLink, Card, PhraseTable, StatCard } from "@/components/atoms"
 import { Button } from "@/components/ui/button"
 import {
   Headline,
   Muted,
-  Overline,
   Paragraph,
   Subtle,
 } from "@/components/ui/typography"
@@ -59,7 +58,9 @@ export function ProgressView() {
         empty until a later review and real conversation both land.
       </Paragraph>
 
-      <Overline className="mt-8 mb-3">Skill map</Overline>
+      <Headline level={2} className="mt-8 mb-3 text-xl">
+        Skill map
+      </Headline>
       {levels.map(function (level) {
         const items = allBankItems(state).filter(function (item) {
           const mastery = state.mastery[item.id]
@@ -69,24 +70,23 @@ export function ProgressView() {
         return (
           <Card
             key={level}
-            spacing="default"
-            title={`Level ${level}`}
-            titleRight={`${items.length} items`}
+              spacing="default"
+              title={`Level ${level}`}
+              titleLevel={3}
+              titleRight={`${items.length} items`}
           >
-            <ul className="space-y-2">
-              {items.map(function (item) {
-                return (
-                  <li key={item.id} className="text-sm text-foreground/85">
-                    {item.spanish}
-                  </li>
-                )
+            <PhraseTable
+              examples={items.map(function (item) {
+                return { es: item.spanish, en: item.english }
               })}
-            </ul>
+            />
           </Card>
         )
       })}
 
-      <Overline className="mt-4 mb-3">Recent misses</Overline>
+      <Headline level={2} className="mt-8 mb-3 text-xl">
+        Recent misses
+      </Headline>
       {misses.length === 0 ? (
         <Card spacing="none">
           <Muted as="p" className="mb-0">
@@ -113,7 +113,9 @@ export function ProgressView() {
         </div>
       )}
 
-      <Overline className="mt-8 mb-3">Baseline · 27 Nov 2026</Overline>
+      <Headline level={2} className="mt-8 mb-3 text-xl">
+        Baseline · 27 Nov 2026
+      </Headline>
       <Card
         spacing="none"
         description="Informal assessment from before this app. It is not a live score."
@@ -133,9 +135,15 @@ export function ProgressView() {
       <Button
         variant="ghost"
         className="mt-10 w-full text-muted-foreground"
-        onClick={function () {
-          update(resetState())
-        }}
+          onClick={function () {
+            if (
+              window.confirm(
+                "Reset all lesson progress and review history on this device?"
+              )
+            ) {
+              update(resetState())
+            }
+          }}
       >
         Reset progress on this device
       </Button>

@@ -38,8 +38,7 @@ export interface OverviewContent {
   canDo: string
   grammarFocus: string
   grammarRule: string
-  watchFor?: string[]
-  patterns?: string[]
+  words?: import("./lesson-types").OverviewWord[]
 }
 
 export interface Exercise {

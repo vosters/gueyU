@@ -36,7 +36,7 @@ export default function WorkbookPage({ params }: PageProps) {
                 {exercise.instructions}
               </Muted>
             ) : null}
-            <Paragraph className="mb-0 whitespace-pre-wrap">
+              <Paragraph className="mb-0 max-w-[62ch] whitespace-pre-wrap">
               {exercise.content}
             </Paragraph>
           </Card>

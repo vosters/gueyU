@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Shell } from "./Shell"
 import { speakSpanish, stopSpeaking } from "./speak"
 import { playGradeSound } from "./sounds"
@@ -18,7 +18,8 @@ import {
 } from "@/lib/tutor/progress"
 import { buildReview } from "@/lib/tutor/review"
 import { getLessonMeta, NODE_LABELS } from "@/lib/tutor/curriculum"
-import type { Exercise, Grade, NodeKind, OverviewContent } from "@/lib/tutor/types"
+import type { Exercise, Grade, NodeKind } from "@/lib/tutor/types"
+import { OverviewLesson } from "./OverviewLesson"
 import { diffAnswer, type DiffPart } from "@/lib/tutor/diff"
 import { correctionTip } from "@/lib/tutor/tips"
 import {
@@ -417,7 +418,9 @@ export function SessionPlayer({
     const passed = score !== null && score >= 0.7
     return (
       <Shell>
-        <Overline>{title}</Overline>
+        <Muted as="p" className="mb-0 font-medium">
+          {title}
+        </Muted>
         <Headline level={1} className="mt-1 mb-0">
           Saved
         </Headline>
@@ -608,6 +611,7 @@ export function SessionPlayer({
                 void checkCurrent(draft)
               }}
               placeholder="Spanish"
+              aria-label="Your answer in Spanish"
               autoComplete="off"
               autoCorrect="off"
               spellCheck={false}
@@ -617,6 +621,7 @@ export function SessionPlayer({
           ) : (
             <Input
               key={exercise.id}
+              aria-label="Your answer in Spanish"
               value={draft}
               onChange={function (event) {
                 setDraft(event.target.value)
@@ -698,8 +703,10 @@ function SessionChrome({
   return (
     <div className="mb-5">
       <div className="mb-2 flex items-baseline justify-between gap-3">
-        <Overline className="mb-0">{title}</Overline>
-        <Muted as="span">
+        <Muted as="p" className="mb-0 font-medium">
+          {title}
+        </Muted>
+        <Muted as="span" className="tabular-nums">
           {index + 1} of {total}
         </Muted>
       </div>
@@ -728,111 +735,6 @@ function StepBackButton({ onBack }: { onBack?: () => void }) {
   )
 }
 
-function OverviewSection({
-  title,
-  children,
-}: {
-  title: string
-  children: ReactNode
-}) {
-  return (
-    <section className="space-y-1.5">
-      <Headline level={4} className="mb-0">
-        {title}
-      </Headline>
-      {children}
-    </section>
-  )
-}
-
-function OverviewNote({
-  overview,
-  footer,
-  onNext,
-  onBack,
-}: {
-  overview: OverviewContent
-  footer?: string
-  onNext: () => void
-  onBack?: () => void
-}) {
-  const patterns =
-    overview.patterns && overview.patterns.length > 0
-      ? overview.patterns
-      : null
-  const watchFor =
-    overview.watchFor && overview.watchFor.length > 0
-      ? overview.watchFor
-      : null
-
-  return (
-    <Card spacing="none">
-      <Overline className="mb-1">What you’ll learn</Overline>
-      <Headline level={2} className="mb-0">
-        {overview.theme}
-      </Headline>
-
-      <div className="mt-5 space-y-5">
-        <OverviewSection title="Can-do">
-          <Paragraph className="mb-0 text-foreground">{overview.canDo}</Paragraph>
-        </OverviewSection>
-
-        <OverviewSection title="Grammar focus">
-          <Paragraph className="mb-1 font-medium text-foreground">
-            {overview.grammarFocus}
-          </Paragraph>
-          <Paragraph size="small" className="mb-0">
-            {overview.grammarRule}
-          </Paragraph>
-        </OverviewSection>
-
-        {watchFor ? (
-          <OverviewSection title="Watch for">
-            <ul className="list-disc space-y-1.5 pl-5">
-              {watchFor.map(function (item) {
-                return (
-                  <li key={item}>
-                    <Paragraph size="small" className="mb-0">
-                      {item}
-                    </Paragraph>
-                  </li>
-                )
-              })}
-            </ul>
-          </OverviewSection>
-        ) : null}
-
-        {patterns ? (
-          <OverviewSection title="Patterns in this theme">
-            <ul className="list-disc space-y-1.5 pl-5">
-              {patterns.map(function (item) {
-                return (
-                  <li key={item}>
-                    <Paragraph size="small" className="mb-0">
-                      {item}
-                    </Paragraph>
-                  </li>
-                )
-              })}
-            </ul>
-          </OverviewSection>
-        ) : null}
-      </div>
-
-      {footer ? (
-        <Muted as="p" className="mt-5 mb-0">
-          {footer}
-        </Muted>
-      ) : null}
-
-      <Button className="mt-6" size="full" onClick={onNext}>
-        <EnterActionLabel>Continue</EnterActionLabel>
-      </Button>
-      <StepBackButton onBack={onBack} />
-    </Card>
-  )
-}
-
 function Passive({
   exercise,
   onNext,
@@ -844,11 +746,11 @@ function Passive({
 }) {
   if (exercise.overview) {
     return (
-      <OverviewNote
+      <OverviewLesson
         overview={exercise.overview}
         footer={exercise.rule}
         onNext={onNext}
-        onBack={onBack}
+        back={<StepBackButton onBack={onBack} />}
       />
     )
   }
@@ -917,8 +819,8 @@ function PlayAgainButton({
 
   return (
     <Button
-      variant="link"
-      className={cn("h-auto gap-2 p-0", className)}
+      variant="outline"
+      className={cn("gap-2", className)}
       onClick={onPlay}
     >
       <ShortcutKey size="sm">P</ShortcutKey>
@@ -944,7 +846,7 @@ function DiffText({
             key={index}
             className={cn(
               highlight && mode === "answer" && "font-bold text-destructive",
-              highlight && mode === "expected" && "font-bold text-primary"
+              highlight && mode === "expected" && "font-bold text-success"
             )}
           >
             {part.text}

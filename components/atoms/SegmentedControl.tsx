@@ -20,7 +20,7 @@ const segmentedControlVariants = cva(
 )
 
 const segmentedControlOptionVariants = cva(
-  "px-2.5 py-1 font-medium transition-colors",
+  "inline-flex min-h-9 items-center px-3 py-1.5 font-medium transition-colors",
   {
     variants: {
       shape: {

@@ -1,0 +1,112 @@
+---
+description: How to build a gueyU lesson and what each node contains
+alwaysApply: true
+---
+
+# Lesson structure
+
+gueyU is a Mexican Spanish tutor. The path is 42 themes. Assessment lessons are 7, 14, 28, and 42.
+
+When the user changes how a lesson is built, what a section shows, or how a word is explained, update this rule in the same turn so later chats follow the new structure.
+
+## Files
+
+| What | Where |
+| --- | --- |
+| Theme, grammar label, can-do, assessment flag | `lib/tutor/curriculum.ts` |
+| Dialogue, pairs, grammar drills, talk turns | `lib/tutor/packs/module1.ts`, `module2.ts`, `module3.ts` |
+| Overview word blocks | `lib/tutor/overviews.ts` |
+| Types for pairs, talk, overview words | `lib/tutor/lesson-types.ts` |
+| Node order and exercise assembly | `lib/tutor/nodes.ts` |
+| Overview UI | `components/tutor/OverviewLesson.tsx` |
+| Exercise UI | `components/tutor/SessionPlayer.tsx` |
+| Example table | `components/atoms/PhraseTable.tsx` |
+
+Every lesson number needs a curriculum row, a pack `LessonDef`, and a `LESSON_OVERVIEWS` entry.
+
+## Node order
+
+`overview` → `chunks_a` → `chunks_b` → `grammar` → `listening` → `conversation` → `recap`
+
+Do not add a new node kind unless the user asks. If you do, update `NODE_ORDER`, `NODE_LABELS`, `nodes.ts`, this rule, and `components/docs/README.md`.
+
+## Overview
+
+Show the theme and can-do above the word entries, then one separate `Card` per word. Do not put every word inside one shared card. Do not dump a paragraph of “Verse is how you look. Parecer is how you seem.”
+
+Each word card, in this order:
+
+1. A header band: the Spanish word or pattern as a large heading, then the short meaning gloss on the next line. Do not put the word and its definition on the same line unless they are in separate columns or otherwise clearly differentiated by alignment or styling.
+2. An optional `note` under that header: one or two anecdotal explanation sentences when the gloss is not enough. Use this for contrasts, false friends, register, and idioms that are easy to take literally. Keep the note visually quieter than the gloss.
+3. A bordered Spanish / English example table (`PhraseTable`).
+4. A shaded Related forms section. Each related idiom, conjugation, or reflexive form gets its own form, meaning gloss, optional `note`, and examples, separated from the next related form.
+
+A short row of word links above the cards lets the learner jump to an entry.
+
+Skip `note` when the gloss and examples already teach the word. Prefer a concrete scene over a grammar lecture.
+
+```ts
+{
+  word: "parecer",
+  meaning: "How you seem.",
+  note: "Parecer is an impression, and the impression can be wrong. Pareces cansado is a vibe, not a family resemblance.",
+  examples: [
+    { es: "Pareces más joven.", en: "You seem younger." },
+  ],
+  related: [
+    {
+      form: "parece que…",
+      meaning: "It looks like… / it seems that…",
+      note: "Use this for a prediction or a general impression, such as weather or what someone is about to do.",
+      examples: [{ es: "Parece que va a llover.", en: "It looks like it’s going to rain." }],
+    },
+  ],
+}
+```
+
+Assessment overviews review earlier words. Keep the same block shape.
+
+## Pack fields (`LessonDef`)
+
+- `dialogue` / `dialogueEn`: a short scene that uses the theme language. Mexican Spanish, natural, not textbook prose.
+- `gist` / `gistAnswer` / `gistChoices`: listening comprehension of the scene.
+- `detail` / `detailAnswer` / `detailChoices`: one fact from the scene.
+- `pairs`: the chunk phrases. Each pair needs `es`, `en`, and a `rule` the learner can use after a miss.
+- `grammarRule`: one or two sentences naming the core contrast. The overview, not this string, is where words are taught one by one.
+- `grammar`: production drills for the core patterns and the idioms that matter.
+- `talk`: conversation turns. `prompt` is the situation, `accept` is the allowed answers, `rule` is the tip after a miss.
+- `focusNotes`: extra watch-outs used on the grammar note step. Keep them short. Do not repeat the whole overview.
+
+Idioms listed anywhere in the lesson must have a meaning. Never leave a form like `parece mentira que…` unexplained.
+
+## Chunks A and B
+
+Split `pairs` in half. Chunks A opens with a cold listen of the dialogue, then hear → recognize → produce for the first half. Chunks B does the second half, then a later recall of the first pair.
+
+Each pair becomes three exercises: listen (text hidden), recognize the English meaning, produce the Spanish.
+
+## Grammar
+
+Start with one production try, then a note with `grammarRule` and `focusNotes`, then the rest of `grammar` as production. Prefer the pair’s own `rule` over the lesson-wide blurb.
+
+## Listening
+
+Play the same dialogue again, then gist, detail, and dictation of the first pair. The learner answers before opening the text.
+
+## Conversation
+
+Each `talk` turn is a situation the learner answers in Spanish. Missed or partial turns can queue a short corrected phrase into Review.
+
+## Recap
+
+Produce up to the first six pairs again, English prompt to Spanish.
+
+## Voice and register
+
+Write Mexican Spanish. Mark informal slang and tell the learner when a client register is safer. Keep explanations in plain English.
+
+## UI
+
+Reuse `Headline`, `Paragraph`, `Card`, `PhraseTable`, and the other atoms. Do not hand-roll overview tables or raw heading styles.
+
+The tutor base font size is 18px, set on `html` in `app/globals.css`. Keep that scale. Do not shrink overview text back down with smaller type utilities.

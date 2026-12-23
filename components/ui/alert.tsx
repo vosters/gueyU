@@ -9,12 +9,12 @@ const alertVariants = cva(
       variant: {
         default: "bg-card text-foreground",
         success:
-          "border-primary/20 bg-primary/5 text-primary [&>svg]:text-primary",
+          "border-primary/30 bg-primary/5 text-foreground [&>svg]:text-success",
         destructive:
-          "border-destructive/25 bg-destructive/5 text-destructive [&>svg]:text-destructive",
+          "border-destructive/30 bg-destructive/5 text-foreground [&>svg]:text-destructive",
         warning:
-          "border-warning/25 bg-warning/10 text-foreground [&>svg]:text-warning",
-        info: "border-secondary/25 bg-secondary/5 text-secondary [&>svg]:text-secondary",
+          "border-warning/30 bg-warning/10 text-foreground [&>svg]:text-warning",
+        info: "border-secondary/30 bg-secondary/5 text-foreground [&>svg]:text-secondary",
         partial:
           "border-accent/30 bg-accent/10 text-foreground [&>svg]:text-accent",
       },
@@ -42,9 +42,9 @@ const AlertTitle = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLHeadingElement>
 >(({ className, ...props }, ref) => (
-  <h5
+  <p
     ref={ref}
-    className={cn("mb-1 font-semibold leading-none tracking-tight", className)}
+    className={cn("mb-1 font-semibold leading-snug tracking-tight", className)}
     {...props}
   />
 ))

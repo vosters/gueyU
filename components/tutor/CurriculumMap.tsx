@@ -16,9 +16,7 @@ import { Button } from "@/components/ui/button"
 import {
   Headline,
   Muted,
-  Overline,
   Paragraph,
-  Subtle,
 } from "@/components/ui/typography"
 
 const STATUS_LABEL: Record<string, string> = {
@@ -45,9 +43,9 @@ export function CurriculumMap() {
       <Headline level={1} className="mb-0">
         Path
       </Headline>
-      <Paragraph size="small" className="mt-2">
-        Forty-two themes. A theme is accomplished when its check passes, with a
-        date.
+      <Paragraph className="mt-2">
+        Forty-two themes. A theme is accomplished when its check passes.
+        Locked themes open after the current theme moves forward.
       </Paragraph>
 
       {[1, 2, 3].map(function (moduleNumber) {
@@ -57,25 +55,50 @@ export function CurriculumMap() {
         })
         return (
           <section key={moduleId} className="mt-8">
-            <Overline>{MODULE_LABELS[moduleId]}</Overline>
+            <Headline level={2} className="mb-0 text-xl">
+              {MODULE_LABELS[moduleId]}
+            </Headline>
             <div className="mt-3 space-y-3">
               {lessons.map(function (lesson) {
                 const status = displayStatus(state, lesson.number)
                 const score = lessonProductionScore(state, lesson.number)
                 const open = canOpenLesson(state, lesson.number)
                 const when = state.accomplished[lesson.number]
+                if (!open) {
+                  return (
+                    <Card
+                      id={String(lesson.number)}
+                      key={lesson.number}
+                      spacing="none"
+                      className="bg-card/70 p-4 md:p-4"
+                    >
+                      <div className="flex items-baseline justify-between gap-3">
+                        <Headline level={3} className="mb-0 text-base">
+                          {lesson.number + ". " + lesson.theme}
+                        </Headline>
+                        <Muted as="span" className="shrink-0 text-sm">
+                          Locked
+                        </Muted>
+                      </div>
+                      <Muted as="p" className="mt-1 mb-0">
+                        {lesson.grammar}
+                      </Muted>
+                    </Card>
+                  )
+                }
                 return (
                   <Card
                     id={String(lesson.number)}
                     key={lesson.number}
                     spacing="none"
                     title={`${lesson.number}. ${lesson.theme}`}
+                    titleLevel={3}
                     titleRight={STATUS_LABEL[status]}
                     description={lesson.canDo}
                   >
-                    <Subtle as="p" className="mb-3">
+                    <Muted as="p" className="mb-3">
                       {lesson.grammar}
-                    </Subtle>
+                    </Muted>
                     {score !== null ? (
                       <Muted as="p" className="mb-2">
                         Production {Math.round(score * 100)}%
@@ -98,7 +121,7 @@ export function CurriculumMap() {
                             return (
                               <span
                                 key={kind}
-                                className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
+                                className="inline-flex min-h-9 items-center rounded-full border border-border px-3 text-sm text-muted-foreground"
                               >
                                 {NODE_LABELS[kind]}
                               </span>
@@ -109,6 +132,7 @@ export function CurriculumMap() {
                               key={kind}
                               asChild
                               size="sm"
+                              className="min-h-9"
                               variant={done ? "default" : "outline"}
                             >
                               <Link

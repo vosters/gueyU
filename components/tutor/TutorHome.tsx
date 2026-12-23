@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { Check as CheckIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useEffect } from "react"
 import { Shell } from "./Shell"
@@ -29,9 +30,7 @@ import { Button } from "@/components/ui/button"
 import {
   Headline,
   Muted,
-  Overline,
   Paragraph,
-  Subtle,
 } from "@/components/ui/typography"
 
 const STATUS_LABEL: Record<string, string> = {
@@ -94,7 +93,9 @@ export function TutorHome() {
 
   return (
     <Shell>
-      <Subtle>Michael · Mexico City</Subtle>
+      <Muted as="p" className="mb-1">
+        Michael · Mexico City
+      </Muted>
       <Headline level={1} className="mt-1 mb-0">
         Today
       </Headline>
@@ -120,6 +121,7 @@ export function TutorHome() {
         className="mt-6"
         spacing="none"
         title={`${lesson.number}. ${lesson.theme}`}
+        titleLevel={2}
         titleRight={STATUS_LABEL[status]}
         description={lesson.canDo}
       >
@@ -158,7 +160,9 @@ export function TutorHome() {
         ) : null}
       </div>
 
-      <Overline className="mt-8 mb-3">On the path</Overline>
+      <Headline level={2} className="mt-8 mb-3 text-xl">
+        On the path
+      </Headline>
       <div className="space-y-3">
         {previous ? (
           <LinkCard
@@ -191,12 +195,12 @@ function Check({ done, label }: { done: boolean; label: string }) {
       <span
         className={
           done
-            ? "inline-flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground"
-            : "inline-flex h-5 w-5 rounded-full border border-border"
+            ? "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
+            : "inline-flex h-6 w-6 shrink-0 rounded-full border border-muted-foreground/50"
         }
         aria-hidden
       >
-        {done ? "✓" : ""}
+        {done ? <CheckIcon className="h-3.5 w-3.5" strokeWidth={3} /> : null}
       </span>
       <span className={done ? "text-foreground" : "text-muted-foreground"}>
         {label}

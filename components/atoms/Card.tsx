@@ -27,6 +27,7 @@ interface CardProps
   children?: React.ReactNode
   className?: string
   title?: React.ReactNode
+  titleLevel?: 2 | 3 | 4
   titleClassName?: string
   titleRight?: React.ReactNode
   description?: ReactNode
@@ -38,6 +39,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
       className,
       children,
       title,
+      titleLevel = 2,
       titleClassName,
       titleRight,
       description,
@@ -62,7 +64,10 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
           >
             <div className="flex items-center justify-between gap-4">
               {title ? (
-                <TypographyCardTitle className={cn("mb-0", titleClassName)}>
+                <TypographyCardTitle
+                  level={titleLevel}
+                  className={cn("mb-0", titleClassName)}
+                >
                   {title}
                 </TypographyCardTitle>
               ) : (

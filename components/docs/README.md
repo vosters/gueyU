@@ -2,7 +2,7 @@
 
 Patterns follow Matinee’s atoms/ui kit (`Card`, `Headline`, `Paragraph`, `Button`, `Alert`, `BackLink`, `ProgressBar`), with a palette for Mexican Spanish study.
 
-Coursework is the tutor path and phrase bank only. Each theme starts with an **Overview** note (can-do, grammar, idioms/patterns), then chunks → grammar → listening → conversation → recap. Missed conversation turns queue the AI’s short corrected phrase into **Review** (not the whole freestyle prompt). Accelerated Spanish PDFs/extracts stay under **Archive** — browseable, not deleted, not the daily course.
+Coursework is the tutor path and phrase bank only. Each theme starts with an **Overview**: the theme and can-do, a jump row of the lesson words, then one card per word. Each word card has the word and its meaning in a header, an optional explanation sentence, a Spanish/English example table, and a shaded Related forms section. Then chunks → grammar → listening → conversation → recap. Missed conversation turns queue the AI’s short corrected phrase into **Review** (not the whole freestyle prompt). Accelerated Spanish PDFs/extracts stay under **Archive** — browseable, not deleted, not the daily course.
 
 ## Palette
 
@@ -18,7 +18,7 @@ Coursework is the tutor path and phrase bank only. Each theme starts with an **O
 ## Prefer
 
 ```tsx
-import { Card, Alert, BackLink, ProgressBar, StatCard, ShortcutKey } from "@/components/atoms"
+import { Card, Alert, BackLink, ProgressBar, StatCard, ShortcutKey, PhraseTable } from "@/components/atoms"
 import { Button } from "@/components/ui/button"
 import { Headline, Paragraph, Muted } from "@/components/ui/typography"
 ```

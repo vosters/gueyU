@@ -16,7 +16,7 @@ export function StatCard({
   return (
     <Card spacing="none" className={cn("text-center", className)}>
       <Overline className="mb-1">{label}</Overline>
-      <Headline level={3} className="mb-0 text-3xl">
+      <Headline level={3} as="p" className="mb-0 text-3xl tabular-nums">
         {value}
       </Headline>
       {detail ? <Subtle className="mt-1">{detail}</Subtle> : null}
