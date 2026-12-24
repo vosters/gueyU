@@ -1,17 +1,20 @@
-import Link from 'next/link'
+import Link from "next/link"
+import { Shell } from "@/components/tutor/Shell"
+import { Button } from "@/components/ui/button"
+import { Headline, Paragraph } from "@/components/ui/typography"
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex items-center justify-center p-8">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404 - Not Found</h1>
-        <p className="text-gray-600 dark:text-gray-400 mb-8">
-          The page you are looking for does not exist.
-        </p>
-        <Link href="/" className="text-blue-600 hover:underline">
-          ← Back to Home
-        </Link>
-      </div>
-    </main>
+    <Shell>
+      <Headline level={1} className="mb-2">
+        Page not found
+      </Headline>
+      <Paragraph>
+        The page you are looking for does not exist.
+      </Paragraph>
+      <Button asChild>
+        <Link href="/">Back to today</Link>
+      </Button>
+    </Shell>
   )
 }

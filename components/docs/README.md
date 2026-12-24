@@ -2,7 +2,7 @@
 
 Patterns follow Matinee’s atoms/ui kit (`Card`, `Headline`, `Paragraph`, `Button`, `Alert`, `BackLink`, `ProgressBar`), with a palette for Mexican Spanish study.
 
-Coursework is the tutor path and phrase bank only. Each theme starts with an **Overview** note (can-do, grammar, idioms/patterns), then chunks → grammar → listening → conversation → recap. Missed conversation turns queue the AI’s short corrected phrase into **Review** (not the whole freestyle prompt). Accelerated Spanish PDFs/extracts stay under **Archive** — browseable, not deleted, not the daily course.
+Coursework is the tutor path and phrase bank only. Each theme starts with an **Overview**: the theme and can-do, a jump row of the lesson words, then one card per word. Each word card has the word and its meaning in a header, an optional explanation sentence, a Spanish/English example table with at least two examples, and a shaded Related forms section. The concept page shows the same examples and a Related card that links parent, child, and sibling concepts such as parecer, parecerse a, and parece que. Then chunks → grammar → listening → conversation → recap. After a graded listening answer, **See transcript** shows each line’s English under the Spanish. Recap asks for every lesson pair. Conversation gives every overview concept its own situated prompt, asks for at least two original sentences, grades only what the visible prompt asks, and Hint appears only when a hint exists. After a lesson is written or revised, `yarn review-lessons` checks the overview and the rest of the lesson for accuracy. Missed conversation turns queue the AI’s short corrected phrase into **Review** (not the whole freestyle prompt). Accelerated Spanish PDFs/extracts stay under **Archive** — browseable, not deleted, not the daily course.
 
 ## Palette
 
@@ -18,12 +18,16 @@ Coursework is the tutor path and phrase bank only. Each theme starts with an **O
 ## Prefer
 
 ```tsx
-import { Card, Alert, BackLink, ProgressBar, StatCard, ShortcutKey } from "@/components/atoms"
+import { Card, Alert, BackLink, ProgressBar, ProgressRing, StatCard, ShortcutKey, PhraseTable } from "@/components/atoms"
 import { Button } from "@/components/ui/button"
 import { Headline, Paragraph, Muted } from "@/components/ui/typography"
 ```
 
-Use `ShortcutKey` for choice letters (`A`/`B`), replay (`P`), hint (`H`), and back (`←`). Pass `bordered={false}` for a borderless glyph (used by `EnterActionLabel` for `↵` on Continue/Check). Tone options: `default`, `onPrimary`, `onPrimaryTonal` (deep green on the lime button — default for Enter). Session steps show a **Back** control under the primary CTA when prior history exists (`←` also works). `H` is ignored while focus is in the answer field so you can still type Spanish words with *h*. Wire the real key handlers in the screen — the badge is visual only.
+Use `ShortcutKey` for choice letters (`A`/`B`), replay (`P`), hint (`H`), and back (`←`). Pass `bordered={false}` for a borderless glyph (used by `EnterActionLabel` for `↵` on Continue/Check). Tone options: `default`, `onPrimary`, `onPrimaryTonal` (deep green on the lime button — default for Enter). Session steps show a **Back** control under the primary CTA when prior history exists (`←` also works). On a lesson Saved screen, **Next** is the Enter action and opens the next segment; **Back to today** sits below it and uses `←`. After recap, Enter returns to today. `H` is ignored while focus is in the answer field so you can still type Spanish words with *h*. Wire the real key handlers in the screen — the badge is visual only.
+
+For buttons, prefer the shared CVA options over repeated utility classes: `variant="muted"` for quiet actions, `size="xs"` for inline disclosure controls, `size="fullSm"` for the quiet full-width Back action, `size="choice"` for answer choices, and `width="grow" | "full"` for container width. Keep `className` for contextual spacing such as `mt-3`, not for rebuilding a standard button.
+
+`ProgressRing` is the circular form of `ProgressBar`. The end of a session uses it in `SessionCelebration` to show today’s minutes and how much of the lesson is done.
 
 Theme uses `next-themes` like Matinee (`attribute="class"`, `defaultTheme="system"`, `enableSystem`). Toggle with `ThemeToggle` (Light / Dark / System) in the shell footer.
 

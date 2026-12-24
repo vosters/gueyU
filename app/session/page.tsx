@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation"
 import { SessionPlayer } from "@/components/tutor/SessionPlayer"
 import { Shell } from "@/components/tutor/Shell"
 import type { NodeKind } from "@/lib/tutor/types"
+import { isConceptStatus } from "@/lib/tutor/review"
+import { Muted } from "@/components/ui/typography"
 
 const NODES: NodeKind[] = [
   "overview",
@@ -25,8 +27,19 @@ function SessionRoute() {
     NODES.indexOf(requested as NodeKind) === -1
       ? "overview"
       : (requested as NodeKind)
+  const concept = params.get("concept")
+  const requestedStatus = params.get("status")
+  const status = isConceptStatus(requestedStatus) ? requestedStatus : null
 
-  return <SessionPlayer mode={mode} lessonNumber={lessonNumber} nodeKind={nodeKind} />
+  return (
+    <SessionPlayer
+      mode={mode}
+      lessonNumber={lessonNumber}
+      nodeKind={nodeKind}
+      concept={concept}
+      status={status}
+    />
+  )
 }
 
 export default function SessionPage() {
@@ -34,7 +47,7 @@ export default function SessionPage() {
     <Suspense
       fallback={
         <Shell>
-          <p className="text-sm opacity-70">Loading the lesson…</p>
+          <Muted as="p">Loading the lesson…</Muted>
         </Shell>
       }
     >

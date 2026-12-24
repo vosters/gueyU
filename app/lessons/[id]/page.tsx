@@ -47,7 +47,7 @@ export default function LessonPage({ params }: PageProps) {
             title={section.title || `Section ${index + 1}`}
             titleRight={section.type}
           >
-            <Paragraph className="mb-0 whitespace-pre-wrap font-sans">
+            <Paragraph className="mb-0 max-w-[62ch] whitespace-pre-wrap font-sans">
               {section.content}
             </Paragraph>
           </Card>

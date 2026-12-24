@@ -1,21 +1,22 @@
 "use client"
 
+import Link from "next/link"
 import { Shell } from "./Shell"
 import { useTutor } from "./useTutor"
 import { resetState } from "@/lib/tutor/store"
 import {
   accomplishedCount,
-  allBankItems,
   recentMisses,
   streak,
   totalMinutes,
 } from "@/lib/tutor/progress"
-import { Alert, BackLink, Card, StatCard } from "@/components/atoms"
+import { CONCEPTS } from "@/lib/tutor/concepts"
+import { CONCEPT_STATUS_LABEL, CONCEPT_STATUS_ORDER } from "@/lib/tutor/concept-mastery"
+import { Alert, BackLink, Card, LinkCard, StatCard } from "@/components/atoms"
 import { Button } from "@/components/ui/button"
 import {
   Headline,
   Muted,
-  Overline,
   Paragraph,
   Subtle,
 } from "@/components/ui/typography"
@@ -40,8 +41,11 @@ export function ProgressView() {
   }
 
   const hours = Math.round((totalMinutes(state) / 60) * 10) / 10
-  const levels = [1, 2, 3, 4, 5]
   const misses = recentMisses(state, 8)
+  const mastery = state.conceptMastery || {}
+  const met = CONCEPTS.filter(function (concept) {
+    return Boolean(mastery[concept.id])
+  })
 
   return (
     <Shell>
@@ -55,38 +59,60 @@ export function ProgressView() {
         <StatCard label="Done" value={String(accomplishedCount(state))} />
       </div>
       <Paragraph size="small" className="mt-3">
-        Hours and the streak count only sessions saved in this app. Level 5 stays
-        empty until a later review and real conversation both land.
+        Hours and the streak count only sessions saved in this app. Strong stays
+        empty until a concept is produced correctly again after a gap.
       </Paragraph>
 
-      <Overline className="mt-8 mb-3">Skill map</Overline>
-      {levels.map(function (level) {
-        const items = allBankItems(state).filter(function (item) {
-          const mastery = state.mastery[item.id]
-          return mastery && mastery.level === level
-        })
-        if (items.length === 0) return null
-        return (
-          <Card
-            key={level}
-            spacing="default"
-            title={`Level ${level}`}
-            titleRight={`${items.length} items`}
-          >
-            <ul className="space-y-2">
-              {items.map(function (item) {
-                return (
-                  <li key={item.id} className="text-sm text-foreground/85">
-                    {item.spanish}
-                  </li>
-                )
-              })}
-            </ul>
-          </Card>
-        )
-      })}
+      <Headline level={2} className="mt-8 mb-3 text-xl">
+        Mastery library
+      </Headline>
+      {met.length === 0 ? (
+        <Card spacing="none">
+          <Muted as="p" className="mb-0">
+            Concepts you meet in lessons and review will show up here.
+          </Muted>
+        </Card>
+      ) : (
+        <div className="space-y-4">
+          {CONCEPT_STATUS_ORDER.map(function (band) {
+            const concepts = met.filter(function (concept) {
+              return mastery[concept.id].status === band
+            })
+            if (concepts.length === 0) return null
+            return (
+              <Card
+                key={band}
+                spacing="default"
+                title={CONCEPT_STATUS_LABEL[band]}
+                titleLevel={3}
+                titleRight={`${concepts.length} concepts`}
+              >
+                <Button asChild variant="outline" size="sm" className="mb-3">
+                  <Link href={"/session?mode=review&status=" + band}>
+                    Practice {CONCEPT_STATUS_LABEL[band].toLowerCase()}
+                  </Link>
+                </Button>
+                <div className="space-y-2">
+                  {concepts.map(function (concept) {
+                    return (
+                      <LinkCard
+                        key={concept.id}
+                        href={"/concepts/" + concept.id}
+                        title={concept.label}
+                        description={concept.meaning}
+                      />
+                    )
+                  })}
+                </div>
+              </Card>
+            )
+          })}
+        </div>
+      )}
 
-      <Overline className="mt-4 mb-3">Recent misses</Overline>
+      <Headline level={2} className="mt-8 mb-3 text-xl">
+        Recent misses
+      </Headline>
       {misses.length === 0 ? (
         <Card spacing="none">
           <Muted as="p" className="mb-0">
@@ -113,7 +139,9 @@ export function ProgressView() {
         </div>
       )}
 
-      <Overline className="mt-8 mb-3">Baseline · 27 Nov 2026</Overline>
+      <Headline level={2} className="mt-8 mb-3 text-xl">
+        Baseline · 27 Nov 2026
+      </Headline>
       <Card
         spacing="none"
         description="Informal assessment from before this app. It is not a live score."
@@ -131,16 +159,23 @@ export function ProgressView() {
       </Card>
 
       <Button
-        variant="ghost"
-        className="mt-10 w-full text-muted-foreground"
-        onClick={function () {
-          update(resetState())
-        }}
+        variant="muted"
+        width="full"
+        className="mt-10"
+          onClick={function () {
+            if (
+              window.confirm(
+                "Reset all lesson progress and review history on this device and in the local progress file?"
+              )
+            ) {
+              update(resetState())
+            }
+          }}
       >
         Reset progress on this device
       </Button>
       <Subtle as="p" className="mt-2 text-center">
-        This only clears localStorage for this browser.
+        This clears progress in this browser and in data/progress.json.
       </Subtle>
     </Shell>
   )

@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "extract-pdfs": "tsx scripts/extract-pdfs.ts"
+    "extract-pdfs": "tsx scripts/extract-pdfs.ts",
+    "write-listening": "tsx scripts/write-listening-scenes.ts",
+    "write-talk": "tsx scripts/write-talk-prompts.ts",
+    "review-lessons": "tsx scripts/review-lessons.ts"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.3",

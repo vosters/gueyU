@@ -1,5 +1,13 @@
 import { BANK } from "./bank"
-import { getLessonMeta, LESSONS, NODE_ORDER } from "./curriculum"
+import { buildLessonNodes } from "./nodes"
+import {
+  introduceConcepts,
+  introduceCompletedLessons,
+  lessonConceptIds,
+  recordConceptEvidence,
+  seedConceptMastery,
+} from "./concept-mastery"
+import { getLessonMeta, LAST_LESSON, LESSONS, NODE_ORDER } from "./curriculum"
 import type {
   AttemptRecord,
   BankItem,
@@ -37,12 +45,14 @@ export function seedMastery(now = new Date()): Record<string, MasteryState> {
 }
 
 export function initialState(now = new Date()): TutorState {
+  const mastery = seedMastery(now)
   return {
-    version: 5,
+    version: 6,
     completedNodes: [],
     attempts: [],
     sessions: [],
-    mastery: seedMastery(now),
+    mastery,
+    conceptMastery: seedConceptMastery(mastery, [], now),
     extraBank: [],
     accomplished: {},
     weakRecaps: {},
@@ -106,6 +116,7 @@ export function captureTalkCorrection(
     spanish: string
     english: string
     rule?: string
+    conceptIds?: string[]
   },
   now = new Date()
 ): { state: TutorState; captured: boolean; item?: BankItem } {
@@ -141,6 +152,7 @@ export function captureTalkCorrection(
     spanish,
     level: 2,
     rule: input.rule,
+    conceptIds: input.conceptIds || [],
   }
   const mastery = { ...state.mastery }
   mastery[item.id] = {
@@ -164,7 +176,8 @@ export function maybeCaptureTalkGrade(
   state: TutorState,
   result: Grade,
   fallbackRule?: string,
-  now = new Date()
+  now = new Date(),
+  conceptIds?: string[]
 ): { state: TutorState; grade: Grade; bankId?: string } {
   if (result.verdict !== "partial" && result.verdict !== "incorrect") {
     return { state, grade: result }
@@ -180,6 +193,7 @@ export function maybeCaptureTalkGrade(
       spanish,
       english,
       rule: fallbackRule || result.tip,
+      conceptIds,
     },
     now
   )
@@ -243,33 +257,23 @@ export function isNodeComplete(state: TutorState, lessonNumber: number, kind: No
 }
 
 export function lessonIsComplete(state: TutorState, lessonNumber: number): boolean {
-  if (state.accomplished[lessonNumber]) return true
-  for (let i = 0; i < NODE_ORDER.length; i++) {
-    if (!isNodeComplete(state, lessonNumber, NODE_ORDER[i])) return false
-  }
-  return true
+  return Boolean(state.accomplished[lessonNumber])
 }
 
 /** Earliest lesson that still has unfinished nodes (or isn’t marked accomplished). */
 export function currentLessonNumber(state: TutorState): number {
-  for (let number = 1; number <= 42; number++) {
+  for (let number = 1; number <= LAST_LESSON; number++) {
     if (!lessonIsComplete(state, number)) return number
   }
-  return 42
+  return LAST_LESSON
 }
 
-export function canOpenLesson(state: TutorState, lessonNumber: number): boolean {
-  return lessonNumber <= state.unlockedThrough
+export function canOpenLesson(_state: TutorState, lessonNumber: number): boolean {
+  return lessonNumber >= 1 && lessonNumber <= LAST_LESSON
 }
 
 export function canOpenNode(state: TutorState, lessonNumber: number, kind: NodeKind): boolean {
-  if (!canOpenLesson(state, lessonNumber)) return false
-  const index = NODE_ORDER.indexOf(kind)
-  if (index <= 0) return true
-  for (let i = 0; i < index; i++) {
-    if (!isNodeComplete(state, lessonNumber, NODE_ORDER[i])) return false
-  }
-  return true
+  return canOpenLesson(state, lessonNumber) && NODE_ORDER.indexOf(kind) !== -1
 }
 
 export function nextLessonNode(state: TutorState): { lessonNumber: number; kind: NodeKind } | null {
@@ -280,7 +284,11 @@ export function nextLessonNode(state: TutorState): { lessonNumber: number; kind:
       return { lessonNumber, kind }
     }
   }
-  return null
+  // Every node can be recorded as visited even when the recap score did not
+  // accomplish the lesson. Send the learner back through recap until it passes.
+  return lessonIsComplete(state, lessonNumber)
+    ? null
+    : { lessonNumber, kind: "recap" }
 }
 
 export function lessonProductionScore(state: TutorState, lessonNumber: number): number | null {
@@ -321,7 +329,7 @@ export function checklistComplete(state: TutorState, lessonNumber: number): bool
 }
 
 export function displayStatus(state: TutorState, lessonNumber: number): LessonStatus {
-  if (state.accomplished[lessonNumber] || lessonIsComplete(state, lessonNumber)) {
+  if (lessonIsComplete(state, lessonNumber)) {
     return "accomplished"
   }
   const started = state.completedNodes.some(function (id) {
@@ -332,7 +340,7 @@ export function displayStatus(state: TutorState, lessonNumber: number): LessonSt
 }
 
 function nextUnlockTarget(fromLesson: number): number {
-  return Math.min(42, fromLesson + 1)
+  return Math.min(LAST_LESSON, fromLesson + 1)
 }
 
 export function completeNode(state: TutorState, id: string, minutes: number, now = new Date()): TutorState {
@@ -368,12 +376,19 @@ export function completeNode(state: TutorState, id: string, minutes: number, now
     }
   }
 
+  const conceptMastery = introduceConcepts(
+    state.conceptMastery || {},
+    lessonConceptIds(lessonNumber),
+    now
+  )
+
   return {
     ...state,
     completedNodes: completed,
     accomplished,
     weakRecaps,
     unlockedThrough,
+    conceptMastery,
     sessions: state.sessions.concat([session]),
   }
 }
@@ -383,11 +398,62 @@ export function recordAttempt(state: TutorState, attempt: AttemptRecord, now = n
   if (attempt.bankId && mastery[attempt.bankId] && attempt.verdict !== "unanswered") {
     mastery[attempt.bankId] = scheduleMastery(mastery[attempt.bankId], attempt.verdict, now)
   }
+  const conceptMastery = recordConceptEvidence(state.conceptMastery || {}, attempt, now)
   return {
     ...state,
     attempts: state.attempts.concat([attempt]),
     mastery,
+    conceptMastery,
   }
+}
+
+/** Seed concept mastery from saved phrase mastery and completed lessons. */
+export function migrateConceptMastery(state: TutorState, now = new Date()): TutorState {
+  let conceptMastery = seedConceptMastery(state.mastery || {}, state.extraBank || [], now)
+  conceptMastery = introduceCompletedLessons(conceptMastery, state.completedNodes || [], now)
+  const lookup = attemptConceptLookup(state)
+  const attempts = (state.attempts || []).map(function (attempt) {
+    if (attempt.conceptIds && attempt.conceptIds.length > 0) return attempt
+    const conceptIds = lookup[attempt.exerciseId] || (attempt.bankId ? lookup["bank:" + attempt.bankId] : undefined) || []
+    return { ...attempt, conceptIds, exerciseKind: attempt.exerciseKind || inferKind(attempt.exerciseId, attempt.nodeKind) }
+  })
+  for (let i = 0; i < attempts.length; i++) {
+    const attempt = attempts[i]
+    if (!attempt.conceptIds || attempt.conceptIds.length === 0) continue
+    conceptMastery = recordConceptEvidence(conceptMastery, attempt, new Date(attempt.at || now))
+  }
+  return { ...state, version: 6, conceptMastery, attempts }
+}
+
+function inferKind(exerciseId: string, nodeKind: AttemptRecord["nodeKind"]): AttemptRecord["exerciseKind"] {
+  if (nodeKind === "review") return "produce"
+  if (exerciseId.indexOf("-hear-") !== -1 || exerciseId.indexOf("-open") !== -1 || exerciseId.indexOf("listen") !== -1) return "listen"
+  if (exerciseId.indexOf("-rec-") !== -1) return "recognize"
+  if (exerciseId.indexOf("-gist") !== -1 || exerciseId.indexOf("-detail") !== -1) return "choice"
+  if (exerciseId.indexOf("-dict") !== -1) return "dictation"
+  if (exerciseId.indexOf("-talk-") !== -1) return "talk"
+  if (exerciseId.indexOf("-overview") !== -1 || exerciseId.indexOf("-g-rule") !== -1) return "note"
+  return "produce"
+}
+
+function attemptConceptLookup(state: TutorState): Record<string, string[]> {
+  const lookup: Record<string, string[]> = {}
+  const bank = allBankItems(state)
+  for (let i = 0; i < bank.length; i++) {
+    const ids = bank[i].conceptIds || []
+    lookup["bank:" + bank[i].id] = ids
+    lookup["review-" + bank[i].id] = ids
+  }
+  for (let n = 1; n <= LAST_LESSON; n++) {
+    const nodes = buildLessonNodes(n)
+    for (let i = 0; i < nodes.length; i++) {
+      const exercises = nodes[i].exercises
+      for (let j = 0; j < exercises.length; j++) {
+        lookup[exercises[j].id] = exercises[j].conceptIds || []
+      }
+    }
+  }
+  return lookup
 }
 
 export function minutesOnDay(state: TutorState, day: string): number {

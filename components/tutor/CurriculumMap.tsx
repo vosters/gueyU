@@ -5,8 +5,6 @@ import { Shell } from "./Shell"
 import { useTutor } from "./useTutor"
 import { LESSONS, MODULE_LABELS, NODE_LABELS, NODE_ORDER } from "@/lib/tutor/curriculum"
 import {
-  canOpenLesson,
-  canOpenNode,
   displayStatus,
   isNodeComplete,
   lessonProductionScore,
@@ -16,9 +14,7 @@ import { Button } from "@/components/ui/button"
 import {
   Headline,
   Muted,
-  Overline,
   Paragraph,
-  Subtle,
 } from "@/components/ui/typography"
 
 const STATUS_LABEL: Record<string, string> = {
@@ -45,24 +41,25 @@ export function CurriculumMap() {
       <Headline level={1} className="mb-0">
         Path
       </Headline>
-      <Paragraph size="small" className="mt-2">
-        Forty-two themes. A theme is accomplished when its check passes, with a
-        date.
+      <Paragraph className="mt-2">
+        {LESSONS.length} themes. A theme is accomplished when its check passes.
+        You can open any theme.
       </Paragraph>
 
-      {[1, 2, 3].map(function (moduleNumber) {
-        const moduleId = moduleNumber as 1 | 2 | 3
+      {[1, 2, 3, 4, 5].map(function (moduleNumber) {
+        const moduleId = moduleNumber as 1 | 2 | 3 | 4 | 5
         const lessons = LESSONS.filter(function (lesson) {
           return lesson.module === moduleId
         })
         return (
           <section key={moduleId} className="mt-8">
-            <Overline>{MODULE_LABELS[moduleId]}</Overline>
+            <Headline level={2} className="mb-0 text-xl">
+              {MODULE_LABELS[moduleId]}
+            </Headline>
             <div className="mt-3 space-y-3">
               {lessons.map(function (lesson) {
                 const status = displayStatus(state, lesson.number)
                 const score = lessonProductionScore(state, lesson.number)
-                const open = canOpenLesson(state, lesson.number)
                 const when = state.accomplished[lesson.number]
                 return (
                   <Card
@@ -70,12 +67,13 @@ export function CurriculumMap() {
                     key={lesson.number}
                     spacing="none"
                     title={`${lesson.number}. ${lesson.theme}`}
+                    titleLevel={3}
                     titleRight={STATUS_LABEL[status]}
                     description={lesson.canDo}
                   >
-                    <Subtle as="p" className="mb-3">
+                    <Muted as="p" className="mb-3">
                       {lesson.grammar}
-                    </Subtle>
+                    </Muted>
                     {score !== null ? (
                       <Muted as="p" className="mb-2">
                         Production {Math.round(score * 100)}%
@@ -89,47 +87,30 @@ export function CurriculumMap() {
                         })}
                       </Muted>
                     ) : null}
-                    {open ? (
-                      <div className="flex flex-wrap gap-2">
-                        {NODE_ORDER.map(function (kind) {
-                          const done = isNodeComplete(state, lesson.number, kind)
-                          const allowed = canOpenNode(state, lesson.number, kind)
-                          if (!allowed && !done) {
-                            return (
-                              <span
-                                key={kind}
-                                className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
-                              >
-                                {NODE_LABELS[kind]}
-                              </span>
-                            )
-                          }
-                          return (
-                            <Button
-                              key={kind}
-                              asChild
-                              size="sm"
-                              variant={done ? "default" : "outline"}
+                    <div className="flex flex-wrap gap-2">
+                      {NODE_ORDER.map(function (kind) {
+                        const done = isNodeComplete(state, lesson.number, kind)
+                        return (
+                          <Button
+                            key={kind}
+                            asChild
+                            size="sm"
+                            variant={done ? "default" : "outline"}
+                          >
+                            <Link
+                              href={
+                                "/session?lesson=" +
+                                lesson.number +
+                                "&node=" +
+                                kind
+                              }
                             >
-                              <Link
-                                href={
-                                  "/session?lesson=" +
-                                  lesson.number +
-                                  "&node=" +
-                                  kind
-                                }
-                              >
-                                {NODE_LABELS[kind]}
-                              </Link>
-                            </Button>
-                          )
-                        })}
-                      </div>
-                    ) : (
-                      <Muted as="p" className="mb-0 text-xs">
-                        Locked until the current theme moves forward.
-                      </Muted>
-                    )}
+                              {NODE_LABELS[kind]}
+                            </Link>
+                          </Button>
+                        )
+                      })}
+                    </div>
                   </Card>
                 )
               })}

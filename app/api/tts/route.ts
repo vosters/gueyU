@@ -4,6 +4,23 @@ import { NextResponse } from "next/server"
 const MEXICAN_INSTRUCTIONS =
   "Speak clear Mexican Spanish (Mexico / es-MX). Natural conversational pronunciation. Moderate pace for a language learner. Do not use a Spain or Castilian accent."
 
+const NATURAL_INSTRUCTIONS =
+  "Speak Mexican Spanish (Mexico / es-MX) at a natural conversational pace, the way people talk in Mexico City. Use connected speech. Do not slow down for a learner. Do not use a Spain or Castilian accent."
+
+const VOICES = [
+  "alloy",
+  "ash",
+  "ballad",
+  "coral",
+  "echo",
+  "fable",
+  "nova",
+  "onyx",
+  "sage",
+  "shimmer",
+  "verse",
+]
+
 const MAX_CHARS = 4096
 
 export async function POST(request: Request) {
@@ -15,7 +32,7 @@ export async function POST(request: Request) {
     )
   }
 
-  let body: { text?: unknown }
+  let body: { text?: unknown; voice?: unknown; pace?: unknown }
   try {
     body = await request.json()
   } catch {
@@ -34,7 +51,13 @@ export async function POST(request: Request) {
   }
 
   const model = process.env.OPENAI_TTS_MODEL || "gpt-4o-mini-tts"
-  const voice = process.env.OPENAI_TTS_VOICE || "coral"
+  const requestedVoice =
+    typeof body.voice === "string" && VOICES.indexOf(body.voice) !== -1
+      ? body.voice
+      : ""
+  const voice = requestedVoice || process.env.OPENAI_TTS_VOICE || "coral"
+  const instructions =
+    body.pace === "natural" ? NATURAL_INSTRUCTIONS : MEXICAN_INSTRUCTIONS
   const openai = new OpenAI({ apiKey })
 
   try {
@@ -44,7 +67,7 @@ export async function POST(request: Request) {
       voice,
       input: text,
       response_format: "mp3",
-      ...(supportsInstructions ? { instructions: MEXICAN_INSTRUCTIONS } : {}),
+      ...(supportsInstructions ? { instructions } : {}),
     })
 
     const buffer = Buffer.from(await speech.arrayBuffer())

@@ -1,16 +1,19 @@
 "use client"
 
 import Link from "next/link"
+import { Check as CheckIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useEffect } from "react"
 import { Shell } from "./Shell"
+import { isInteractiveTarget } from "./keyboard"
 import { useTutor } from "./useTutor"
-import { getLessonMeta, NODE_LABELS } from "@/lib/tutor/curriculum"
+import { getLessonMeta, LAST_LESSON, NODE_LABELS } from "@/lib/tutor/curriculum"
+import { reviewConceptCount } from "@/lib/tutor/review"
+import { TodaysMastery } from "./TodaysMastery"
 import {
   accomplishedCount,
   currentLessonNumber,
   displayStatus,
-  dueBankItems,
   lessonChecklist,
   lessonProductionScore,
   mexicoCityDay,
@@ -29,9 +32,7 @@ import { Button } from "@/components/ui/button"
 import {
   Headline,
   Muted,
-  Overline,
   Paragraph,
-  Subtle,
 } from "@/components/ui/typography"
 
 const STATUS_LABEL: Record<string, string> = {
@@ -57,12 +58,7 @@ export function TutorHome() {
       function onKeyDown(event: KeyboardEvent) {
         if (event.key !== "Enter" || event.repeat) return
         if (event.metaKey || event.ctrlKey || event.altKey) return
-        const target = event.target as HTMLElement | null
-        if (target) {
-          const tag = target.tagName
-          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return
-          if (target.isContentEditable) return
-        }
+        if (isInteractiveTarget(event.target)) return
         event.preventDefault()
         router.push(href)
       }
@@ -84,22 +80,24 @@ export function TutorHome() {
 
   const today = mexicoCityDay(new Date())
   const minutes = minutesOnDay(state, today)
-  const due = dueBankItems(state).length
+  const due = reviewConceptCount(state)
   const lesson = getLessonMeta(currentLessonNumber(state))
   const status = displayStatus(state, lesson.number)
   const checks = lessonChecklist(state, lesson.number)
   const score = lessonProductionScore(state, lesson.number)
   const previous = lesson.number > 1 ? getLessonMeta(lesson.number - 1) : null
-  const following = lesson.number < 42 ? getLessonMeta(lesson.number + 1) : null
+  const following = lesson.number < LAST_LESSON ? getLessonMeta(lesson.number + 1) : null
 
   return (
     <Shell>
-      <Subtle>Michael · Mexico City</Subtle>
+      <Muted as="p" className="mb-1">
+        Michael · Mexico City
+      </Muted>
       <Headline level={1} className="mt-1 mb-0">
         Today
       </Headline>
       <Paragraph size="small" className="mt-2 mb-0">
-        Informal level: A2+ approaching B1. Listening is the weak skill.{" "}
+        Listening is the weak skill.{" "}
         {accomplishedCount(state)} themes accomplished in the app.
       </Paragraph>
 
@@ -120,6 +118,7 @@ export function TutorHome() {
         className="mt-6"
         spacing="none"
         title={`${lesson.number}. ${lesson.theme}`}
+        titleLevel={2}
         titleRight={STATUS_LABEL[status]}
         description={lesson.canDo}
       >
@@ -158,7 +157,11 @@ export function TutorHome() {
         ) : null}
       </div>
 
-      <Overline className="mt-8 mb-3">On the path</Overline>
+      <TodaysMastery state={state} />
+
+      <Headline level={2} className="mt-8 mb-3 text-xl">
+        On the path
+      </Headline>
       <div className="space-y-3">
         {previous ? (
           <LinkCard
@@ -191,12 +194,12 @@ function Check({ done, label }: { done: boolean; label: string }) {
       <span
         className={
           done
-            ? "inline-flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground"
-            : "inline-flex h-5 w-5 rounded-full border border-border"
+            ? "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
+            : "inline-flex h-6 w-6 shrink-0 rounded-full border border-muted-foreground/50"
         }
         aria-hidden
       >
-        {done ? "✓" : ""}
+        {done ? <CheckIcon className="h-3.5 w-3.5" strokeWidth={3} /> : null}
       </span>
       <span className={done ? "text-foreground" : "text-muted-foreground"}>
         {label}

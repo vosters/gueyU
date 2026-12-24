@@ -17,7 +17,7 @@ const typographyVariants = cva("", {
       paragraphXs: "font-sans text-xs leading-fine mb-3 text-foreground/80",
       lead: "font-sans text-lg leading-8 text-foreground/70",
       muted: "font-sans text-sm leading-6 text-muted-foreground",
-      subtle: "font-sans text-xs leading-fine text-muted-foreground/80",
+      subtle: "font-sans text-sm leading-6 text-muted-foreground",
       overline:
         "font-sans text-xs font-medium uppercase tracking-wide text-muted-foreground leading-fine",
       cardTitle: "font-heading text-xl font-semibold text-foreground",
@@ -124,7 +124,7 @@ export function Overline({ children, className, as = "p" }: BaseProps) {
 export function CardTitle({
   children,
   className,
-  as = "h3",
+  as,
   level = 3,
 }: BaseProps & { level?: 1 | 2 | 3 | 4 | 5 | 6 }) {
   const Element = as || (`h${level}` as ElementType)

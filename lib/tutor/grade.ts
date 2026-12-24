@@ -2,7 +2,7 @@ import type { Grade } from "./types"
 
 /** Subject pronouns Spanish often drops when the verb already marks person. */
 const LEADING_SUBJECT =
-  /^(yo|tú|tu|usted|él|el|ella|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes)\s+/i
+  /^(yo|tú|usted|él|ella|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes)\s+/i
 
 function stripPunctuation(value: string): string {
   return value
@@ -22,13 +22,14 @@ function stripLeadingSubject(value: string): string {
   return value.replace(LEADING_SUBJECT, "").trim()
 }
 
-function hasLeadingSubject(value: string): boolean {
-  return LEADING_SUBJECT.test(value)
+function leadingSubject(value: string): string | null {
+  const match = value.match(LEADING_SUBJECT)
+  return match ? match[1].toLowerCase() : null
 }
 
 /**
- * Allow omitting (or adding) an optional leading subject, but not swapping
- * one subject for another (él… vs ella…).
+ * Allow omitting an authored leading subject. Do not remove a subject supplied
+ * only by the learner: without parsing the verb, we cannot know that it agrees.
  */
 function flexibleForms(normalized: string): string[] {
   const forms = [normalized]
@@ -40,24 +41,36 @@ function flexibleForms(normalized: string): string[] {
 function sameMeaning(typed: string, candidate: string): boolean {
   if (typed === candidate) return true
 
-  const typedHasSubject = hasLeadingSubject(typed)
-  const candHasSubject = hasLeadingSubject(candidate)
+  const typedSubject = leadingSubject(typed)
+  const candSubject = leadingSubject(candidate)
 
-  // Different explicit subjects → not the same (él vs ella).
-  if (typedHasSubject && candHasSubject && typed !== candidate) {
-    const typedSubject = typed.match(LEADING_SUBJECT)
-    const candSubject = candidate.match(LEADING_SUBJECT)
-    if (
-      typedSubject &&
-      candSubject &&
-      typedSubject[1].toLowerCase() !== candSubject[1].toLowerCase()
-    ) {
-      return false
-    }
-  }
+  if (typedSubject && !candSubject) return false
+  if (typedSubject && candSubject && typedSubject !== candSubject) return false
 
   const typedForms = flexibleForms(typed)
   const candForms = flexibleForms(candidate)
+  for (let i = 0; i < typedForms.length; i++) {
+    for (let j = 0; j < candForms.length; j++) {
+      if (typedForms[i] === candForms[j]) return true
+    }
+  }
+  return false
+}
+
+function sameMeaningIgnoringAccents(typed: string, candidate: string): boolean {
+  const typedSubject = leadingSubject(typed)
+  const candSubject = leadingSubject(candidate)
+  if (typedSubject && !candSubject) return false
+  if (
+    typedSubject &&
+    candSubject &&
+    stripAccents(typedSubject) !== stripAccents(candSubject)
+  ) {
+    return false
+  }
+
+  const typedForms = flexibleForms(typed).map(stripAccents)
+  const candForms = flexibleForms(candidate).map(stripAccents)
   for (let i = 0; i < typedForms.length; i++) {
     for (let j = 0; j < candForms.length; j++) {
       if (typedForms[i] === candForms[j]) return true
@@ -89,6 +102,19 @@ function coreForDistance(value: string): string {
   return stripAccents(stripLeadingSubject(value))
 }
 
+function answerDistance(typed: string, candidate: string): number {
+  const typedLoose = stripAccents(typed)
+  const candidateLoose = stripAccents(candidate)
+  const raw = levenshtein(typedLoose, candidateLoose)
+  const typedSubject = leadingSubject(typed)
+  const candidateSubject = leadingSubject(candidate)
+  if (typedSubject && !candidateSubject) return raw
+  return Math.min(
+    raw,
+    levenshtein(coreForDistance(typed), coreForDistance(candidate))
+  )
+}
+
 export function gradeAnswer(input: string, accept: string[]): Grade {
   const expected = accept[0] || ""
   if (!input.trim()) {
@@ -109,15 +135,12 @@ export function gradeAnswer(input: string, accept: string[]): Grade {
     if (sameMeaning(typed, cand)) {
       return { verdict: "correct", score: 1, expected: candidate }
     }
-    if (sameMeaning(typedLoose, candLoose)) {
+    if (sameMeaningIgnoringAccents(typed, cand)) {
       accentOnly = true
       closest = candidate
     }
 
-    const distance = Math.min(
-      levenshtein(typedLoose, candLoose),
-      levenshtein(coreForDistance(typed), coreForDistance(cand))
-    )
+    const distance = answerDistance(typed, cand)
     if (distance < closestDistance) {
       closestDistance = distance
       if (!accentOnly) closest = candidate

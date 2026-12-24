@@ -82,6 +82,28 @@ export function playFeedbackSound(kind: FeedbackSound) {
   start()
 }
 
+/** A short rising fanfare for finishing a session. */
+export function playCelebrationSound() {
+  const ctx = getContext()
+  if (!ctx) return
+
+  const start = function () {
+    const now = ctx.currentTime
+    tone(ctx, 523.25, now, 0.16, { gain: 0.07, type: "triangle" })
+    tone(ctx, 659.25, now + 0.1, 0.16, { gain: 0.07, type: "triangle" })
+    tone(ctx, 783.99, now + 0.2, 0.18, { gain: 0.07, type: "triangle" })
+    tone(ctx, 1046.5, now + 0.32, 0.42, { gain: 0.08, type: "sine" })
+    tone(ctx, 1318.51, now + 0.42, 0.5, { gain: 0.04, type: "sine" })
+    tone(ctx, 1567.98, now + 0.52, 0.55, { gain: 0.03, type: "sine" })
+  }
+
+  if (ctx.state === "suspended") {
+    void ctx.resume().then(start)
+    return
+  }
+  start()
+}
+
 export function playGradeSound(verdict: string) {
   if (verdict === "correct") playFeedbackSound("correct")
   else if (verdict === "partial") playFeedbackSound("partial")

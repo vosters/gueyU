@@ -25,7 +25,7 @@ export type ExerciseKind =
 
 export interface LessonMeta {
   number: number
-  module: 1 | 2 | 3
+  module: 1 | 2 | 3 | 4 | 5
   theme: string
   grammar: string
   canDo: string
@@ -38,8 +38,8 @@ export interface OverviewContent {
   canDo: string
   grammarFocus: string
   grammarRule: string
-  watchFor?: string[]
-  patterns?: string[]
+  focusNotes?: string[]
+  words?: import("./lesson-types").OverviewWord[]
 }
 
 export interface Exercise {
@@ -53,8 +53,25 @@ export interface Exercise {
   rule?: string
   speak?: string
   bankId?: string
+  conceptIds?: string[]
+  /** Concept this review item was chosen to practice. */
+  conceptId?: string
   /** Structured lesson opener (rendered with proper headings). */
   overview?: OverviewContent
+  /** Two-voice listening scene for the listening node. */
+  listening?: ListeningExercise
+}
+
+export interface ListeningExercise {
+  scene: import("./lesson-types").ListeningScene
+  /** Short label for this step, such as "Gist" or "Catch the form". */
+  label: string
+  /** Play the whole scene, or only the line named by `line`. */
+  scope: "scene" | "line"
+  line?: number
+  autoplay: boolean
+  /** `after` hides the transcript until the answer is checked. `open` shows it. */
+  transcript: "after" | "open"
 }
 
 export interface LessonNode {
@@ -75,6 +92,8 @@ export interface Grade {
   english?: string
   /** Learner-facing explanation (especially for open talk turns). */
   tip?: string
+  /** Specific language mistakes in the learner's own sentence. */
+  mistakes?: string[]
   /** local = phrase match; ai = open conversation grading */
   source?: "local" | "ai"
   /** Set after a talk miss/partial is saved into the review bank. */
@@ -87,6 +106,27 @@ export interface BankItem {
   spanish: string
   level: 1 | 2 | 3 | 4 | 5
   rule?: string
+  conceptIds?: string[]
+}
+
+export type ConceptStatus = "new" | "weak" | "developing" | "practiced" | "strong"
+
+export interface ConceptMastery {
+  status: ConceptStatus
+  score: number
+  intervalIndex: number
+  nextReviewAt: string
+  lastSeenAt?: string
+  attempts: number
+  lapses: number
+  /** Distinct Mexico City days with a correct production answer. */
+  productionDays?: string[]
+  /** Correct production answers after a delay. */
+  delayedSuccesses?: number
+  /** Spanish of the last practice item used for this concept. */
+  lastExample?: string
+  /** True when the starting estimate came from the old phrase bank. */
+  seeded?: boolean
 }
 
 export interface MasteryState {
@@ -107,6 +147,9 @@ export interface AttemptRecord {
   verdict: Verdict
   score: number
   bankId?: string
+  conceptIds?: string[]
+  exerciseKind?: ExerciseKind
+  hinted?: boolean
   countsTowardScore?: boolean
 }
 
@@ -118,11 +161,12 @@ export interface StudySession {
 }
 
 export interface TutorState {
-  version: 5
+  version: 6
   completedNodes: string[]
   attempts: AttemptRecord[]
   sessions: StudySession[]
   mastery: Record<string, MasteryState>
+  conceptMastery: Record<string, ConceptMastery>
   /** Phrases captured from conversation corrections (merged into review). */
   extraBank: BankItem[]
   accomplished: Record<number, string>

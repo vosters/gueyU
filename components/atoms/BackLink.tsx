@@ -14,7 +14,7 @@ export function BackLink({ href, children, className }: BackLinkProps) {
     <div className={cn("mb-4", className)}>
       <Link
         href={href}
-        className="inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
+        className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="mr-2 h-4 w-4" aria-hidden />
         {children}
