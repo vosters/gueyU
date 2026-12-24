@@ -1,5 +1,5 @@
 import { BANK } from "./bank"
-import { CONCEPTS, getConcept } from "./concepts"
+import { CONCEPTS, childConcepts, getConcept } from "./concepts"
 import { LESSON_OVERVIEWS } from "./overviews"
 import { LESSON_DEFS } from "./lesson-data"
 import type {
@@ -294,6 +294,34 @@ export function recordConceptEvidence(
     const id = ids[i]
     if (!getConcept(id)) continue
     next[id] = applyConceptEvidence(next[id], attempt, now)
+  }
+  return capVerbParents(next)
+}
+
+const TENSE_JOB = /-(infinitive|preterite|imperfect|future|conditional|gerund|participle|subjunctive|imperfect-subjunctive|commands|negative-command)$/
+
+function tenseChildren(id: string) {
+  return childConcepts(id).filter(function (child) {
+    return TENSE_JOB.test(child.id) || child.id === "haya"
+  })
+}
+
+function capVerbParents(mastery: Record<string, ConceptMastery>): Record<string, ConceptMastery> {
+  const next = { ...mastery }
+  const ids = Object.keys(next)
+  for (let i = 0; i < ids.length; i++) {
+    const id = ids[i]
+    const parent = next[id]
+    if (!parent || parent.status !== "strong") continue
+    const children = tenseChildren(id)
+    if (children.length === 0) continue
+    for (let j = 0; j < children.length; j++) {
+      const child = next[children[j].id]
+      if (!child || (child.status !== "practiced" && child.status !== "strong")) {
+        next[id] = { ...parent, status: "practiced" }
+        break
+      }
+    }
   }
   return next
 }

@@ -6,6 +6,7 @@ import { LESSON_DEFS } from "../lib/tutor/lesson-data"
 import { LESSON_OVERVIEWS } from "../lib/tutor/overviews"
 import { LISTENING_SCENES } from "../lib/tutor/listening"
 import { getConcept } from "../lib/tutor/concepts"
+import { loadProjectEnv, lessonModel } from "../lib/tutor/openai-lesson"
 import type { OverviewWord } from "../lib/tutor/lesson-types"
 
 const ROOT = path.resolve(__dirname, "..")
@@ -37,26 +38,6 @@ const REVIEW_SCHEMA = {
     },
   },
 } as const
-
-function loadEnvFile(filePath: string) {
-  if (!fs.existsSync(filePath)) return
-  const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/)
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim()
-    if (!line || line.startsWith("#")) continue
-    const eq = line.indexOf("=")
-    if (eq < 1) continue
-    const key = line.slice(0, eq).trim()
-    let value = line.slice(eq + 1).trim()
-    if (
-      (value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))
-    ) {
-      value = value.slice(1, -1)
-    }
-    if (!process.env[key]) process.env[key] = value
-  }
-}
 
 function argValue(name: string): string | undefined {
   const index = process.argv.indexOf(name)
@@ -123,8 +104,7 @@ async function reviewLesson(openai: OpenAI, lessonNumber: number, force: boolean
     return
   }
   const completion = await openai.chat.completions.create({
-    model: process.env.OPENAI_SCENE_MODEL || "gpt-4o",
-    temperature: 0.2,
+    model: lessonModel(),
     response_format: {
       type: "json_schema",
       json_schema: REVIEW_SCHEMA,
@@ -139,6 +119,10 @@ async function reviewLesson(openai: OpenAI, lessonNumber: number, force: boolean
           "Flag oversimplifications that would teach the wrong contrast, such as treating quise as always meaning I tried.",
           "Flag translation errors, unnatural Spanish, wrong gender or agreement, and English that does not match the Spanish.",
           "Do not nitpick optional extra examples or harmless style. Report only real accuracy problems or teaching errors.",
+          "Flag any pair or grammar sentence that does not appear on the overview. The learner must see a production sentence before Chunks or Grammar tests it.",
+          "Flag production examples, conversation prompts, conversation sample replies, and listening lines that use words the learner has not met yet, such as a later housing noun in an earlier lesson. Prefer previously taught words or the most common everyday Spanish.",
+          "If the lesson teaches a verb, flag examples that stay only in the yo form. Examples should vary yo, tú, él/ella/usted, nosotros, and ellos.",
+          "If the lesson teaches a verb, flag a missing required tense job: infinitive, present, preterite, imperfect, future, conditional, gerund, past participle, present subjunctive, imperfect subjunctive, affirmative command, and negative command. Haber and hay use their own jobs. Poder has no everyday command pair: the command slot should say that, and no puedas belongs with the subjunctive. Gustar skips commands.",
           "severity error means the learner would learn something false or misleading. warning means a useful correction that is not a false rule.",
           "If the lesson is accurate enough to teach, overall is accurate even if there are warnings.",
           "Return JSON only.",
@@ -155,25 +139,70 @@ async function reviewLesson(openai: OpenAI, lessonNumber: number, force: boolean
       ? completion.choices[0].message.content || "{}"
       : "{}"
   const parsed = JSON.parse(raw)
-  fs.writeFileSync(outPath, JSON.stringify(parsed, null, 2) + "\n")
-  const errors = (parsed.issues || []).filter(function (issue: { severity: string }) {
+  const pedagogy = await reviewPedagogy(openai, lessonNumber)
+  const issues = (parsed.issues || []).concat(pedagogy.issues || [])
+  const errors = issues.filter(function (issue: { severity: string }) {
     return issue.severity === "error"
   }).length
+  const overall =
+    parsed.overall === "needs_revision" || pedagogy.overall === "needs_revision"
+      ? "needs_revision"
+      : "accurate"
+  fs.writeFileSync(
+    outPath,
+    JSON.stringify({ overall, accuracy: parsed.overall, pedagogy: pedagogy.overall, issues }, null, 2) + "\n"
+  )
   console.log(
     "lesson " +
       lessonNumber +
       ": " +
-      parsed.overall +
+      overall +
       ", " +
-      (parsed.issues || []).length +
+      issues.length +
       " issues, " +
       errors +
       " errors"
   )
 }
 
+async function reviewPedagogy(openai: OpenAI, lessonNumber: number) {
+  const completion = await openai.chat.completions.create({
+    model: lessonModel(),
+    response_format: {
+      type: "json_schema",
+      json_schema: REVIEW_SCHEMA,
+    },
+    messages: [
+      {
+        role: "system",
+        content: [
+          "You are an expert Mexican Spanish teacher reviewing whether one gueyU lesson is easy to understand and remember.",
+          "Judge the Overview first. A good Overview names the choice, teaches each job in order, and uses paired near-miss examples.",
+          "Fail the lesson if the Overview is a dump of sentences, if a contrast such as por versus para is not organized by jobs, if the voice is stiff or textbook, or if a common trap is missing.",
+          "For por and para, look for exchange, cause, through, duration, destination, deadline, recipient, and purpose.",
+          "If the lesson teaches a verb, the Overview should show the required tense jobs as related forms with natural examples that vary the subject. The app also shows a full conjugation table, so the examples should not stay only in the yo form.",
+          "Fail production examples that rely on words from later lessons. Surrounding nouns should already be taught or be among the most common everyday words.",
+          "Exercises should practice the same organized jobs, not introduce a new production sentence.",
+          "severity error means the learner would struggle to remember or would practice the wrong organization. warning means a useful teaching improvement.",
+          "If the lesson is clear enough to teach, overall is accurate even if there are warnings.",
+          "Return JSON only.",
+        ].join(" "),
+      },
+      {
+        role: "user",
+        content: "Review the teaching quality of this lesson.\n\n" + lessonPayload(lessonNumber),
+      },
+    ],
+  })
+  const raw =
+    completion.choices[0] && completion.choices[0].message
+      ? completion.choices[0].message.content || "{}"
+      : "{}"
+  return JSON.parse(raw)
+}
+
 async function main() {
-  loadEnvFile(path.join(ROOT, ".env.local"))
+  loadProjectEnv()
   const apiKey = process.env.OPENAI_API_KEY
   if (!apiKey) throw new Error("OPENAI_API_KEY is not configured")
   fs.mkdirSync(REVIEW_DIR, { recursive: true })

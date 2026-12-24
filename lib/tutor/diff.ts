@@ -12,9 +12,16 @@ function tokenize(value: string): string[] {
 function normalizeToken(token: string): string {
   return token
     .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .normalize("NFC")
     .replace(/[¿?¡!.,;:"""'`´]/g, "")
+}
+
+function comparableChars(value: string): string[] {
+  return Array.from(value.normalize("NFC"))
+}
+
+function comparableChar(value: string): string {
+  return value.toLowerCase().normalize("NFC")
 }
 
 function isWhitespace(token: string): boolean {
@@ -42,8 +49,8 @@ function mergeParts(parts: DiffPart[]): DiffPart[] {
 }
 
 function charParts(left: string, right: string): { left: DiffPart[]; right: DiffPart[] } {
-  const a = left.split("")
-  const b = right.split("")
+  const a = comparableChars(left)
+  const b = comparableChars(right)
   const rows = a.length
   const cols = b.length
   const table: number[][] = Array.from({ length: rows + 1 }, function () {
@@ -54,7 +61,7 @@ function charParts(left: string, right: string): { left: DiffPart[]; right: Diff
 
   for (let i = rows - 1; i >= 0; i--) {
     for (let j = cols - 1; j >= 0; j--) {
-      if (normalizeToken(a[i]) === normalizeToken(b[j])) {
+      if (comparableChar(a[i]) === comparableChar(b[j])) {
         table[i][j] = table[i + 1][j + 1] + 1
       } else {
         table[i][j] = Math.max(table[i + 1][j], table[i][j + 1])
@@ -67,7 +74,7 @@ function charParts(left: string, right: string): { left: DiffPart[]; right: Diff
   let i = 0
   let j = 0
   while (i < rows && j < cols) {
-    if (normalizeToken(a[i]) === normalizeToken(b[j])) {
+    if (comparableChar(a[i]) === comparableChar(b[j])) {
       leftParts.push({ text: a[i], kind: "same" })
       rightParts.push({ text: b[j], kind: "same" })
       i += 1

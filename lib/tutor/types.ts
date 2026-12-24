@@ -25,7 +25,7 @@ export type ExerciseKind =
 
 export interface LessonMeta {
   number: number
-  module: 1 | 2 | 3 | 4 | 5
+  module: 1 | 2 | 3 | 4 | 5 | 6
   theme: string
   grammar: string
   canDo: string
@@ -52,6 +52,8 @@ export interface Exercise {
   answer?: string
   rule?: string
   speak?: string
+  /** Two-voice clips for a cold-open dialogue. Names are not spoken. */
+  speakClips?: Array<{ text: string; voice: string }>
   bankId?: string
   conceptIds?: string[]
   /** Concept this review item was chosen to practice. */
@@ -160,8 +162,15 @@ export interface StudySession {
   nodeId: string
 }
 
+export type PlacementResult = "tested_out" | "needs_practice"
+
+export interface PlacementState {
+  completedAt?: string
+  results: Record<string, PlacementResult>
+}
+
 export interface TutorState {
-  version: 6
+  version: 8
   completedNodes: string[]
   attempts: AttemptRecord[]
   sessions: StudySession[]
@@ -172,4 +181,5 @@ export interface TutorState {
   accomplished: Record<number, string>
   weakRecaps: Record<number, number>
   unlockedThrough: number
+  placement: PlacementState
 }

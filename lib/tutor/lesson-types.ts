@@ -2,6 +2,8 @@ export interface Pair {
   es: string
   en: string
   rule?: string
+  /** Extra Spanish answers that still match the English prompt. */
+  accept?: string[]
   /** Stable concept ids this practice item exercises. */
   conceptIds: string[]
 }
@@ -24,6 +26,8 @@ export interface OverviewWord {
   conceptId: string
   word: string
   meaning: string
+  /** The choice or memory hook the learner should keep. */
+  decision?: string
   /** Extra explanation when the gloss is not enough. */
   note?: string
   examples: OverviewExample[]

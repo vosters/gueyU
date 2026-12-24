@@ -42,6 +42,7 @@ next-env.d.ts
 # local study progress
 /data/progress.json
 /data/progress.json.tmp
+/data/lesson-rewrites.json
 
 # ChatGPT listening-scene, talk-prompt, and lesson-review drafts
 /data/listening-drafts

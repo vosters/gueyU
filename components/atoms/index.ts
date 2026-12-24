@@ -13,3 +13,4 @@ export {
 export { SegmentedControl } from "./SegmentedControl"
 export { ThemeToggle } from "./ThemeToggle"
 export { PhraseTable } from "./PhraseTable"
+export { ConjugationTable, ConjugationSet } from "./ConjugationTable"

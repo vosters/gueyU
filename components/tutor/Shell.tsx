@@ -8,6 +8,7 @@ import { Muted } from "@/components/ui/typography"
 
 const nav = [
   { href: "/curriculum", label: "Path" },
+  { href: "/placement", label: "Check" },
   { href: "/progress", label: "Progress" },
   { href: "/archive", label: "Archive" },
 ]

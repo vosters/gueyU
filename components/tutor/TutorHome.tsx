@@ -7,7 +7,8 @@ import { useEffect } from "react"
 import { Shell } from "./Shell"
 import { isInteractiveTarget } from "./keyboard"
 import { useTutor } from "./useTutor"
-import { getLessonMeta, LAST_LESSON, NODE_LABELS } from "@/lib/tutor/curriculum"
+import { getLessonMeta, NODE_LABELS } from "@/lib/tutor/curriculum"
+import { pathNeighbors } from "@/lib/tutor/path"
 import { reviewConceptCount } from "@/lib/tutor/review"
 import { TodaysMastery } from "./TodaysMastery"
 import {
@@ -47,9 +48,12 @@ export function TutorHome() {
   const router = useRouter()
   const { state } = useTutor()
   const next = state ? nextLessonNode(state) : null
-  const continueHref = next
-    ? "/session?lesson=" + next.lessonNumber + "&node=" + next.kind
-    : null
+  const placementPending = Boolean(state && (!state.placement || !state.placement.completedAt))
+  const continueHref = placementPending
+    ? "/placement"
+    : next
+      ? "/session?lesson=" + next.lessonNumber + "&node=" + next.kind
+      : null
 
   useEffect(
     function () {
@@ -85,8 +89,9 @@ export function TutorHome() {
   const status = displayStatus(state, lesson.number)
   const checks = lessonChecklist(state, lesson.number)
   const score = lessonProductionScore(state, lesson.number)
-  const previous = lesson.number > 1 ? getLessonMeta(lesson.number - 1) : null
-  const following = lesson.number < LAST_LESSON ? getLessonMeta(lesson.number + 1) : null
+  const neighbors = pathNeighbors(lesson.number)
+  const previous = neighbors.previous ? getLessonMeta(neighbors.previous) : null
+  const following = neighbors.next ? getLessonMeta(neighbors.next) : null
 
   return (
     <Shell>
@@ -98,7 +103,8 @@ export function TutorHome() {
       </Headline>
       <Paragraph size="small" className="mt-2 mb-0">
         Listening is the weak skill.{" "}
-        {accomplishedCount(state)} themes accomplished in the app.
+        {accomplishedCount(state)} themes accomplished in the app. The path
+        follows frequency and what you still need to produce.
       </Paragraph>
 
       <div className="mt-5 grid grid-cols-3 gap-3">
@@ -113,6 +119,20 @@ export function TutorHome() {
         variant="accent"
         aria-label="Minutes toward the daily target"
       />
+
+      {placementPending ? (
+        <Card
+          className="mt-6"
+          spacing="none"
+          title="Placement check"
+          titleLevel={2}
+          description="A short production and listening check. Known material can be tested out. Misses assign only that concept."
+        >
+          <Muted as="p" className="mb-0">
+            About 20 minutes. Recognition alone does not count.
+          </Muted>
+        </Card>
+      ) : null}
 
       <Card
         className="mt-6"
@@ -137,11 +157,15 @@ export function TutorHome() {
       </Card>
 
       <div className="mt-5 flex flex-col gap-3">
-        {continueHref && next ? (
+        {continueHref ? (
           <Button asChild size="full">
             <Link href={continueHref}>
               <EnterActionLabel>
-                Continue · {NODE_LABELS[next.kind]}
+                {placementPending
+                  ? "Continue · Placement"
+                  : next
+                    ? "Continue · " + NODE_LABELS[next.kind]
+                    : "Continue"}
               </EnterActionLabel>
             </Link>
           </Button>

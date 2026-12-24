@@ -6,6 +6,7 @@ import { LESSON_DEFS } from "../lib/tutor/lesson-data"
 import { LESSON_OVERVIEWS } from "../lib/tutor/overviews"
 import { getConcept } from "../lib/tutor/concepts"
 import type { ListeningQuestion, ListeningScene } from "../lib/tutor/lesson-types"
+import { unknownTokens } from "../lib/tutor/known-vocab"
 
 const ROOT = path.resolve(__dirname, "..")
 const DRAFT_DIR = path.join(ROOT, "data", "listening-drafts")
@@ -256,6 +257,8 @@ function validateScene(lessonNumber: number, scene: ListeningScene): string[] {
     const expected = i % 2 === 0 ? "a" : "b"
     if (line.speaker !== expected) errors.push("line " + i + " should be speaker " + expected)
     if (!line.es || !line.en) errors.push("line " + i + " needs es and en")
+    const missing = unknownTokens(lessonNumber, line.es || "")
+    if (missing.length) errors.push("line " + i + " uses untaught words: " + missing.join(", "))
     if (/\bvosotros\b|\bvosotr[oa]s\b|\bordenador\b/i.test(line.es)) {
       errors.push("line " + i + " uses Spain Spanish")
     }
@@ -388,7 +391,7 @@ async function writeLesson(openai: OpenAI, lessonNumber: number, force: boolean)
     }
   }
 
-  const model = process.env.OPENAI_SCENE_MODEL || "gpt-4o"
+  const model = process.env.OPENAI_SCENE_MODEL || "gpt-6.2-sol"
   let lastErrors: string[] = []
   for (let attempt = 1; attempt <= 3; attempt++) {
     const completion = await openai.chat.completions.create({
@@ -404,6 +407,7 @@ async function writeLesson(openai: OpenAI, lessonNumber: number, force: boolean)
           content: [
             "You write listening scenes for an adult Mexican Spanish tutor in Mexico City.",
             "Always write Mexican Spanish (es-MX). Use everyday Mexico City wording such as celular, platicar, rentar, departamento, ahorita, and computadora when those words fit.",
+            "Keep every Spanish line inside words the learner already knows, the words this lesson teaches, or the most common everyday Spanish. Do not use later nouns such as museo, picnic, or aeropuerto unless this lesson teaches them.",
             "Do not use Spain Spanish: no vosotros, no ordenador, no vale as the default yes.",
             "Write one continuous two-person conversation. Each line must answer or continue the previous line.",
             "The conversation must actually use the lesson's core grammar and several of the practiced phrases. Do not write a generic chat that only mentions the theme.",

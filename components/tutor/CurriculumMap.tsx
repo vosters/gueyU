@@ -3,9 +3,9 @@
 import Link from "next/link"
 import { Shell } from "./Shell"
 import { useTutor } from "./useTutor"
-import { LESSONS, MODULE_LABELS, NODE_LABELS, NODE_ORDER } from "@/lib/tutor/curriculum"
+import { getLessonMeta, NODE_LABELS, NODE_ORDER } from "@/lib/tutor/curriculum"
+import { PATH_GROUPS, pathStatus } from "@/lib/tutor/path"
 import {
-  displayStatus,
   isNodeComplete,
   lessonProductionScore,
 } from "@/lib/tutor/progress"
@@ -23,6 +23,9 @@ const STATUS_LABEL: Record<string, string> = {
   in_progress: "In progress",
   practiced_earlier: "Practiced earlier",
   accomplished: "Accomplished",
+  tested_out: "Tested out",
+  needs_practice: "Needs practice",
+  recommended: "Recommended",
 }
 
 export function CurriculumMap() {
@@ -42,23 +45,35 @@ export function CurriculumMap() {
         Path
       </Headline>
       <Paragraph className="mt-2">
-        {LESSONS.length} themes. A theme is accomplished when its check passes.
-        You can open any theme.
+        Lesson numbers follow this path. Getting started comes first, then
+        everyday words, por and para, life situations, opinions and
+        conversation, and idioms. You can open any lesson.
       </Paragraph>
 
-      {[1, 2, 3, 4, 5].map(function (moduleNumber) {
-        const moduleId = moduleNumber as 1 | 2 | 3 | 4 | 5
-        const lessons = LESSONS.filter(function (lesson) {
-          return lesson.module === moduleId
-        })
+      {!state.placement.completedAt ? (
+        <Card
+          className="mt-6"
+          spacing="none"
+          title="Placement check"
+          titleLevel={2}
+          description="Test out known high-frequency concepts before the path recommends a lesson."
+        >
+          <Button asChild size="sm">
+            <Link href="/placement">Start placement</Link>
+          </Button>
+        </Card>
+      ) : null}
+
+      {PATH_GROUPS.map(function (group) {
         return (
-          <section key={moduleId} className="mt-8">
+          <section key={group.id} className="mt-8">
             <Headline level={2} className="mb-0 text-xl">
-              {MODULE_LABELS[moduleId]}
+              {group.label}
             </Headline>
             <div className="mt-3 space-y-3">
-              {lessons.map(function (lesson) {
-                const status = displayStatus(state, lesson.number)
+              {group.lessons.map(function (lessonNumber) {
+                const lesson = getLessonMeta(lessonNumber)
+                const status = pathStatus(state, lesson.number)
                 const score = lessonProductionScore(state, lesson.number)
                 const when = state.accomplished[lesson.number]
                 return (

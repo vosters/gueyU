@@ -1,8 +1,9 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
-import { Card, EnterActionLabel, PhraseTable } from "@/components/atoms"
+import { Card, ConjugationTable, EnterActionLabel, PhraseTable } from "@/components/atoms"
 import { Button } from "@/components/ui/button"
 import { Headline, Muted, Paragraph } from "@/components/ui/typography"
+import { conjugationTable } from "@/lib/tutor/conjugations"
 import type { OverviewRelated, OverviewWord } from "@/lib/tutor/lesson-types"
 import type { OverviewContent } from "@/lib/tutor/types"
 
@@ -11,6 +12,7 @@ export function wordAnchor(index: number) {
 }
 
 function OverviewRelatedBlock({ related }: { related: OverviewRelated }) {
+  const table = conjugationTable(related.conceptId)
   return (
     <div className="space-y-2 py-4 first:pt-0 last:pb-0">
       <div className="space-y-1">
@@ -28,6 +30,7 @@ function OverviewRelatedBlock({ related }: { related: OverviewRelated }) {
           </Muted>
         ) : null}
       </div>
+      {table ? <ConjugationTable table={table} tone="inset" /> : null}
       <PhraseTable
         tone="inset"
         examples={related.examples}
@@ -44,6 +47,7 @@ export function OverviewWordBlock({
   item: OverviewWord
   index: number
 }) {
+  const table = conjugationTable(item.conceptId)
   return (
     <Card
       id={wordAnchor(index)}
@@ -59,13 +63,19 @@ export function OverviewWordBlock({
         <Paragraph className="mt-1 mb-0 font-medium text-foreground">
           {item.meaning}
         </Paragraph>
+        {item.decision ? (
+          <Paragraph size="small" className="mt-2 mb-0 text-foreground">
+            {item.decision}
+          </Paragraph>
+        ) : null}
         {item.note ? (
           <Muted as="p" className="mt-2 mb-0">
             {item.note}
           </Muted>
         ) : null}
       </div>
-      <div className="px-5 py-4">
+      <div className="space-y-4 px-5 py-4">
+        {table ? <ConjugationTable table={table} /> : null}
         <PhraseTable examples={item.examples} />
       </div>
 

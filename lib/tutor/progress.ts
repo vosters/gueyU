@@ -8,6 +8,7 @@ import {
   seedConceptMastery,
 } from "./concept-mastery"
 import { getLessonMeta, LAST_LESSON, LESSONS, NODE_ORDER } from "./curriculum"
+import { recommendedLessonNumber } from "./path"
 import type {
   AttemptRecord,
   BankItem,
@@ -47,7 +48,7 @@ export function seedMastery(now = new Date()): Record<string, MasteryState> {
 export function initialState(now = new Date()): TutorState {
   const mastery = seedMastery(now)
   return {
-    version: 6,
+    version: 8,
     completedNodes: [],
     attempts: [],
     sessions: [],
@@ -57,6 +58,7 @@ export function initialState(now = new Date()): TutorState {
     accomplished: {},
     weakRecaps: {},
     unlockedThrough: 1,
+    placement: { results: {} },
   }
 }
 
@@ -260,12 +262,9 @@ export function lessonIsComplete(state: TutorState, lessonNumber: number): boole
   return Boolean(state.accomplished[lessonNumber])
 }
 
-/** Earliest lesson that still has unfinished nodes (or isn’t marked accomplished). */
+/** Recommended lesson on the frequency-and-mastery path. */
 export function currentLessonNumber(state: TutorState): number {
-  for (let number = 1; number <= LAST_LESSON; number++) {
-    if (!lessonIsComplete(state, number)) return number
-  }
-  return LAST_LESSON
+  return recommendedLessonNumber(state)
 }
 
 export function canOpenLesson(_state: TutorState, lessonNumber: number): boolean {
@@ -422,7 +421,13 @@ export function migrateConceptMastery(state: TutorState, now = new Date()): Tuto
     if (!attempt.conceptIds || attempt.conceptIds.length === 0) continue
     conceptMastery = recordConceptEvidence(conceptMastery, attempt, new Date(attempt.at || now))
   }
-  return { ...state, version: 6, conceptMastery, attempts }
+  return {
+    ...state,
+    version: 8,
+    conceptMastery,
+    attempts,
+    placement: state.placement || { results: {} },
+  }
 }
 
 function inferKind(exerciseId: string, nodeKind: AttemptRecord["nodeKind"]): AttemptRecord["exerciseKind"] {

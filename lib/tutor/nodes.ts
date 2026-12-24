@@ -7,6 +7,7 @@ import { LESSON_OVERVIEWS } from "./overviews"
 import { LISTENING_SCENES } from "./listening"
 import type { ListeningQuestion, ListeningScene, TalkTurn } from "./lesson-types"
 import { getConcept } from "./concepts"
+import { dialogueClips, spokenDialogue } from "./dialogue"
 
 function shuffle(items: string[], seed: string): string[] {
   const copy = items.slice()
@@ -33,6 +34,17 @@ function recognizeChoices(correct: string, pool: string[], seed: string): string
     choices.push(others[i])
   }
   return shuffle(choices, seed)
+}
+
+function acceptForPair(pair: Pair): string[] {
+  if (pair.accept && pair.accept.length > 0) {
+    const answers = [pair.es]
+    for (let i = 0; i < pair.accept.length; i++) {
+      if (answers.indexOf(pair.accept[i]) === -1) answers.push(pair.accept[i])
+    }
+    return answers
+  }
+  return [pair.es]
 }
 
 function pairExercises(
@@ -68,7 +80,7 @@ function pairExercises(
       kind: "produce",
       prompt: pair.en,
       spanish: pair.es,
-      accept: [pair.es],
+      accept: acceptForPair(pair),
       rule: pair.rule,
       conceptIds: pair.conceptIds,
     })
@@ -332,8 +344,9 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
         id: lessonNumber + "-open",
         kind: "listen",
         prompt: "Cold open. Listen once before you see the words.",
-        spanish: def.dialogue,
-        speak: def.dialogue,
+        spanish: spokenDialogue(def.dialogue),
+        speak: spokenDialogue(def.dialogue),
+        speakClips: dialogueClips(def.dialogue),
         conceptIds: overviewConceptIds(meta, def),
       },
       ...pairExercises(lessonNumber, "chunks_a", first, pool),
@@ -358,7 +371,7 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
         kind: "produce",
         prompt: recall.en,
         spanish: recall.es,
-        accept: [recall.es],
+        accept: acceptForPair(recall),
         rule: "Same scene, a bit later. " + (recall.rule || ""),
         conceptIds: recall.conceptIds,
       },
@@ -371,7 +384,7 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
       kind: "produce",
       prompt: def.grammar[0].en,
       spanish: def.grammar[0].es,
-      accept: [def.grammar[0].es],
+      accept: acceptForPair(def.grammar[0]),
       rule: ruleForPair(def, def.grammar[0]),
       conceptIds: def.grammar[0].conceptIds,
     },
@@ -382,7 +395,7 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
       kind: "produce",
       prompt: def.grammar[i].en,
       spanish: def.grammar[i].es,
-      accept: [def.grammar[i].es],
+      accept: acceptForPair(def.grammar[i]),
       rule: ruleForPair(def, def.grammar[i]),
       conceptIds: def.grammar[i].conceptIds,
     })
@@ -432,7 +445,7 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
         kind: "produce" as const,
         prompt: pair.en,
         spanish: pair.es,
-        accept: [pair.es],
+        accept: acceptForPair(pair),
         rule: pair.rule,
         conceptIds: pair.conceptIds,
       }

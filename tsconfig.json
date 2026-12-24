@@ -23,5 +23,5 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "scripts/apply-verb-tenses.ts", "scripts/apply-remaining-tenses.ts", "scripts/verb-tense-content.ts", "scripts/apply-later-verb-tenses.ts"]
 }

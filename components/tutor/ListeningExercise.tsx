@@ -19,6 +19,7 @@ import type { Exercise } from "@/lib/tutor/types"
 import type { ListeningScene } from "@/lib/tutor/lesson-types"
 import { isTextEntryTarget } from "./keyboard"
 import { speakSequence, stopSpeaking } from "./speak"
+import { StepBackButton } from "./StepBackButton"
 
 type Pace = "natural" | "slower"
 
@@ -307,12 +308,7 @@ export function ListeningExercise({
             <EnterActionLabel>Continue</EnterActionLabel>
           </Button>
         ) : null}
-        {onBack ? (
-          <Button type="button" variant="muted" size="fullSm" className="mt-3" onClick={onBack}>
-            <ShortcutKey size="sm">←</ShortcutKey>
-            Back
-          </Button>
-        ) : null}
+        <StepBackButton onBack={onBack} />
         {hint && exercise.rule && isDictation ? null : null}
       </div>
     </Card>

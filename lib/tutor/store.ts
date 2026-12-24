@@ -3,7 +3,7 @@ import { initialState } from "./progress"
 import { migrateState } from "./migrate"
 import type { TutorState } from "./types"
 
-const KEY = "guey-tutor-v6"
+const KEY = "guey-tutor-v8"
 const SAVED_AT_KEY = "guey-tutor-saved-at"
 const LEGACY_KEYS = [
   "spanish-tutor-v1",
@@ -12,6 +12,8 @@ const LEGACY_KEYS = [
   "guey-tutor-v3",
   "guey-tutor-v4",
   "guey-tutor-v5",
+  "guey-tutor-v6",
+  "guey-tutor-v7",
 ]
 
 let persistQueue: Promise<void> = Promise.resolve()

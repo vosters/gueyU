@@ -4,10 +4,11 @@ import Link from "next/link"
 import { Shell } from "./Shell"
 import { useTutor } from "./useTutor"
 import { ConceptStatusLabel } from "./ConceptStatus"
-import { BackLink, Card, LinkCard, PhraseTable } from "@/components/atoms"
+import { BackLink, Card, ConjugationSet, ConjugationTable, LinkCard, PhraseTable } from "@/components/atoms"
 import { Button } from "@/components/ui/button"
 import { Headline, Muted, Paragraph, StatusText } from "@/components/ui/typography"
 import { getConcept, relatedConcepts } from "@/lib/tutor/concepts"
+import { conjugationTable, conjugationTablesForVerb, verbIdForConcept } from "@/lib/tutor/conjugations"
 import { isConceptDue, recentConceptAttempts } from "@/lib/tutor/concept-mastery"
 import { getLessonMeta } from "@/lib/tutor/curriculum"
 import type { ConceptMastery } from "@/lib/tutor/types"
@@ -53,6 +54,8 @@ export function ConceptView({ id }: { id: string }) {
   const related = relatedConcepts(concept.id)
   const attempts = recentConceptAttempts(state, concept.id)
   const lesson = getLessonMeta(concept.introducedIn)
+  const verbId = verbIdForConcept(concept.id)
+  const table = conjugationTable(concept.id)
 
   return (
     <Shell>
@@ -98,6 +101,16 @@ export function ConceptView({ id }: { id: string }) {
           </Paragraph>
         )}
       </Card>
+
+      {verbId && (verbId === concept.id || table) ? (
+        <Card className="mt-5" spacing="default" title="Conjugations" titleLevel={2}>
+          {verbId === concept.id ? (
+            <ConjugationSet tables={conjugationTablesForVerb(concept.id)} />
+          ) : table ? (
+            <ConjugationTable table={table} />
+          ) : null}
+        </Card>
+      ) : null}
 
       <Card className="mt-5" spacing="default" title="Examples" titleLevel={2}>
         <PhraseTable examples={concept.examples} />

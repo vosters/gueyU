@@ -10,7 +10,10 @@
     "extract-pdfs": "tsx scripts/extract-pdfs.ts",
     "write-listening": "tsx scripts/write-listening-scenes.ts",
     "write-talk": "tsx scripts/write-talk-prompts.ts",
-    "review-lessons": "tsx scripts/review-lessons.ts"
+    "write-lesson": "tsx scripts/write-lesson.ts",
+    "review-lessons": "tsx scripts/review-lessons.ts",
+    "audit-vocab": "tsx scripts/audit-vocab.ts",
+    "rewrite-vocab": "tsx scripts/rewrite-vocab.ts"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.3",

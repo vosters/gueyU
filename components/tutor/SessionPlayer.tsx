@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Shell } from "./Shell"
 import { isTextEntryTarget } from "./keyboard"
-import { speakSpanish, stopSpeaking } from "./speak"
+import { speakSequence, speakSpanish, stopSpeaking } from "./speak"
 import { playCelebrationSound, playGradeSound } from "./sounds"
 import { lessonStepsDone, SessionCelebration } from "./SessionCelebration"
 import { useTutor } from "./useTutor"
@@ -26,6 +26,8 @@ import { getLessonMeta, NODE_LABELS, NODE_ORDER } from "@/lib/tutor/curriculum"
 import type { ConceptStatus, Exercise, Grade, NodeKind } from "@/lib/tutor/types"
 import { OverviewLesson } from "./OverviewLesson"
 import { ListeningExercise, ListeningFeedbackTranscript } from "./ListeningExercise"
+import { PlayAgainButton } from "./PlayAgainButton"
+import { StepBackButton } from "./StepBackButton"
 import { diffAnswer, type DiffPart } from "@/lib/tutor/diff"
 import { correctionTip } from "@/lib/tutor/tips"
 import {
@@ -211,7 +213,7 @@ export function SessionPlayer({
           exercise.kind === "dictation" ||
           exercise.kind === "choice")
       ) {
-        speakSpanish(exercise.speak)
+        playExercise(exercise)
       }
       return function () {
         stopSpeaking()
@@ -936,22 +938,6 @@ function SessionChrome({
   )
 }
 
-function StepBackButton({ onBack }: { onBack?: () => void }) {
-  if (!onBack) return null
-  return (
-    <Button
-      type="button"
-      variant="muted"
-      size="fullSm"
-      className="mt-3"
-      onClick={onBack}
-    >
-      <ShortcutKey size="sm">←</ShortcutKey>
-      Back
-    </Button>
-  )
-}
-
 function Passive({
   exercise,
   onNext,
@@ -989,7 +975,7 @@ function Passive({
       ) : (
         <PlayAgainButton
           onPlay={function () {
-            speakSpanish(exercise.speak || exercise.spanish || "")
+            playExercise(exercise)
           }}
         />
       )}
@@ -1001,50 +987,12 @@ function Passive({
   )
 }
 
-function PlayAgainButton({
-  onPlay,
-  className,
-  label = "Play again",
-}: {
-  onPlay: () => void
-  className?: string
-  label?: string
-}) {
-  const onPlayRef = useRef(onPlay)
-  onPlayRef.current = onPlay
-
-  useEffect(
-    function () {
-      function onKeyDown(event: KeyboardEvent) {
-        if (event.repeat) return
-        if (event.metaKey || event.ctrlKey || event.altKey) return
-        if (isTextEntryTarget(event.target)) return
-        const isP =
-          event.code === "KeyP" ||
-          (event.key.length === 1 && event.key.toLowerCase() === "p")
-        if (!isP) return
-        event.preventDefault()
-        event.stopPropagation()
-        onPlayRef.current()
-      }
-      window.addEventListener("keydown", onKeyDown, true)
-      return function () {
-        window.removeEventListener("keydown", onKeyDown, true)
-      }
-    },
-    []
-  )
-
-  return (
-    <Button
-      variant="outline"
-      className={className}
-      onClick={onPlay}
-    >
-      <ShortcutKey size="sm">P</ShortcutKey>
-      {label}
-    </Button>
-  )
+function playExercise(exercise: Exercise) {
+  if (exercise.speakClips && exercise.speakClips.length > 1) {
+    void speakSequence(exercise.speakClips)
+    return
+  }
+  speakSpanish(exercise.speak || exercise.spanish || "")
 }
 
 function DiffText({

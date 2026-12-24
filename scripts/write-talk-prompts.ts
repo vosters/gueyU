@@ -6,6 +6,7 @@ import { LESSON_DEFS } from "../lib/tutor/lesson-data"
 import { LESSON_OVERVIEWS } from "../lib/tutor/overviews"
 import { getConcept } from "../lib/tutor/concepts"
 import type { OverviewWord, TalkTurn } from "../lib/tutor/lesson-types"
+import { unknownTalkPromptTokens, unknownTokens } from "../lib/tutor/known-vocab"
 
 const ROOT = path.resolve(__dirname, "..")
 const DRAFT_DIR = path.join(ROOT, "data", "talk-drafts")
@@ -190,6 +191,16 @@ function validateTurns(lessonNumber: number, turns: TalkTurn[]): string[] {
         errors.push("turn " + i + " sample " + j + " needs two sentences")
       }
     }
+    const promptMissing = unknownTalkPromptTokens(lessonNumber, turn.prompt || "")
+    if (promptMissing.length) {
+      errors.push("turn " + i + " prompt uses untaught words: " + promptMissing.join(", "))
+    }
+    for (let j = 0; j < (turn.accept || []).length; j++) {
+      const sampleMissing = unknownTokens(lessonNumber, turn.accept[j])
+      if (sampleMissing.length) {
+        errors.push("turn " + i + " sample " + j + " uses untaught words: " + sampleMissing.join(", "))
+      }
+    }
     if (!turn.rule) errors.push("turn " + i + " needs a hint")
     if (!turn.conceptIds || turn.conceptIds.length !== 1) {
       errors.push("turn " + i + " must tag exactly one concept")
@@ -247,7 +258,7 @@ async function writeLesson(openai: OpenAI, lessonNumber: number, force: boolean)
     }
   }
 
-  const model = process.env.OPENAI_SCENE_MODEL || "gpt-4o"
+  const model = process.env.OPENAI_SCENE_MODEL || "gpt-6.2-sol"
   let lastErrors: string[] = []
   for (let attempt = 1; attempt <= 3; attempt++) {
     const completion = await openai.chat.completions.create({
@@ -264,6 +275,8 @@ async function writeLesson(openai: OpenAI, lessonNumber: number, force: boolean)
             "You write conversation prompts for an adult Mexican Spanish tutor in Mexico City.",
             "Always write the prompt and sample replies in Mexican Spanish (es-MX).",
             "Do not use Spain Spanish such as vosotros or ordenador.",
+            "Keep the prompt and both sample replies inside words the learner already knows, the words this lesson teaches, or the most common everyday Spanish.",
+            "The prompt may use short instruction words such as imagina, responde, escribe, and oraciones. Sample replies may not use later nouns such as museo, picnic, or salsa unless this lesson teaches them.",
             "Write one situated prompt per concept, in the given order.",
             "Each prompt is a real situation, not 'write three sentences using this word'.",
             "Each prompt must tell the learner to write at least two sentences: include the exact words 'al menos dos oraciones'.",
@@ -383,8 +396,24 @@ function replaceTalkBlocks(filePath: string, talks: Record<number, TalkTurn[]>) 
     }
     const talkStart = talkMatch.index
     const after = block.slice(talkStart)
-    const endMatch = after.match(/\n\s+\],/)
-    if (!endMatch || endMatch.index === undefined) {
+    const open = after.indexOf("[")
+    if (open === -1) {
+      throw new Error("Could not find talk array in lesson " + lessonNumber)
+    }
+    let depth = 0
+    let end = -1
+    for (let cursor = open; cursor < after.length; cursor++) {
+      const ch = after[cursor]
+      if (ch === "[") depth += 1
+      if (ch === "]") {
+        depth -= 1
+        if (depth === 0) {
+          end = cursor
+          break
+        }
+      }
+    }
+    if (end === -1) {
       throw new Error("Could not find end of talk in lesson " + lessonNumber)
     }
     const replacement =
@@ -395,18 +424,21 @@ function replaceTalkBlocks(filePath: string, talks: Record<number, TalkTurn[]>) 
         })
         .join(",\n") +
       ",\n    ],"
-    const nextBlock = block.slice(0, talkStart) + replacement + after.slice(endMatch.index + endMatch[0].length)
+    const comma = after[end + 1] === "," ? 1 : 0
+    const nextBlock = block.slice(0, talkStart) + replacement + after.slice(end + 1 + comma)
     text = text.slice(0, from) + nextBlock + text.slice(to)
   }
   fs.writeFileSync(filePath, text)
 }
 
 function packPath(lessonNumber: number): string {
-  if (lessonNumber <= 14) return path.join(ROOT, "lib", "tutor", "packs", "module1.ts")
-  if (lessonNumber <= 28) return path.join(ROOT, "lib", "tutor", "packs", "module2.ts")
-  if (lessonNumber <= 42) return path.join(ROOT, "lib", "tutor", "packs", "module3.ts")
-  if (lessonNumber <= 55) return path.join(ROOT, "lib", "tutor", "packs", "module4.ts")
-  return path.join(ROOT, "lib", "tutor", "packs", "module5.ts")
+  const packs = ["repair.ts", "module1.ts", "module2.ts", "module3.ts", "module4.ts", "module5.ts"]
+  const key = new RegExp("^  " + lessonNumber + ": \\{", "m")
+  for (let i = 0; i < packs.length; i++) {
+    const file = path.join(ROOT, "lib", "tutor", "packs", packs[i])
+    if (key.test(fs.readFileSync(file, "utf8"))) return file
+  }
+  throw new Error("No pack file for lesson " + lessonNumber)
 }
 
 async function main() {
@@ -450,8 +482,14 @@ async function main() {
     await Promise.all(workers)
   }
 
-  for (let i = 0; i < LESSONS.length; i++) {
-    const lessonNumber = LESSONS[i].number
+  const applyNumbers = only || argValue("--from") || argValue("--to")
+    ? numbers
+    : LESSONS.map(function (lesson) {
+        return lesson.number
+      })
+
+  for (let i = 0; i < applyNumbers.length; i++) {
+    const lessonNumber = applyNumbers[i]
     const draftPath = path.join(DRAFT_DIR, lessonNumber + ".json")
     if (!fs.existsSync(draftPath)) continue
     const turns = JSON.parse(fs.readFileSync(draftPath, "utf8")) as TalkTurn[]
@@ -460,18 +498,19 @@ async function main() {
     talks[lessonNumber] = turns
   }
 
-  if (!hasFlag("--apply") && only) {
+  if (!hasFlag("--apply") && (only || argValue("--from") || argValue("--to"))) {
     console.log("draft ready; run with --apply to write the module packs")
     return
   }
-  if (Object.keys(talks).length !== LESSONS.length) {
+  if (!only && !argValue("--from") && !argValue("--to") && Object.keys(talks).length !== LESSONS.length) {
     console.log("drafts ready; run again with --apply after every lesson is written")
     return
   }
 
   const byFile: Record<string, Record<number, TalkTurn[]>> = {}
-  for (let i = 0; i < LESSONS.length; i++) {
-    const lessonNumber = LESSONS[i].number
+  for (let i = 0; i < applyNumbers.length; i++) {
+    const lessonNumber = applyNumbers[i]
+    if (!talks[lessonNumber]) continue
     const file = packPath(lessonNumber)
     if (!byFile[file]) byFile[file] = {}
     byFile[file][lessonNumber] = talks[lessonNumber]
