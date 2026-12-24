@@ -10,6 +10,8 @@ export interface Concept {
   note?: string
   introducedIn: number
   parentId?: string
+  /** Sibling or near-meaning concepts that are not parent/child. */
+  relatedIds?: string[]
   examples: OverviewExample[]
 }
 
@@ -21,6 +23,7 @@ export const CONCEPTS: Concept[] = [
     meaning: "How you look.",
     note: "Use verse for appearance in the moment: tired, older in this light, good today. It is not who you resemble.",
     introducedIn: 1,
+    relatedIds: ["parecer", "parecerse-a"],
     examples: [
       { es: "Te ves cansado.", en: "You look tired." },
       { es: "Me veo mayor con esta luz.", en: "I look older in this light." },
@@ -36,6 +39,7 @@ export const CONCEPTS: Concept[] = [
     meaning: "How you seem.",
     note: "Parecer is an impression, and the impression can be wrong. Pareces cansado is a vibe, not a family resemblance.",
     introducedIn: 1,
+    relatedIds: ["verse", "parecerse-a"],
     examples: [
       { es: "Pareces más joven.", en: "You seem younger." },
       { es: "Parezco enojado, pero no lo estoy.", en: "I seem angry, but I’m not." },
@@ -49,6 +53,7 @@ export const CONCEPTS: Concept[] = [
     meaning: "Who you resemble.",
     note: "Use parecerse a with a person. Me parezco a mi papá is family resemblance, not a mood.",
     introducedIn: 1,
+    relatedIds: ["verse", "parecer", "parece-que"],
     examples: [
       { es: "Me parezco a mi papá.", en: "I look like my dad." },
       { es: "Te pareces a tu mamá.", en: "You look like your mom." },
@@ -64,6 +69,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "verse",
     examples: [
       { es: "¿Cómo me veo?", en: "How do I look?" },
+      { es: "¿Cómo me veo con esto?", en: "How do I look in this?" },
     ],
   },
   {
@@ -100,8 +106,10 @@ export const CONCEPTS: Concept[] = [
     note: "Use this for a prediction or a general impression, such as weather or what someone is about to do.",
     introducedIn: 1,
     parentId: "parecer",
+    relatedIds: ["parecerse-a", "verse"],
     examples: [
       { es: "Parece que va a llover.", en: "It looks like it’s going to rain." },
+      { es: "Parece que ya llegaron.", en: "It looks like they already arrived." },
     ],
   },
   {
@@ -114,6 +122,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "parecer",
     examples: [
       { es: "Parece mentira que ya sea marzo.", en: "It seems unreal that it’s already March." },
+      { es: "Parece mentira que ya se hayan ido.", en: "It seems unreal that they already left." },
     ],
   },
   {
@@ -121,32 +130,39 @@ export const CONCEPTS: Concept[] = [
     label: "Mudarse",
     kind: "word",
     meaning: "To move residence.",
+    note: "Mudarse a names the destination. Mudarse de names the place you are leaving.",
     introducedIn: 2,
     examples: [
       { es: "Me mudé el mes pasado.", en: "I moved last month." },
       { es: "Se mudaron a Roma Norte.", en: "They moved to Roma Norte." },
+      { es: "Me voy a mudar a otro departamento.", en: "I’m going to move to another apartment." },
     ],
   },
   {
     id: "apartar",
     label: "Apartar",
     kind: "word",
-    meaning: "To reserve or put a hold on a place.",
+    meaning: "To reserve or put a hold on something.",
     introducedIn: 2,
     examples: [
-      { es: "Ya lo habían apartado.", en: "Someone had already put a hold on it." },
+      { es: "Ya lo habían apartado.", en: "Someone had already reserved it." },
+      { es: "¿Me apartas una mesa para las ocho?", en: "Can you reserve a table for eight o’clock?" },
+      { es: "Quiero apartar el departamento.", en: "I want to put a hold on the apartment." },
     ],
   },
   {
     id: "quise-vs-queria",
     label: "Quise vs. quería",
     kind: "contrast",
-    meaning: "A finished attempt vs. an ongoing wish.",
-    note: "Quise mudarme is the try that already happened. Quería un lugar con luz is what you wanted.",
+    meaning: "A specific past occasion or period vs. a past desire without emphasizing when it began or ended.",
+    note: "Quise is preterite. Quería is imperfect. The contrast is not tried versus wanted.",
     introducedIn: 2,
+    relatedIds: ["quise", "queria", "intentar"],
     examples: [
-      { es: "Quise mudarme a la Juárez.", en: "I tried to move to Juárez." },
+      { es: "Quise mudarme a la Juárez.", en: "I wanted to move to Juárez." },
       { es: "Quería un lugar con luz.", en: "I wanted a place with light." },
+      { es: "Quería salir, así que salí.", en: "I wanted to go out, so I did." },
+      { es: "Quise salir, pero no pude.", en: "I wanted to go out, but I couldn’t." },
     ],
   },
   {
@@ -158,6 +174,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 2,
     examples: [
       { es: "Me estoy acostumbrando a vivir solo.", en: "I'm getting used to living alone." },
+      { es: "Todavía no me acostumbro al tráfico.", en: "I still haven’t gotten used to the traffic." },
     ],
   },
   {
@@ -169,6 +186,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 2,
     examples: [
       { es: "Todavía me estoy acostumbrando a madrugar.", en: "I'm still getting used to waking up early." },
+      { es: "Mañana tengo que madrugar.", en: "Tomorrow I have to get up early." },
     ],
   },
   {
@@ -179,6 +197,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 2,
     examples: [
       { es: "El departamento está en la Juárez.", en: "The apartment is in La Juárez." },
+      { es: "Buscamos un departamento más cerca.", en: "We’re looking for a closer apartment." },
     ],
   },
   {
@@ -189,6 +208,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 2,
     examples: [
       { es: "El edificio no tiene elevador.", en: "The building doesn't have an elevator." },
+      { es: "El elevador está descompuesto.", en: "The elevator is out of order." },
     ],
   },
   {
@@ -199,45 +219,72 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 2,
     examples: [
       { es: "La renta incluye el agua.", en: "The rent includes water." },
+      { es: "La renta subió este año.", en: "The rent went up this year." },
     ],
   },
   {
     id: "quise",
     label: "Quise",
     kind: "word",
-    meaning: "A specific attempt that is over.",
-    note: "Quise rentar means you tried, and that try is finished. It is not the same as wanting something over a stretch of time.",
+    meaning: "I wanted to, referring to a specific past occasion or period.",
+    note: "Quise is the preterite of querer. It looks at that wanting as a whole, whether it lasted a moment or longer. It can imply an attempt, but it does not guarantee one. Intenté is the precise verb for I tried.",
     introducedIn: 2,
     parentId: "quise-vs-queria",
+    relatedIds: ["queria", "intentar"],
     examples: [
-      { es: "Quise rentar este departamento.", en: "I tried to rent this apartment." },
-      { es: "Quiso apartarlo ayer.", en: "He/She tried to put a hold on it yesterday." },
+      { es: "Quise rentar este departamento.", en: "I wanted to rent this apartment." },
+      { es: "Quiso apartarlo ayer.", en: "He wanted to reserve it yesterday." },
+      { es: "Quise llamarte, pero no tenía tu número.", en: "I wanted to call you, but I didn’t have your number." },
+      { es: "Quise salir, pero no pude.", en: "I wanted to go out, but I couldn’t." },
+      { es: "Quise abrir la puerta, pero no pude.", en: "I tried to open the door, but I couldn’t." },
     ],
   },
   {
     id: "no-quise",
     label: "No quise",
     kind: "phrase",
-    meaning: "I refused / I chose not to.",
-    note: "No quise firmar is a decision, not a long reluctance.",
+    meaning: "I didn’t want to, often implying a decision not to do something.",
+    note: "The preterite presents that unwillingness as a whole, whether it lasted a moment or years. It does not always mean a hard refusal.",
     introducedIn: 2,
     parentId: "quise",
+    relatedIds: ["no-queria"],
     examples: [
-      { es: "No quise firmar el contrato.", en: "I refused to sign the contract." },
+      { es: "No quise firmar el contrato.", en: "I chose not to sign the contract." },
+      { es: "No quise molestarte.", en: "I didn’t mean to bother you." },
+      { es: "No quise salir anoche.", en: "I didn’t want to go out last night." },
+      { es: "Durante años, no quise hablar con él.", en: "For years, I didn’t want to talk to him." },
+      { es: "No quise ir a la fiesta, así que me quedé en casa.", en: "I chose not to go to the party, so I stayed home." },
     ],
   },
   {
     id: "queria",
     label: "Quería",
     kind: "word",
-    meaning: "A desire that lasted, or a wish you did not act on in one moment.",
-    note: "Quería un lugar con luz describes what you wanted, even if you never got it.",
+    meaning: "I wanted to, describing a past desire without emphasizing when it began or ended.",
+    note: "Quería is the imperfect of querer. You can act on that desire. The contrast with quise is preterite versus imperfect.",
     introducedIn: 2,
     parentId: "quise-vs-queria",
+    relatedIds: ["quise", "no-queria"],
     examples: [
       { es: "Quería un lugar más grande.", en: "I wanted a bigger place." },
       { es: "Queríamos vivir cerca del metro.", en: "We wanted to live near the metro." },
+      { es: "Quería vivir en México, así que me mudé.", en: "I wanted to live in Mexico, so I moved." },
+      { es: "Quería salir, así que salí.", en: "I wanted to go out, so I did." },
+    ],
+  },
+  {
+    id: "no-queria",
+    label: "No quería",
+    kind: "phrase",
+    meaning: "I didn’t want to, describing how I felt at the time.",
+    note: "No quería describes how you felt then. No quise presents that unwillingness as a completed whole.",
+    introducedIn: 2,
+    parentId: "queria",
+    relatedIds: ["no-quise"],
+    examples: [
+      { es: "No quería firmar el contrato.", en: "I didn’t want to sign the contract." },
       { es: "No quería pelear con el administrador.", en: "I didn’t want to argue with the building manager." },
+      { es: "No quería ir a la fiesta, pero fui.", en: "I didn’t want to go to the party, but I went." },
     ],
   },
   {
@@ -257,6 +304,7 @@ export const CONCEPTS: Concept[] = [
     kind: "word",
     meaning: "To try. Follow it with a bare infinitive, no a.",
     introducedIn: 3,
+    relatedIds: ["quise"],
     examples: [
       { es: "Intento mejorar mi español.", en: "I’m trying to improve my Spanish." },
       { es: "Intenté llamar dos veces.", en: "I tried to call twice." },
@@ -316,6 +364,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 3,
     examples: [
       { es: "Tengo ganas de salir.", en: "I feel like going out." },
+      { es: "No tengo ganas de cocinar.", en: "I don’t feel like cooking." },
     ],
   },
   {
@@ -327,6 +376,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 3,
     examples: [
       { es: "Resulta que tenemos mucho en común.", en: "It turns out we have a lot in common." },
+      { es: "Resulta que ya lo sabían.", en: "It turns out they already knew." },
     ],
   },
   {
@@ -336,8 +386,10 @@ export const CONCEPTS: Concept[] = [
     meaning: "To finish doing something.",
     note: "Terminar de + infinitive means to finish. Terminar + gerund means to end up.",
     introducedIn: 3,
+    relatedIds: ["terminar-gerund"],
     examples: [
       { es: "Acabo de terminar de trabajar.", en: "I just finished working." },
+      { es: "Cuando termine de comer, te marco.", en: "When I finish eating, I’ll call you." },
     ],
   },
   {
@@ -349,6 +401,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 3,
     examples: [
       { es: "Empecé a hacer ejercicio otra vez.", en: "I started exercising again." },
+      { es: "Empiezo a trabajar a las nueve.", en: "I start working at nine." },
     ],
   },
   {
@@ -359,6 +412,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 3,
     examples: [
       { es: "Me cuesta trabajo tomar decisiones.", en: "I struggle with making decisions." },
+      { es: "Me cuesta trabajo levantarme temprano.", en: "It’s hard for me to get up early." },
     ],
   },
   {
@@ -369,6 +423,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 3,
     examples: [
       { es: "Decidí dejar de preocuparme por cosas que no puedo controlar.", en: "I decided to stop worrying about things I can't control." },
+      { es: "No te preocupes por eso.", en: "Don’t worry about that." },
     ],
   },
   {
@@ -402,6 +457,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 4,
     examples: [
       { es: "Me caes muy bien.", en: "I really like you (as a person)." },
+      { es: "Tu hermana me cae muy bien.", en: "I really like your sister." },
     ],
   },
   {
@@ -412,6 +468,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 4,
     examples: [
       { es: "Terminó con su novio.", en: "She broke up with her boyfriend." },
+      { es: "Terminé con ella el mes pasado.", en: "I broke up with her last month." },
     ],
   },
   {
@@ -422,6 +479,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 4,
     examples: [
       { es: "Me di cuenta de que estaba perdiendo el tiempo.", en: "I realized I was wasting my time." },
+      { es: "¿Te diste cuenta de que ya es tarde?", en: "Did you realize it’s already late?" },
     ],
   },
   {
@@ -432,6 +490,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 4,
     examples: [
       { es: "No tiene nada que ver conmigo.", en: "It has nothing to do with me." },
+      { es: "Eso no tiene nada que ver.", en: "That has nothing to do with it." },
     ],
   },
   {
@@ -442,6 +501,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 4,
     examples: [
       { es: "Te extraño.", en: "I miss you." },
+      { es: "Extraño a mi familia.", en: "I miss my family." },
     ],
   },
   {
@@ -463,6 +523,7 @@ export const CONCEPTS: Concept[] = [
     meaning: "A feeling that comes over you.",
     note: "Ponerse is the change that comes over you in the moment, like getting nervous in a meeting.",
     introducedIn: 5,
+    relatedIds: ["poner"],
     examples: [
       { es: "Me puse nervioso.", en: "I got nervous." },
       { es: "Se puso contenta.", en: "She got happy." },
@@ -521,6 +582,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 5,
     examples: [
       { es: "Te deseo lo mejor.", en: "I wish you the best." },
+      { es: "Les deseo un buen viaje.", en: "I wish them a good trip." },
     ],
   },
   {
@@ -536,7 +598,7 @@ export const CONCEPTS: Concept[] = [
       { es: "Ayer terminé tarde.", en: "I finished late yesterday." },
       { es: "Un día se fue la luz.", en: "One day the power went out." },
       { es: "Esa noche no dormí.", en: "That night I didn’t sleep." },
-      { es: "A la mitad conté la historia.", en: "Halfway through I told the story." },
+      { es: "En medio de la reunión, conté la historia.", en: "In the middle of the meeting, I told the story." },
     ],
   },
   {
@@ -600,6 +662,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "supe-vs-sabia",
     examples: [
       { es: "Sabía la dirección, pero no la recordé.", en: "I knew the address, but I didn’t remember it." },
+      { es: "Ya sabía que ibas a llegar tarde.", en: "I already knew you were going to arrive late." },
     ],
   },
   {
@@ -667,6 +730,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 8,
     examples: [
       { es: "Todo salió mejor de lo que esperaba.", en: "Everything turned out better than I expected." },
+      { es: "La comida estuvo mejor de lo que esperaba.", en: "The food was better than I expected." },
     ],
   },
   {
@@ -678,6 +742,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 8,
     examples: [
       { es: "Conocimos a unos amigos.", en: "We met some friends." },
+      { es: "Quiero conocer a tu mamá.", en: "I want to meet your mom." },
     ],
   },
   {
@@ -722,6 +787,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 9,
     examples: [
       { es: "¿Me traes la cuenta, por favor?", en: "Can you bring me the check, please?" },
+      { es: "¿Me pasa el menú, por favor?", en: "Can you pass me the menu, please?" },
     ],
   },
   {
@@ -732,6 +798,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 9,
     examples: [
       { es: "Quiero la carne sin chile.", en: "I want the meat without chili." },
+      { es: "Los tacos, sin chile, por favor.", en: "The tacos, without chili, please." },
     ],
   },
   {
@@ -777,6 +844,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 10,
     examples: [
       { es: "No es nada grave.", en: "It's nothing serious." },
+      { es: "No te preocupes, no es nada grave.", en: "Don’t worry, it’s nothing serious." },
     ],
   },
   {
@@ -809,6 +877,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 11,
     examples: [
       { es: "Estoy en llamadas.", en: "I'm on calls." },
+      { es: "Ahorita estoy en llamadas.", en: "I’m on calls right now." },
     ],
   },
   {
@@ -819,6 +888,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 11,
     examples: [
       { es: "Trabajo desde casa esta semana.", en: "I'm working from home this week." },
+      { es: "Hoy trabajo desde casa.", en: "Today I’m working from home." },
     ],
   },
   {
@@ -863,6 +933,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 12,
     examples: [
       { es: "Necesito un comprobante de domicilio.", en: "I need a proof of address." },
+      { es: "Necesito hablar contigo.", en: "I need to talk to you." },
     ],
   },
   {
@@ -873,6 +944,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 12,
     examples: [
       { es: "Sin la cita no me atienden.", en: "They won't see me without an appointment." },
+      { es: "Tengo cita con el dentista.", en: "I have a dentist appointment." },
     ],
   },
   {
@@ -909,7 +981,7 @@ export const CONCEPTS: Concept[] = [
     note: "Para que names the purpose of the first action, and the next verb stays in the subjunctive.",
     introducedIn: 13,
     examples: [
-      { es: "Lo explico para que todos lo entiendan.", en: "I’ll explain it so that everyone understands it." },
+      { es: "Lo explico para que todos lo entiendan.", en: "I explain it so that everyone understands it." },
       { es: "Hablo claro para que me entiendas.", en: "I speak clearly so that you understand me." },
     ],
   },
@@ -934,6 +1006,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "aunque",
     examples: [
       { es: "Aunque fracase, no voy a rendirme.", en: "Even if I fail, I’m not going to give up." },
+      { es: "Aunque esté cansado, voy.", en: "Even if I’m tired, I’m going." },
     ],
   },
   {
@@ -946,6 +1019,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "aunque",
     examples: [
       { es: "Aunque estoy cansado, voy.", en: "Even though I’m tired, I’m going." },
+      { es: "Aunque está lloviendo, salimos.", en: "Even though it’s raining, we’re going out." },
     ],
   },
   {
@@ -968,6 +1042,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 15,
     examples: [
       { es: "Quedamos a las ocho.", en: "We’re meeting at eight." },
+      { es: "¿Quedamos mañana en el café?", en: "Shall we meet tomorrow at the café?" },
     ],
   },
   {
@@ -978,6 +1053,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 15,
     examples: [
       { es: "Nos llevamos muy bien.", en: "We get along very well." },
+      { es: "Me llevo bien con mis vecinos.", en: "I get along with my neighbors." },
     ],
   },
   {
@@ -1014,6 +1090,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "accidental-se",
     examples: [
       { es: "Se me hizo tarde.", en: "I ended up running late." },
+      { es: "Perdón, se me hizo tarde.", en: "Sorry, I ended up running late." },
     ],
   },
   {
@@ -1025,6 +1102,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "accidental-se",
     examples: [
       { es: "No se me ocurrió revisar.", en: "It didn’t occur to me to check." },
+      { es: "No se me ocurrió preguntar.", en: "It didn’t occur to me to ask." },
     ],
   },
   {
@@ -1034,6 +1112,7 @@ export const CONCEPTS: Concept[] = [
     meaning: "A change in character. The participle is vuelto.",
     note: "Volverse is a slower change in how someone is, not a one-meeting mood.",
     introducedIn: 17,
+    relatedIds: ["hacerse", "convertirse-en"],
     examples: [
       { es: "Con el tiempo, me he vuelto más paciente.", en: "Over time, I’ve become more patient." },
       { es: "Mi empresa se está volviendo más rentable.", en: "My company is becoming more profitable." },
@@ -1046,6 +1125,7 @@ export const CONCEPTS: Concept[] = [
     meaning: "A change in status or identity.",
     note: "Hacerse is becoming something you were not: rich, famous, viral.",
     introducedIn: 17,
+    relatedIds: ["volverse", "convertirse-en"],
     examples: [
       { es: "Se hizo rico.", en: "He became rich." },
       { es: "Su video se hizo viral.", en: "Her video went viral." },
@@ -1058,6 +1138,7 @@ export const CONCEPTS: Concept[] = [
     meaning: "A transformation into something else.",
     note: "Convertirse en is the thing turning into a different thing, like a hobby becoming a business.",
     introducedIn: 17,
+    relatedIds: ["hacerse", "volverse"],
     examples: [
       { es: "Mi hobby se convirtió en un negocio.", en: "My hobby became a business." },
       { es: "Se convirtió en un negocio.", en: "It became a business." },
@@ -1070,6 +1151,7 @@ export const CONCEPTS: Concept[] = [
     meaning: "I think that. Certainty takes the indicative.",
     note: "If you are presenting the idea as your belief, keep the next verb in the indicative.",
     introducedIn: 18,
+    relatedIds: ["no-creo-que", "es-verdad-que"],
     examples: [
       { es: "Creo que va a funcionar.", en: "I think it’s going to work." },
       { es: "Es verdad que está cara.", en: "It’s true that it’s expensive." },
@@ -1082,8 +1164,10 @@ export const CONCEPTS: Concept[] = [
     meaning: "I don’t think that. Doubt takes the subjunctive.",
     note: "Negating the belief flips the next verb into the subjunctive.",
     introducedIn: 18,
+    relatedIds: ["creo-que"],
     examples: [
       { es: "No creo que alcance el tiempo.", en: "I don’t think there’ll be enough time." },
+      { es: "No creo que lleguen a tiempo.", en: "I don’t think they’ll arrive on time." },
     ],
   },
   {
@@ -1102,9 +1186,12 @@ export const CONCEPTS: Concept[] = [
     label: "Es verdad que",
     kind: "pattern",
     meaning: "It's true that.",
+    note: "Es verdad que states a fact, so the next verb stays in the indicative. No creo que flips it to the subjunctive.",
     introducedIn: 18,
+    relatedIds: ["creo-que", "no-creo-que"],
     examples: [
       { es: "Es verdad que está cara.", en: "It's true that it's expensive." },
+      { es: "Es verdad que ya se fue.", en: "It’s true that he already left." },
     ],
   },
   {
@@ -1112,9 +1199,12 @@ export const CONCEPTS: Concept[] = [
     label: "Terminar + gerund",
     kind: "pattern",
     meaning: "How that stretch of time ended up.",
+    note: "Terminar + gerund is how the stretch ended. Terminar de + infinitive means you finished the action.",
     introducedIn: 19,
+    relatedIds: ["terminar-de"],
     examples: [
       { es: "Terminamos platicando a oscuras.", en: "We ended up talking in the dark." },
+      { es: "Terminé trabajando hasta tarde.", en: "I ended up working late." },
     ],
   },
   {
@@ -1161,6 +1251,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 20,
     examples: [
       { es: "Llevo tres meses viviendo aquí.", en: "I've been living here for three months." },
+      { es: "Llevo dos años estudiando español.", en: "I’ve been studying Spanish for two years." },
     ],
   },
   {
@@ -1170,7 +1261,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "A plan.",
     introducedIn: 21,
     examples: [
-      { es: "El año que viene voy a abrir otra fecha.", en: "Next year I’m going to open another date." },
+      { es: "El año que viene voy a abrir otra fecha.", en: "Next year I’m going to set another date." },
+      { es: "Mañana voy a llamar al médico.", en: "Tomorrow I’m going to call the doctor." },
     ],
   },
   {
@@ -1194,6 +1286,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 21,
     examples: [
       { es: "Todavía no me retiro.", en: "I'm not retiring yet." },
+      { es: "Se retiró el año pasado.", en: "He retired last year." },
     ],
   },
   {
@@ -1231,6 +1324,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "alguien-que",
     examples: [
       { es: "Quiero a alguien con quien pueda compartir mi vida.", en: "I want someone with whom I can share my life." },
+      { es: "Busco a alguien con quien pueda platicar.", en: "I’m looking for someone I can talk with." },
     ],
   },
   {
@@ -1254,6 +1348,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "polite-conditional",
     examples: [
       { es: "Quisiera confirmarlo por escrito.", en: "I’d like to confirm it in writing." },
+      { es: "Quisiera un café, por favor.", en: "I’d like a coffee, please." },
     ],
   },
   {
@@ -1275,6 +1370,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 24,
     examples: [
       { es: "El sonido falló.", en: "The sound failed." },
+      { es: "No me falles esta vez.", en: "Don’t let me down this time." },
     ],
   },
   {
@@ -1326,6 +1422,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 26,
     examples: [
       { es: "Está cañón el tráfico.", en: "Traffic is rough." },
+      { es: "La tarea está cañón.", en: "The homework is rough." },
     ],
   },
   {
@@ -1337,6 +1434,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 26,
     examples: [
       { es: "No manches.", en: "No way. / You’re kidding." },
+      { es: "No manches, ¿en serio?", en: "No way, seriously?" },
     ],
   },
   {
@@ -1347,6 +1445,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 26,
     examples: [
       { es: "Ándale.", en: "Come on. / That’s right." },
+      { es: "Ándale, ya vámonos.", en: "Come on, let’s go already." },
     ],
   },
   {
@@ -1358,6 +1457,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 26,
     examples: [
       { es: "Sale.", en: "Ok. / Deal." },
+      { es: "Sale, te veo a las ocho.", en: "Ok, I’ll see you at eight." },
     ],
   },
   {
@@ -1368,6 +1468,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 26,
     examples: [
       { es: "Échale ganas.", en: "Give it your best." },
+      { es: "Échale ganas a la chamba.", en: "Give the job your best." },
     ],
   },
   {
@@ -1378,6 +1479,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 27,
     examples: [
       { es: "Primero pensé que nadie iba a llegar.", en: "At first I thought nobody was going to arrive." },
+      { es: "Primero desayuno y luego salgo.", en: "First I eat breakfast and then I leave." },
     ],
   },
   {
@@ -1388,6 +1490,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 27,
     examples: [
       { es: "Luego se llenó la sala.", en: "Then the room filled up." },
+      { es: "Luego te marco.", en: "Then I’ll call you." },
     ],
   },
   {
@@ -1398,6 +1501,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 27,
     examples: [
       { es: "Al final tocaron otra rola.", en: "In the end they played another song." },
+      { es: "Al final sí llegamos a tiempo.", en: "In the end we did arrive on time." },
     ],
   },
   {
@@ -1408,6 +1512,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 27,
     examples: [
       { es: "O sea, salió mucho mejor.", en: "I mean, it turned out much better." },
+      { es: "O sea, no pudiste venir.", en: "I mean, you couldn’t come." },
     ],
   },
   {
@@ -1418,6 +1523,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 27,
     examples: [
       { es: "Por eso me quedé hasta el final.", en: "That's why I stayed until the end." },
+      { es: "Por eso no contesté.", en: "That’s why I didn’t answer." },
     ],
   },
   {
@@ -1425,9 +1531,11 @@ export const CONCEPTS: Concept[] = [
     label: "Ojalá",
     kind: "word",
     meaning: "I wish. With the imperfect subjunctive, the wish is not real now.",
+    note: "Ojalá lleguen is a hope about something still open, so it takes the present subjunctive. Ojalá pudiera is a wish that is not true now, so it takes the imperfect subjunctive.",
     introducedIn: 29,
     examples: [
       { es: "Ojalá pudiera decidirlo hoy.", en: "I wish I could decide it today." },
+      { es: "Ojalá lleguen a tiempo.", en: "I hope they arrive on time." },
     ],
   },
   {
@@ -1450,6 +1558,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 29,
     examples: [
       { es: "Como si no importara.", en: "As if it didn't matter." },
+      { es: "Habla como si fuera el jefe.", en: "He talks as if he were the boss." },
     ],
   },
   {
@@ -1457,6 +1566,7 @@ export const CONCEPTS: Concept[] = [
     label: "Conditional perfect",
     kind: "pattern",
     meaning: "If I had done something. Then habría + participle.",
+    note: "Si hubiera plus a participle is the past perfect subjunctive in the if-clause. Habría plus a participle is the conditional perfect result.",
     introducedIn: 30,
     examples: [
       { es: "Si hubiera sabido que venías, me habría quedado.", en: "If I had known you were coming, I would have stayed." },
@@ -1474,6 +1584,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "conditional-perfect",
     examples: [
       { es: "No lo habría comprado.", en: "I wouldn’t have bought it." },
+      { es: "Te lo habría dicho antes.", en: "I would have told you earlier." },
     ],
   },
   {
@@ -1484,16 +1595,19 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 31,
     examples: [
       { es: "Por un lado, nos daría aire.", en: "On one hand, it would give us room." },
+      { es: "Por un lado, sí me conviene.", en: "On one hand, it does work for me." },
     ],
   },
   {
     id: "por-otro",
-    label: "Por otro",
+    label: "Por otro lado",
     kind: "phrase",
-    meaning: "On the other.",
+    meaning: "On the other hand.",
+    note: "Por otro lado is the usual Mexican form. Por otro also appears after por un lado.",
     introducedIn: 31,
     examples: [
-      { es: "Por otro, perderíamos el control.", en: "On the other, we’d lose control." },
+      { es: "Por otro lado, perderíamos el control.", en: "On the other hand, we’d lose control." },
+      { es: "Por otro lado, no tengo tiempo.", en: "On the other hand, I don’t have time." },
     ],
   },
   {
@@ -1504,6 +1618,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 31,
     examples: [
       { es: "Dicho esto, el margen mejoró.", en: "That said, the margin improved." },
+      { es: "Dicho esto, podemos intentarlo.", en: "That said, we can try it." },
     ],
   },
   {
@@ -1526,6 +1641,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 31,
     examples: [
       { es: "Sin una cláusula de salida, no.", en: "Without an exit clause, no." },
+      { es: "Necesitamos una cláusula de salida.", en: "We need an exit clause." },
     ],
   },
   {
@@ -1536,6 +1652,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 32,
     examples: [
       { es: "Tiende a dudar.", en: "He tends to hesitate." },
+      { es: "Tiendo a llegar tarde.", en: "I tend to arrive late." },
     ],
   },
   {
@@ -1546,6 +1663,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 32,
     examples: [
       { es: "Se cierra cuando hay presión.", en: "He shuts down when there’s pressure." },
+      { es: "No te cierres, platícalo.", en: "Don’t shut down, talk it through." },
     ],
   },
   {
@@ -1556,6 +1674,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 32,
     examples: [
       { es: "Me acelero y después me arrepiento.", en: "I speed up and then I regret it." },
+      { es: "No me arrepiento de haber venido.", en: "I don’t regret coming." },
     ],
   },
   {
@@ -1566,6 +1685,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 32,
     examples: [
       { es: "Me pasa al revés.", en: "It happens the other way around for me." },
+      { es: "Lo pusiste al revés.", en: "You put it the other way around." },
     ],
   },
   {
@@ -1587,6 +1707,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 33,
     examples: [
       { es: "Le pregunté si podía esperar.", en: "I asked him if he could wait." },
+      { es: "Me preguntó si ya había comido.", en: "He asked me if I had already eaten." },
     ],
   },
   {
@@ -1608,6 +1729,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 33,
     examples: [
       { es: "Según él, ya estaba listo.", en: "According to him, it was already ready." },
+      { es: "Según el mapa, está cerca.", en: "According to the map, it’s close." },
     ],
   },
   {
@@ -1618,6 +1740,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 34,
     examples: [
       { es: "Tiene razón en el costo.", en: "He’s right about the cost." },
+      { es: "Tienes razón en eso.", en: "You’re right about that." },
     ],
   },
   {
@@ -1628,6 +1751,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 34,
     examples: [
       { es: "Donde no coincido es en la solución.", en: "Where I don’t agree is on the solution." },
+      { es: "Donde no coincido es en el precio.", en: "Where I don’t agree is on the price." },
     ],
   },
   {
@@ -1638,6 +1762,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 34,
     examples: [
       { es: "Se puede reconocer el problema.", en: "You can acknowledge the problem." },
+      { es: "Tengo que reconocer que te extraño.", en: "I have to admit that I miss you." },
     ],
   },
   {
@@ -1648,6 +1773,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 35,
     examples: [
       { es: "Sí, claro, qué relax.", en: "Yes, of course, so relaxing." },
+      { es: "Qué relax, se nos fue el camión.", en: "So relaxing, we missed the bus." },
     ],
   },
   {
@@ -1658,6 +1784,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 35,
     examples: [
       { es: "No, en serio.", en: "No, seriously." },
+      { es: "No, en serio, sí pasó.", en: "No, seriously, it did happen." },
     ],
   },
   {
@@ -1668,6 +1795,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 35,
     examples: [
       { es: "Era broma.", en: "It was a joke." },
+      { es: "Era broma, no te enojes.", en: "It was a joke, don’t get mad." },
     ],
   },
   {
@@ -1678,6 +1806,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 35,
     examples: [
       { es: "Ya, ya entendí.", en: "Okay, okay, I get it." },
+      { es: "Ya entendí, no hace falta repetirlo.", en: "I get it, you don’t need to repeat it." },
     ],
   },
   {
@@ -1688,6 +1817,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 35,
     examples: [
       { es: "Salimos a las ocho.", en: "We leave at eight." },
+      { es: "¿A qué hora sales?", en: "What time do you leave?" },
+      { es: "Ayer salí tarde.", en: "Yesterday I left late." },
     ],
   },
   {
@@ -1699,6 +1830,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 36,
     examples: [
       { es: "Está cañón, pero sale.", en: "It’s rough, but ok." },
+      { es: "No manches, está cañón.", en: "No way, it’s rough." },
     ],
   },
   {
@@ -1721,6 +1853,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 36,
     examples: [
       { es: "Quedo al pendiente.", en: "I’ll keep an eye on it." },
+      { es: "Quedo al pendiente de su respuesta.", en: "I’ll keep an eye out for your reply." },
     ],
   },
   {
@@ -1731,6 +1864,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 37,
     examples: [
       { es: "El camión se tardó.", en: "The bus took forever." },
+      { es: "Me tardé en el tráfico.", en: "I took a long time in traffic." },
     ],
   },
   {
@@ -1741,6 +1875,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 37,
     examples: [
       { es: "Les marqué y no contestaron.", en: "I called them and they didn’t answer." },
+      { es: "¿Me marcas cuando llegues?", en: "Will you call me when you arrive?" },
     ],
   },
   {
@@ -1762,6 +1897,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 37,
     examples: [
       { es: "Les marqué y no contestaron.", en: "I called them and they didn't answer." },
+      { es: "No contestó el mensaje.", en: "He didn’t answer the message." },
     ],
   },
   {
@@ -1783,6 +1919,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 39,
     examples: [
       { es: "Oye, ¿le movemos la junta?", en: "Hey, can we move the meeting?" },
+      { es: "Oye, ¿le movemos para mañana?", en: "Hey, can we move it to tomorrow?" },
     ],
   },
   {
@@ -1793,6 +1930,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 39,
     examples: [
       { es: "¿Podríamos recorrer la reunión al jueves?", en: "Could we push the meeting to Thursday?" },
+      { es: "¿Podríamos recorrer la cita una hora?", en: "Could we push the appointment an hour?" },
     ],
   },
   {
@@ -1803,6 +1941,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 39,
     examples: [
       { es: "Te mando el correo hoy.", en: "I'll send you the email today." },
+      { es: "¿Ya mandaste el correo?", en: "Did you already send the email?" },
     ],
   },
   {
@@ -1813,6 +1952,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 39,
     examples: [
       { es: "¿Puedes moverla?", en: "Can you move it?" },
+      { es: "Tuvimos que mover la reunión.", en: "We had to move the meeting." },
     ],
   },
   {
@@ -1820,19 +1960,22 @@ export const CONCEPTS: Concept[] = [
     label: "Concedo que",
     kind: "phrase",
     meaning: "I grant that. Opens the other side.",
+    note: "Concedo que is a formal concession. In everyday Mexican talk, reconozco que is more common.",
     introducedIn: 40,
     examples: [
       { es: "Concedo que el costo importa.", en: "I grant that cost matters." },
+      { es: "Concedo que tienes un punto.", en: "I grant that you have a point." },
     ],
   },
   {
     id: "ahora-bien",
     label: "Ahora bien",
     kind: "phrase",
-    meaning: "Now. Turns the argument.",
+    meaning: "That said. Turns the argument.",
     introducedIn: 40,
     examples: [
-      { es: "Ahora bien, no es el único criterio.", en: "Now, it is not the only criterion." },
+      { es: "Ahora bien, no es el único criterio.", en: "That said, it is not the only criterion." },
+      { es: "Ahora bien, falta ver el costo.", en: "That said, we still need to see the cost." },
     ],
   },
   {
@@ -1843,6 +1986,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 40,
     examples: [
       { es: "En cambio, el control sí cambia el negocio.", en: "By contrast, control does change the business." },
+      { es: "En cambio, esta opción es más barata.", en: "By contrast, this option is cheaper." },
     ],
   },
   {
@@ -1853,6 +1997,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 34,
     examples: [
       { es: "Entiendo el argumento.", en: "I understand the argument." },
+      { es: "Entiendo el argumento, pero no coincido.", en: "I understand the argument, but I don’t agree." },
     ],
   },
   {
@@ -1863,6 +2008,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 40,
     examples: [
       { es: "No vendo la mayoría.", en: "I'm not selling the majority." },
+      { es: "No quiero vender la mayoría.", en: "I don’t want to sell the majority stake." },
     ],
   },
   {
@@ -1873,6 +2019,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 40,
     examples: [
       { es: "Por lo tanto, no vendería la mayoría.", en: "Therefore I would not sell the majority." },
+      { es: "Por lo tanto, seguimos como estamos.", en: "Therefore, we stay as we are." },
     ],
   },
   {
@@ -1965,7 +2112,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Sad.",
     introducedIn: 43,
     examples: [
-      { es: "Estoy triste porque se canceló.", en: "I’m sad because it was canceled." }
+      { es: "Estoy triste porque se canceló.", en: "I’m sad because it was canceled." },
+      { es: "Ella está triste hoy.", en: "She is sad today." },
     ],
   },
   {
@@ -1977,7 +2125,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 43,
     examples: [
       { es: "No estoy loco.", en: "I’m not crazy." },
-      { es: "¿Estás loca?", en: "Are you crazy?" }
+      { es: "¿Estás loca?", en: "Are you crazy?" },
+      { es: "Ella está loca de contenta.", en: "She’s crazy happy." },
     ],
   },
   {
@@ -1989,7 +2138,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 43,
     examples: [
       { es: "El libro es viejo.", en: "The book is old." },
-      { es: "Su jefe es viejo.", en: "His boss is old." }
+      { es: "Su jefe es viejo.", en: "His boss is old." },
+      { es: "La casa es vieja.", en: "The house is old." },
     ],
   },
   {
@@ -2001,7 +2151,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 43,
     parentId: "viejo",
     examples: [
-      { es: "Mi abuelo es mayor.", en: "My grandfather is elderly." }
+      { es: "Mi abuelo es mayor.", en: "My grandfather is elderly." },
+      { es: "Mi abuela ya es mayor.", en: "My grandmother is already elderly." },
     ],
   },
   {
@@ -2036,7 +2187,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 43,
     parentId: "primero",
     examples: [
-      { es: "Vivo en el primer piso.", en: "I live on the first floor." }
+      { es: "Vivo en el primer piso.", en: "I live on the first floor." },
+      { es: "Es mi primer día aquí.", en: "It’s my first day here." },
     ],
   },
   {
@@ -2048,7 +2200,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 44,
     examples: [
       { es: "Tengo un celular nuevo.", en: "I have a new phone." },
-      { es: "El depa nuevo es pequeño.", en: "The new apartment is small." }
+      { es: "El depa nuevo es pequeño.", en: "The new apartment is small." },
+      { es: "La chamarra es nueva.", en: "The jacket is new." },
     ],
   },
   {
@@ -2069,7 +2222,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Possible.",
     introducedIn: 44,
     examples: [
-      { es: "¿Es posible pagar menos?", en: "Is it possible to pay less?" }
+      { es: "¿Es posible pagar menos?", en: "Is it possible to pay less?" },
+      { es: "Es posible que llueva.", en: "It’s possible that it will rain." },
     ],
   },
   {
@@ -2080,7 +2234,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 44,
     parentId: "posible",
     examples: [
-      { es: "No es imposible.", en: "It isn’t impossible." }
+      { es: "No es imposible.", en: "It isn’t impossible." },
+      { es: "Es imposible llegar a tiempo.", en: "It’s impossible to arrive on time." },
     ],
   },
   {
@@ -2103,7 +2258,8 @@ export const CONCEPTS: Concept[] = [
     note: "In everyday talk raro is strange. Rare, as in uncommon, is less often the meaning you need.",
     introducedIn: 44,
     examples: [
-      { es: "El otro era raro.", en: "The other one was strange." }
+      { es: "El otro era raro.", en: "The other one was strange." },
+      { es: "Esa pregunta es rara.", en: "That question is strange." },
     ],
   },
   {
@@ -2113,7 +2269,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Normal.",
     introducedIn: 44,
     examples: [
-      { es: "Este es normal.", en: "This one is normal." }
+      { es: "Este es normal.", en: "This one is normal." },
+      { es: "Es normal tener sueño.", en: "It’s normal to be sleepy." },
     ],
   },
   {
@@ -2123,7 +2280,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Necessary.",
     introducedIn: 44,
     examples: [
-      { es: "Es necesario firmar hoy.", en: "It’s necessary to sign today." }
+      { es: "Es necesario firmar hoy.", en: "It’s necessary to sign today." },
+      { es: "No es necesario esperar.", en: "It isn’t necessary to wait." },
     ],
   },
   {
@@ -2135,7 +2293,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 44,
     examples: [
       { es: "Ven rápido.", en: "Come quickly." },
-      { es: "El camión es rápido.", en: "The bus is fast." }
+      { es: "El camión es rápido.", en: "The bus is fast." },
+      { es: "La moto es rápida.", en: "The motorcycle is fast." }
     ],
   },
   {
@@ -2146,7 +2305,8 @@ export const CONCEPTS: Concept[] = [
     note: "Estoy seguro means I am sure. Es seguro means it is safe. The verb chooses the meaning.",
     introducedIn: 44,
     examples: [
-      { es: "Estoy seguro de que sí.", en: "I’m sure that yes." },
+      { es: "Estoy seguro de que sí.", en: "I’m sure of it." },
+      { es: "Estoy segura de que sí.", en: "I’m sure of it." },
       { es: "El barrio es seguro.", en: "The neighborhood is safe." }
     ],
   },
@@ -2158,7 +2318,8 @@ export const CONCEPTS: Concept[] = [
     note: "En México, diferente a is the everyday form.",
     introducedIn: 44,
     examples: [
-      { es: "Es diferente a lo que pensé.", en: "It’s different from what I thought." }
+      { es: "Es diferente a lo que pensé.", en: "It’s different from what I thought." },
+      { es: "Esta camisa es diferente.", en: "This shirt is different." },
     ],
   },
   {
@@ -2169,7 +2330,8 @@ export const CONCEPTS: Concept[] = [
     note: "Familia is singular: la familia llega, not llegan.",
     introducedIn: 45,
     examples: [
-      { es: "Mi familia llega el domingo.", en: "My family arrives on Sunday." }
+      { es: "Mi familia llega el domingo.", en: "My family arrives on Sunday." },
+      { es: "Voy a ver a mi familia.", en: "I’m going to see my family." },
     ],
   },
   {
@@ -2192,7 +2354,8 @@ export const CONCEPTS: Concept[] = [
     note: "Madre is a bit careful. At home people say mamá.",
     introducedIn: 45,
     examples: [
-      { es: "Mi madre trabaja ese día.", en: "My mother works that day." }
+      { es: "Mi madre trabaja ese día.", en: "My mother works that day." },
+      { es: "Mi mamá llega el domingo.", en: "My mom arrives on Sunday." },
     ],
   },
   {
@@ -2203,7 +2366,8 @@ export const CONCEPTS: Concept[] = [
     note: "Hijos can mean sons, or children of either gender.",
     introducedIn: 45,
     examples: [
-      { es: "Mi hijo se queda con mi abuela.", en: "My son stays with my grandmother." }
+      { es: "Mi hijo se queda con mi abuela.", en: "My son stays with my grandmother." },
+      { es: "Tienen dos hijos.", en: "They have two children." },
     ],
   },
   {
@@ -2213,7 +2377,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Daughter.",
     introducedIn: 45,
     examples: [
-      { es: "Mi hija tiene ocho años.", en: "My daughter is eight." }
+      { es: "Mi hija tiene ocho años.", en: "My daughter is eight." },
+      { es: "Su hija estudia aquí.", en: "His daughter studies here." },
     ],
   },
   {
@@ -2223,7 +2388,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Wife.",
     introducedIn: 45,
     examples: [
-      { es: "Mi esposa trabaja el domingo.", en: "My wife works on Sunday." }
+      { es: "Mi esposa trabaja el domingo.", en: "My wife works on Sunday." },
+      { es: "Voy con mi esposa.", en: "I’m going with my wife." },
     ],
   },
   {
@@ -2235,7 +2401,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 45,
     parentId: "esposa",
     examples: [
-      { es: "Él es mi esposo.", en: "He is my husband." }
+      { es: "Él es mi esposo.", en: "He is my husband." },
+      { es: "Mi esposo trabaja hoy.", en: "My husband is working today." },
     ],
   },
   {
@@ -2258,7 +2425,8 @@ export const CONCEPTS: Concept[] = [
     note: "Gente is singular: hay mucha gente.",
     introducedIn: 45,
     examples: [
-      { es: "Hay mucha gente en la terminal.", en: "There are a lot of people at the station." }
+      { es: "Hay mucha gente en la terminal.", en: "There are a lot of people at the station." },
+      { es: "La gente ya se fue.", en: "The people already left." },
     ],
   },
   {
@@ -2268,7 +2436,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Man.",
     introducedIn: 45,
     examples: [
-      { es: "Un hombre preguntó por la salida.", en: "A man asked about the exit." }
+      { es: "Un hombre preguntó por la salida.", en: "A man asked about the exit." },
+      { es: "Ese hombre es mi tío.", en: "That man is my uncle." },
     ],
   },
   {
@@ -2278,7 +2447,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Woman.",
     introducedIn: 45,
     examples: [
-      { es: "Una mujer espera en la puerta.", en: "A woman is waiting at the door." }
+      { es: "Una mujer espera en la puerta.", en: "A woman is waiting at the door." },
+      { es: "Esa mujer es mi jefa.", en: "That woman is my boss." },
     ],
   },
   {
@@ -2300,7 +2470,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Hi.",
     introducedIn: 46,
     examples: [
-      { es: "Hola, ¿cómo estás?", en: "Hi, how are you?" }
+      { es: "Hola, ¿cómo estás?", en: "Hi, how are you?" },
+      { es: "Hola, buen día.", en: "Hi, good morning." },
     ],
   },
   {
@@ -2310,7 +2481,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Good morning.",
     introducedIn: 46,
     examples: [
-      { es: "Hola, buenos días.", en: "Hi, good morning." }
+      { es: "Hola, buenos días.", en: "Hi, good morning." },
+      { es: "Buenos días, ¿cómo está?", en: "Good morning, how are you?" },
     ],
   },
   {
@@ -2321,7 +2493,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 46,
     parentId: "buenos-dias",
     examples: [
-      { es: "Buenas tardes.", en: "Good afternoon." }
+      { es: "Buenas tardes.", en: "Good afternoon." },
+      { es: "Buenas tardes, ¿tiene mesa?", en: "Good afternoon, do you have a table?" },
     ],
   },
   {
@@ -2331,8 +2504,10 @@ export const CONCEPTS: Concept[] = [
     meaning: "Sorry.",
     note: "Perdón is the short sorry. Disculpe is more careful with a stranger.",
     introducedIn: 46,
+    relatedIds: ["disculpe", "lo-siento", "con-permiso"],
     examples: [
-      { es: "Perdón por llegar tarde.", en: "Sorry for arriving late." }
+      { es: "Perdón por llegar tarde.", en: "Sorry for arriving late." },
+      { es: "Perdón, no te vi.", en: "Sorry, I didn’t see you." },
     ],
   },
   {
@@ -2342,7 +2517,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Please.",
     introducedIn: 46,
     examples: [
-      { es: "¿Me pasas la sal, por favor?", en: "Can you pass me the salt, please?" }
+      { es: "¿Me pasas la sal, por favor?", en: "Can you pass me the salt, please?" },
+      { es: "Un café, por favor.", en: "A coffee, please." },
     ],
   },
   {
@@ -2364,7 +2540,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Great. Awesome.",
     introducedIn: 46,
     examples: [
-      { es: "Qué genial que viniste.", en: "How great that you came." }
+      { es: "Qué genial que viniste.", en: "How great that you came." },
+      { es: "Me parece genial.", en: "That sounds great to me." },
     ],
   },
   {
@@ -2375,7 +2552,8 @@ export const CONCEPTS: Concept[] = [
     note: "Suerte on its own is good luck. Tener suerte is to be lucky.",
     introducedIn: 46,
     examples: [
-      { es: "Suerte en la junta.", en: "Good luck in the meeting." }
+      { es: "Suerte en la junta.", en: "Good luck in the meeting." },
+      { es: "Tuve mucha suerte.", en: "I was very lucky." },
     ],
   },
   {
@@ -2386,7 +2564,8 @@ export const CONCEPTS: Concept[] = [
     note: "Adiós is a real goodbye. Nos vemos is the lighter I’ll see you.",
     introducedIn: 46,
     examples: [
-      { es: "Adiós, nos vemos.", en: "Bye, see you." }
+      { es: "Adiós, nos vemos.", en: "Bye, see you." },
+      { es: "Adiós, que te vaya bien.", en: "Goodbye, take care." },
     ],
   },
   {
@@ -2396,7 +2575,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Thank you.",
     introducedIn: 46,
     examples: [
-      { es: "Gracias. No hay de qué.", en: "Thanks. Don’t mention it." }
+      { es: "Gracias. No hay de qué.", en: "Thanks. Don’t mention it." },
+      { es: "Muchas gracias por venir.", en: "Thank you very much for coming." },
     ],
   },
   {
@@ -2419,7 +2599,8 @@ export const CONCEPTS: Concept[] = [
     note: "Mirar is to look. Ver is to see.",
     introducedIn: 47,
     examples: [
-      { es: "Mira, no encuentro las llaves.", en: "Look, I can’t find the keys." }
+      { es: "Mira, no encuentro las llaves.", en: "Look, I can’t find the keys." },
+      { es: "Estoy mirando el mapa.", en: "I’m looking at the map." },
     ],
   },
   {
@@ -2430,7 +2611,8 @@ export const CONCEPTS: Concept[] = [
     note: "The stem changes: encuentro, encuentras, encuentra.",
     introducedIn: 47,
     examples: [
-      { es: "No encuentro el teléfono.", en: "I can’t find the phone." }
+      { es: "No encuentro el teléfono.", en: "I can’t find the phone." },
+      { es: "¿Encontraste las llaves?", en: "Did you find the keys?" },
     ],
   },
   {
@@ -2441,7 +2623,8 @@ export const CONCEPTS: Concept[] = [
     note: "Escuchar is to listen. Oír is to hear.",
     introducedIn: 47,
     examples: [
-      { es: "Escucha un momento.", en: "Listen for a moment." }
+      { es: "Escucha un momento.", en: "Listen for a moment." },
+      { es: "No te escucho bien.", en: "I can’t hear you well." },
     ],
   },
   {
@@ -2452,7 +2635,8 @@ export const CONCEPTS: Concept[] = [
     note: "In everyday Mexican Spanish, entrar a: entro a la cocina.",
     introducedIn: 47,
     examples: [
-      { es: "Entra a la cocina.", en: "Go into the kitchen." }
+      { es: "Entra a la cocina.", en: "Go into the kitchen." },
+      { es: "Entré a la casa sin llaves.", en: "I went into the house without keys." },
     ],
   },
   {
@@ -2463,7 +2647,8 @@ export const CONCEPTS: Concept[] = [
     note: "Buscar already includes for. Busco las llaves, not busco para las llaves.",
     introducedIn: 47,
     examples: [
-      { es: "Busca en la cocina.", en: "Look in the kitchen." }
+      { es: "Busca en la cocina.", en: "Look in the kitchen." },
+      { es: "Estoy buscando mi celular.", en: "I’m looking for my cell phone." },
     ],
   },
   {
@@ -2473,6 +2658,7 @@ export const CONCEPTS: Concept[] = [
     meaning: "To put.",
     note: "Poner is irregular: pongo, pones, pone. The tú command is pon.",
     introducedIn: 47,
+    relatedIds: ["ponerse"],
     examples: [
       { es: "Yo pongo el agua.", en: "I’ll put the water on." },
       { es: "Ponlo en la mesa.", en: "Put it on the table." }
@@ -2486,7 +2672,8 @@ export const CONCEPTS: Concept[] = [
     note: "Ayudar a + person or infinitive: te ayudo a buscar.",
     introducedIn: 47,
     examples: [
-      { es: "Te ayudo a buscar.", en: "I’ll help you look." }
+      { es: "Te ayudo a buscar.", en: "I’ll help you look." },
+      { es: "¿Me ayudas con esto?", en: "Can you help me with this?" },
     ],
   },
   {
@@ -2496,7 +2683,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "To buy.",
     introducedIn: 47,
     examples: [
-      { es: "Hay que comprar otras.", en: "We have to buy others." }
+      { es: "Hay que comprar otras.", en: "We have to buy others." },
+      { es: "Compré pan en la tienda.", en: "I bought bread at the store." },
     ],
   },
   {
@@ -2518,7 +2706,8 @@ export const CONCEPTS: Concept[] = [
     note: "Ropa is singular: la ropa está limpia.",
     introducedIn: 48,
     examples: [
-      { es: "Dejé la ropa en la cama.", en: "I left the clothes on the bed." }
+      { es: "Dejé la ropa en la cama.", en: "I left the clothes on the bed." },
+      { es: "Tengo que lavar la ropa.", en: "I have to wash the clothes." },
     ],
   },
   {
@@ -2528,7 +2717,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Bed.",
     introducedIn: 48,
     examples: [
-      { es: "La cama es pequeña.", en: "The bed is small." }
+      { es: "La cama es pequeña.", en: "The bed is small." },
+      { es: "Ya me voy a la cama.", en: "I’m going to bed now." },
     ],
   },
   {
@@ -2538,7 +2728,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Book.",
     introducedIn: 48,
     examples: [
-      { es: "El libro está en el baño.", en: "The book is in the bathroom." }
+      { es: "El libro está en el baño.", en: "The book is in the bathroom." },
+      { es: "Estoy leyendo un libro.", en: "I’m reading a book." },
     ],
   },
   {
@@ -2548,7 +2739,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Bathroom.",
     introducedIn: 48,
     examples: [
-      { es: "Voy al baño.", en: "I’m going to the bathroom." }
+      { es: "Voy al baño.", en: "I’m going to the bathroom." },
+      { es: "El baño está ocupado.", en: "The bathroom is occupied." },
     ],
   },
   {
@@ -2558,7 +2750,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Food, or a meal.",
     introducedIn: 48,
     examples: [
-      { es: "La comida está en la mesa.", en: "The food is on the table." }
+      { es: "La comida está en la mesa.", en: "The food is on the table." },
+      { es: "¿Ya está la comida?", en: "Is the food ready yet?" },
     ],
   },
   {
@@ -2568,8 +2761,10 @@ export const CONCEPTS: Concept[] = [
     meaning: "Phone.",
     note: "Teléfono is the general word. For a mobile, people usually say celular.",
     introducedIn: 48,
+    relatedIds: ["celular"],
     examples: [
-      { es: "¿Me pasas el teléfono?", en: "Can you pass me the phone?" }
+      { es: "¿Me pasas el teléfono?", en: "Can you pass me the phone?" },
+      { es: "El teléfono está sonando.", en: "The phone is ringing." },
     ],
   },
   {
@@ -2580,7 +2775,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 48,
     parentId: "telefono",
     examples: [
-      { es: "El celular no tiene batería.", en: "The phone has no battery." }
+      { es: "El celular no tiene batería.", en: "The phone has no battery." },
+      { es: "Dejé el celular en el carro.", en: "I left the cell phone in the car." },
     ],
   },
   {
@@ -2590,7 +2786,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Store.",
     introducedIn: 48,
     examples: [
-      { es: "Voy a la tienda.", en: "I’m going to the store." }
+      { es: "Voy a la tienda.", en: "I’m going to the store." },
+      { es: "La tienda cierra a las nueve.", en: "The store closes at nine." },
     ],
   },
   {
@@ -2600,7 +2797,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "School.",
     introducedIn: 48,
     examples: [
-      { es: "Luego voy a la escuela.", en: "Then I’m going to the school." }
+      { es: "Luego voy a la escuela.", en: "Then I’m going to the school." },
+      { es: "Mis hijos van a la escuela.", en: "My kids go to school." },
     ],
   },
   {
@@ -2611,7 +2809,8 @@ export const CONCEPTS: Concept[] = [
     note: "Carro is the everyday word in Mexico.",
     introducedIn: 48,
     examples: [
-      { es: "El carro está afuera.", en: "The car is outside." }
+      { es: "El carro está afuera.", en: "The car is outside." },
+      { es: "Voy en carro.", en: "I’m going by car." },
     ],
   },
   {
@@ -2623,7 +2822,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 48,
     parentId: "carro",
     examples: [
-      { es: "El coche está en la calle.", en: "The car is on the street." }
+      { es: "El coche está en la calle.", en: "The car is on the street." },
+      { es: "Dejé el coche en el estacionamiento.", en: "I left the car in the parking lot." },
     ],
   },
   {
@@ -2633,7 +2833,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Door.",
     introducedIn: 48,
     examples: [
-      { es: "Cierra la puerta del baño.", en: "Close the bathroom door." }
+      { es: "Cierra la puerta del baño.", en: "Close the bathroom door." },
+      { es: "Alguien tocó la puerta.", en: "Someone knocked on the door." },
     ],
   },
   {
@@ -2644,7 +2845,8 @@ export const CONCEPTS: Concept[] = [
     note: "Demasiado caliente is too hot. Muy caliente is very hot.",
     introducedIn: 49,
     examples: [
-      { es: "El café está demasiado caliente.", en: "The coffee is too hot." }
+      { es: "El café está demasiado caliente.", en: "The coffee is too hot." },
+      { es: "Hay demasiada gente.", en: "There are too many people." },
     ],
   },
   {
@@ -2654,7 +2856,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Minute.",
     introducedIn: 49,
     examples: [
-      { es: "Espera un minuto.", en: "Wait a minute." }
+      { es: "Espera un minuto.", en: "Wait a minute." },
+      { es: "Llego en cinco minutos.", en: "I’ll be there in five minutes." },
     ],
   },
   {
@@ -2664,7 +2867,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Always.",
     introducedIn: 49,
     examples: [
-      { es: "Siempre pido el de olla.", en: "I always order the pot coffee." }
+      { es: "Siempre pido el de olla.", en: "I always order the pot coffee." },
+      { es: "Siempre llego temprano.", en: "I always arrive early." },
     ],
   },
   {
@@ -2675,7 +2879,8 @@ export const CONCEPTS: Concept[] = [
     note: "Todavía no means still not, or not yet.",
     introducedIn: 49,
     examples: [
-      { es: "Todavía no llega.", en: "It still hasn’t arrived." }
+      { es: "Todavía no llega.", en: "It still hasn’t arrived." },
+      { es: "Todavía estoy aquí.", en: "I’m still here." },
     ],
   },
   {
@@ -2697,7 +2902,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Quite. Enough.",
     introducedIn: 49,
     examples: [
-      { es: "Está bastante lejos.", en: "It’s pretty far." }
+      { es: "Está bastante lejos.", en: "It’s pretty far." },
+      { es: "Hay bastante comida.", en: "There’s plenty of food." },
     ],
   },
   {
@@ -2707,7 +2913,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Besides. Also.",
     introducedIn: 49,
     examples: [
-      { es: "Además, cierra pronto.", en: "Besides, it closes soon." }
+      { es: "Además, cierra pronto.", en: "Besides, it closes soon." },
+      { es: "Además, no tengo efectivo.", en: "Besides, I don’t have cash." },
     ],
   },
   {
@@ -2717,7 +2924,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Soon.",
     introducedIn: 49,
     examples: [
-      { es: "Llego pronto.", en: "I’ll arrive soon." }
+      { es: "Llego pronto.", en: "I’ll arrive soon." },
+      { es: "Nos vemos pronto.", en: "See you soon." },
     ],
   },
   {
@@ -2727,7 +2935,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Up. Upstairs.",
     introducedIn: 49,
     examples: [
-      { es: "El baño está arriba.", en: "The bathroom is upstairs." }
+      { es: "El baño está arriba.", en: "The bathroom is upstairs." },
+      { es: "Mira hacia arriba.", en: "Look up." },
     ],
   },
   {
@@ -2738,7 +2947,8 @@ export const CONCEPTS: Concept[] = [
     note: "A la derecha is on the right.",
     introducedIn: 49,
     examples: [
-      { es: "Está a la derecha.", en: "It’s on the right." }
+      { es: "Está a la derecha.", en: "It’s on the right." },
+      { es: "Sigue derecho y luego a la derecha.", en: "Go straight and then to the right." },
     ],
   },
   {
@@ -2750,7 +2960,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 49,
     parentId: "derecha",
     examples: [
-      { es: "Gira a la izquierda.", en: "Turn left." }
+      { es: "Gira a la izquierda.", en: "Turn left." },
+      { es: "La tienda está a la izquierda.", en: "The store is on the left." },
     ],
   },
   {
@@ -2760,7 +2971,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Inside.",
     introducedIn: 49,
     examples: [
-      { es: "La caja está adentro.", en: "The register is inside." }
+      { es: "La caja está adentro.", en: "The register is inside." },
+      { es: "Pasa adentro, por favor.", en: "Come inside, please." },
     ],
   },
   {
@@ -2771,7 +2983,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 49,
     parentId: "adentro",
     examples: [
-      { es: "No está afuera.", en: "It isn’t outside." }
+      { es: "No está afuera.", en: "It isn’t outside." },
+      { es: "Te espero afuera.", en: "I’ll wait for you outside." },
     ],
   },
   {
@@ -2782,7 +2995,8 @@ export const CONCEPTS: Concept[] = [
     note: "Último usually comes before the noun: la última vez.",
     introducedIn: 50,
     examples: [
-      { es: "Es la última vez.", en: "It’s the last time." }
+      { es: "Es la última vez.", en: "It’s the last time." },
+      { es: "El último tren sale a las once.", en: "The last train leaves at eleven." },
     ],
   },
   {
@@ -2805,7 +3019,8 @@ export const CONCEPTS: Concept[] = [
     note: "Segundo is second in order. It can also mean a second of time.",
     introducedIn: 50,
     examples: [
-      { es: "Pedí el segundo.", en: "I ordered the second one." }
+      { es: "Pedí el segundo.", en: "I ordered the second one." },
+      { es: "Espera un segundo.", en: "Wait a second." },
     ],
   },
   {
@@ -2815,7 +3030,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Correct. Right.",
     introducedIn: 50,
     examples: [
-      { es: "La respuesta es correcta.", en: "The answer is correct." }
+      { es: "La respuesta es correcta.", en: "The answer is correct." },
+      { es: "Sí, es correcto.", en: "Yes, that’s correct." },
     ],
   },
   {
@@ -2825,7 +3041,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Pretty.",
     introducedIn: 50,
     examples: [
-      { es: "El vaso es bonito.", en: "The glass is pretty." }
+      { es: "El vaso es bonito.", en: "The glass is pretty." },
+      { es: "La casa es bonita.", en: "The house is pretty." },
     ],
   },
   {
@@ -2836,7 +3053,8 @@ export const CONCEPTS: Concept[] = [
     note: "Próximo usually comes before the noun: la próxima semana.",
     introducedIn: 50,
     examples: [
-      { es: "La próxima semana vuelvo.", en: "Next week I’ll come back." }
+      { es: "La próxima semana vuelvo.", en: "Next week I’ll come back." },
+      { es: "El próximo mes nos mudamos.", en: "Next month we’re moving." },
     ],
   },
   {
@@ -2844,9 +3062,11 @@ export const CONCEPTS: Concept[] = [
     label: "Perfecto",
     kind: "word",
     meaning: "Perfect.",
+    note: "In a shop or cafe, el trato can mean the way they treated you.",
     introducedIn: 50,
     examples: [
-      { es: "El trato fue perfecto.", en: "The service was perfect." }
+      { es: "El trato fue perfecto.", en: "The service was perfect." },
+      { es: "Perfecto, nos vemos ahí.", en: "Perfect, see you there." },
     ],
   },
   {
@@ -2858,6 +3078,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 50,
     examples: [
       { es: "El lugar está tranquilo.", en: "The place is calm." },
+      { es: "Ella está tranquila.", en: "She is calm." },
       { es: "Tranquilo, no pasa nada.", en: "Don’t worry, it’s fine." }
     ],
   },
@@ -2868,7 +3089,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Beautiful.",
     introducedIn: 50,
     examples: [
-      { es: "La taza es hermosa.", en: "The cup is beautiful." }
+      { es: "La taza es hermosa.", en: "The cup is beautiful." },
+      { es: "El parque es hermoso.", en: "The park is beautiful." },
     ],
   },
   {
@@ -2879,7 +3101,8 @@ export const CONCEPTS: Concept[] = [
     note: "Juntos means together. It is not the noun junta, a meeting.",
     introducedIn: 50,
     examples: [
-      { es: "Vinimos juntos.", en: "We came together." }
+      { es: "Vinimos juntos.", en: "We came together." },
+      { es: "Vamos juntos.", en: "Let’s go together." },
     ],
   },
   {
@@ -2890,7 +3113,8 @@ export const CONCEPTS: Concept[] = [
     note: "Colors follow the noun and agree: una camisa negra.",
     introducedIn: 51,
     examples: [
-      { es: "Quiero la camisa negra.", en: "I want the black shirt." }
+      { es: "Quiero la camisa negra.", en: "I want the black shirt." },
+      { es: "El carro es negro.", en: "The car is black." },
     ],
   },
   {
@@ -2900,7 +3124,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "White.",
     introducedIn: 51,
     examples: [
-      { es: "No la blanca.", en: "Not the white one." }
+      { es: "No la blanca.", en: "Not the white one." },
+      { es: "Quiero el pan blanco.", en: "I want the white bread." },
     ],
   },
   {
@@ -2910,7 +3135,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Red.",
     introducedIn: 51,
     examples: [
-      { es: "La roja es más larga.", en: "The red one is longer." }
+      { es: "La roja es más larga.", en: "The red one is longer." },
+      { es: "El semáforo está en rojo.", en: "The light is red." },
     ],
   },
   {
@@ -2921,7 +3147,8 @@ export const CONCEPTS: Concept[] = [
     note: "Largo is long. A person’s height uses alto, not largo.",
     introducedIn: 51,
     examples: [
-      { es: "La calle es larga.", en: "The street is long." }
+      { es: "La calle es larga.", en: "The street is long." },
+      { es: "El día fue muy largo.", en: "The day was very long." },
     ],
   },
   {
@@ -2931,7 +3158,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Special.",
     introducedIn: 51,
     examples: [
-      { es: "Es un café especial.", en: "It’s a special coffee." }
+      { es: "Es un café especial.", en: "It’s a special coffee." },
+      { es: "Hoy es un día especial.", en: "Today is a special day." },
     ],
   },
   {
@@ -2941,7 +3169,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Interesting.",
     introducedIn: 51,
     examples: [
-      { es: "Es una pregunta interesante.", en: "It’s an interesting question." }
+      { es: "Es una pregunta interesante.", en: "It’s an interesting question." },
+      { es: "El libro está interesante.", en: "The book is interesting." },
     ],
   },
   {
@@ -2951,7 +3180,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Poor.",
     introducedIn: 51,
     examples: [
-      { es: "El barrio no es pobre.", en: "The neighborhood isn’t poor." }
+      { es: "El barrio no es pobre.", en: "The neighborhood isn’t poor." },
+      { es: "Pobre, se le olvidó.", en: "Poor thing, he forgot." },
     ],
   },
   {
@@ -2962,7 +3192,8 @@ export const CONCEPTS: Concept[] = [
     note: "Peor is worse. Mejor is better.",
     introducedIn: 51,
     examples: [
-      { es: "Hoy el café está peor.", en: "Today the coffee is worse." }
+      { es: "Hoy el café está peor.", en: "Today the coffee is worse." },
+      { es: "Esto es peor de lo que pensé.", en: "This is worse than I thought." },
     ],
   },
   {
@@ -2973,7 +3204,8 @@ export const CONCEPTS: Concept[] = [
     note: "A place that is open takes estar: la tienda está abierta.",
     introducedIn: 51,
     examples: [
-      { es: "La tienda está abierta.", en: "The store is open." }
+      { es: "La tienda está abierta.", en: "The store is open." },
+      { es: "El banco está abierto.", en: "The bank is open." },
     ],
   },
   {
@@ -2983,7 +3215,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Closed.",
     introducedIn: 51,
     examples: [
-      { es: "A las ocho está cerrada.", en: "At eight it’s closed." }
+      { es: "A las ocho está cerrada.", en: "At eight it’s closed." },
+      { es: "El banco ya está cerrado.", en: "The bank is already closed." },
     ],
   },
   {
@@ -2994,7 +3227,8 @@ export const CONCEPTS: Concept[] = [
     note: "Duro is hard to the touch. A hard day is un día duro.",
     introducedIn: 51,
     examples: [
-      { es: "El pan está duro.", en: "The bread is hard." }
+      { es: "El pan está duro.", en: "The bread is hard." },
+      { es: "Fue un día duro.", en: "It was a hard day." },
     ],
   },
   {
@@ -3005,7 +3239,8 @@ export const CONCEPTS: Concept[] = [
     note: "Lindo is very common in Mexico.",
     introducedIn: 51,
     examples: [
-      { es: "Qué día tan lindo.", en: "What a lovely day." }
+      { es: "Qué día tan lindo.", en: "What a lovely day." },
+      { es: "Qué casa tan linda.", en: "What a pretty house." },
     ],
   },
   {
@@ -3017,6 +3252,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "La película es divertida.", en: "The movie is fun." },
+      { es: "El juego está divertido.", en: "The game is fun." },
     ],
   },
   {
@@ -3028,6 +3264,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "Mi hermano es gracioso.", en: "My brother is funny." },
+      { es: "Mi hermana es graciosa.", en: "My sister is funny." },
     ],
   },
   {
@@ -3038,6 +3275,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "La señora es muy amable.", en: "The woman is very kind." },
+      { es: "El mesero fue muy amable.", en: "The waiter was very kind." },
     ],
   },
   {
@@ -3048,6 +3286,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "Es una pregunta inteligente.", en: "It’s a smart question." },
+      { es: "Tu hijo es muy inteligente.", en: "Your son is very smart." },
     ],
   },
   {
@@ -3058,6 +3297,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "El tráfico está horrible.", en: "The traffic is horrible." },
+      { es: "La película estuvo horrible.", en: "The movie was horrible." },
     ],
   },
   {
@@ -3068,6 +3308,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "Tuve un día terrible.", en: "I had a terrible day." },
+      { es: "Hace un frío terrible.", en: "It’s terribly cold." },
     ],
   },
   {
@@ -3078,6 +3319,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "El servicio fue excelente.", en: "The service was excellent." },
+      { es: "La comida estuvo excelente.", en: "The food was excellent." },
     ],
   },
   {
@@ -3088,6 +3330,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "Qué idea tan fantástica.", en: "What a fantastic idea." },
+      { es: "El concierto fue fantástico.", en: "The concert was fantastic." },
     ],
   },
   {
@@ -3098,6 +3341,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "Fue un viaje maravilloso.", en: "It was a wonderful trip." },
+      { es: "Qué noticia tan maravillosa.", en: "What wonderful news." },
     ],
   },
   {
@@ -3109,6 +3353,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "La siguiente calle es Reforma.", en: "The next street is Reforma." },
+      { es: "El siguiente es el mío.", en: "The next one is mine." },
     ],
   },
   {
@@ -3119,6 +3364,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "La tarde está agradable.", en: "The afternoon is pleasant." },
+      { es: "Es una persona agradable.", en: "He’s a pleasant person." },
     ],
   },
   {
@@ -3129,6 +3375,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "Es una receta simple.", en: "It’s a simple recipe." },
+      { es: "Es un cambio simple.", en: "It’s a simple change." },
     ],
   },
   {
@@ -3139,6 +3386,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "Qué lugar tan precioso.", en: "What a lovely place." },
+      { es: "Qué vestido tan precioso.", en: "What a lovely dress." },
     ],
   },
   {
@@ -3150,6 +3398,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "No seas tonto.", en: "Don’t be silly." },
+      { es: "No seas tonta.", en: "Don’t be silly." },
     ],
   },
   {
@@ -3161,6 +3410,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 52,
     examples: [
       { es: "Ya estoy preparado.", en: "I’m ready now." },
+      { es: "Ella ya está preparada.", en: "She’s already ready." },
     ],
   },
   {
@@ -3172,6 +3422,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Estoy muerto de cansancio.", en: "I’m dead tired." },
+      { es: "Estoy muerta de cansancio.", en: "I’m dead tired." },
     ],
   },
   {
@@ -3183,6 +3434,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Querida Ana, gracias por esperar.", en: "Dear Ana, thanks for waiting." },
+      { es: "Querido Luis, gracias por venir.", en: "Dear Luis, thanks for coming." },
     ],
   },
   {
@@ -3193,6 +3445,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Esa es la verdadera razón.", en: "That is the real reason." },
+      { es: "Ese es su verdadero nombre.", en: "That is his real name." },
     ],
   },
   {
@@ -3204,6 +3457,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Ella es capaz de hacerlo.", en: "She is able to do it." },
+      { es: "Soy capaz de hacerlo solo.", en: "I’m able to do it myself." },
     ],
   },
   {
@@ -3214,6 +3468,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Esa calle es peligrosa de noche.", en: "That street is dangerous at night." },
+      { es: "Ese perro es peligroso.", en: "That dog is dangerous." },
     ],
   },
   {
@@ -3224,6 +3479,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Estoy perdido.", en: "I’m lost." },
+      { es: "Estoy perdida.", en: "I’m lost." },
     ],
   },
   {
@@ -3234,6 +3490,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Estás equivocado.", en: "You’re wrong." },
+      { es: "Estás equivocada.", en: "You’re wrong." },
     ],
   },
   {
@@ -3244,6 +3501,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Ese billete es falso.", en: "That bill is fake." },
+      { es: "Esa noticia es falsa.", en: "That news is false." },
     ],
   },
   {
@@ -3255,6 +3513,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Estoy orgulloso de ti.", en: "I’m proud of you." },
+      { es: "Estoy orgullosa de ti.", en: "I’m proud of you." },
     ],
   },
   {
@@ -3266,6 +3525,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Tengo mi propio carro.", en: "I have my own car." },
+      { es: "Tiene su propia casa.", en: "She has her own house." },
     ],
   },
   {
@@ -3276,6 +3536,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Es un error humano.", en: "It’s a human error." },
+      { es: "Es una reacción humana.", en: "It’s a human reaction." },
     ],
   },
   {
@@ -3286,6 +3547,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Todavía no es oficial.", en: "It isn’t official yet." },
+      { es: "Ya salió la lista oficial.", en: "The official list is already out." },
     ],
   },
   {
@@ -3296,6 +3558,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Nos vemos en un lugar público.", en: "We’ll meet in a public place." },
+      { es: "Es un parque público.", en: "It’s a public park." },
     ],
   },
   {
@@ -3307,6 +3570,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Fue un error estúpido.", en: "It was a stupid mistake." },
+      { es: "No seas estúpida.", en: "Don’t be stupid." },
     ],
   },
   {
@@ -3318,6 +3582,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 53,
     examples: [
       { es: "Qué comentario tan idiota.", en: "What an idiotic comment." },
+      { es: "No seas idiota.", en: "Don’t be an idiot." },
     ],
   },
   {
@@ -3327,6 +3592,7 @@ export const CONCEPTS: Concept[] = [
     meaning: "Excuse me. Coming through.",
     note: "Say con permiso before you pass someone or enter a space. It is not an apology for a bump.",
     introducedIn: 54,
+    relatedIds: ["perdon", "disculpe", "lo-siento"],
     examples: [
       { es: "Con permiso, ¿me deja pasar?", en: "Excuse me, can I get by?" },
       { es: "Con permiso, voy a bajar.", en: "Excuse me, I’m getting off." }
@@ -3339,6 +3605,7 @@ export const CONCEPTS: Concept[] = [
     meaning: "I’m sorry.",
     note: "Lo siento is a real apology. Perdón is the small sorry after a bump or an interruption.",
     introducedIn: 54,
+    relatedIds: ["perdon", "disculpe", "con-permiso"],
     examples: [
       { es: "Lo siento, llegué tarde.", en: "I’m sorry, I arrived late." },
       { es: "Lo siento mucho.", en: "I’m very sorry." }
@@ -3351,6 +3618,7 @@ export const CONCEPTS: Concept[] = [
     meaning: "Excuse me.",
     note: "Disculpe is the careful usted form with a stranger. It can open a request or follow a small mistake.",
     introducedIn: 54,
+    relatedIds: ["disculpa", "con-permiso", "lo-siento"],
     examples: [
       { es: "Disculpe, no lo vi.", en: "Excuse me, I didn’t see you." },
       { es: "Disculpe, ¿me deja pasar?", en: "Excuse me, can I get by?" }
@@ -3365,7 +3633,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 54,
     parentId: "disculpe",
     examples: [
-      { es: "Disculpa, ¿me dejas pasar?", en: "Sorry, can you let me by?" }
+      { es: "Disculpa, ¿me dejas pasar?", en: "Sorry, can you let me by?" },
+      { es: "Disculpa, ¿qué hora es?", en: "Sorry, what time is it?" },
     ],
   },
   {
@@ -3401,7 +3670,8 @@ export const CONCEPTS: Concept[] = [
     note: "Adelante lets the other person go first, through a door or into a room.",
     introducedIn: 54,
     examples: [
-      { es: "Adelante.", en: "Go ahead." }
+      { es: "Adelante.", en: "Go ahead." },
+      { es: "Adelante, pasa.", en: "Go ahead, come in." },
     ],
   },
   {
@@ -3412,7 +3682,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 54,
     parentId: "adelante",
     examples: [
-      { es: "Pase usted.", en: "After you." }
+      { es: "Pase usted.", en: "After you." },
+      { es: "Pase usted primero.", en: "You go first." },
     ],
   },
   {
@@ -3423,7 +3694,8 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 54,
     parentId: "adelante",
     examples: [
-      { es: "Después de usted.", en: "After you." }
+      { es: "Después de usted.", en: "After you." },
+      { es: "No, después de usted.", en: "No, after you." },
     ],
   },
   {
@@ -3434,7 +3706,8 @@ export const CONCEPTS: Concept[] = [
     note: "No pasa nada is the usual answer to a small sorry.",
     introducedIn: 54,
     examples: [
-      { es: "No pasa nada.", en: "It’s fine. No harm done." }
+      { es: "No pasa nada.", en: "It’s fine. No harm done." },
+      { es: "No pasa nada, de verdad.", en: "It’s fine, really." },
     ],
   },
   {
@@ -3445,7 +3718,8 @@ export const CONCEPTS: Concept[] = [
     note: "Sin querer means you did not mean to do it.",
     introducedIn: 54,
     examples: [
-      { es: "Perdón, fue sin querer.", en: "Sorry, it was an accident." }
+      { es: "Perdón, fue sin querer.", en: "Sorry, it was an accident." },
+      { es: "Fue sin querer, lo juro.", en: "It was an accident, I swear." },
     ],
   },
   {
@@ -3455,7 +3729,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Careful.",
     introducedIn: 54,
     examples: [
-      { es: "Cuidado.", en: "Careful." }
+      { es: "Cuidado.", en: "Careful." },
+      { es: "Cuidado con el escalón.", en: "Watch the step." },
     ],
   },
   {
@@ -3466,7 +3741,8 @@ export const CONCEPTS: Concept[] = [
     note: "No se preocupe is usted. No te preocupes is tú.",
     introducedIn: 54,
     examples: [
-      { es: "No se preocupe.", en: "Don’t worry." }
+      { es: "No se preocupe.", en: "Don’t worry." },
+      { es: "No te preocupes.", en: "Don’t worry." },
     ],
   },
   {
@@ -3497,12 +3773,27 @@ export const CONCEPTS: Concept[] = [
     id: "desde-ya",
     label: "Desde ya",
     kind: "phrase",
-    meaning: "Thanks in advance. Also of course.",
-    note: "Desde ya, gracias thanks someone before they help. Claro, desde ya is closer to of course.",
+    meaning: "Thanks in advance.",
+    note: "Desde ya, muchas gracias is a thanks-in-advance you will hear, especially in Argentina and Uruguay. In Mexico the usual form is gracias de antemano.",
     introducedIn: 56,
+    relatedIds: ["gracias-de-antemano"],
     examples: [
       { es: "Desde ya, muchas gracias.", en: "Thanks so much in advance." },
-      { es: "Claro, desde ya.", en: "Sure, of course." },
+      { es: "Desde ya, te agradezco.", en: "Thank you in advance." },
+    ],
+  },
+  {
+    id: "gracias-de-antemano",
+    label: "Gracias de antemano",
+    kind: "phrase",
+    meaning: "Thanks in advance. The usual Mexican form.",
+    note: "Use gracias de antemano or de antemano, gracias when you thank someone before they help.",
+    introducedIn: 56,
+    parentId: "desde-ya",
+    relatedIds: ["desde-ya"],
+    examples: [
+      { es: "Gracias de antemano por tu ayuda.", en: "Thanks in advance for your help." },
+      { es: "De antemano, gracias por venir.", en: "Thanks in advance for coming." },
     ],
   },
   {
@@ -3534,7 +3825,7 @@ export const CONCEPTS: Concept[] = [
     label: "Tal vez",
     kind: "phrase",
     meaning: "Maybe.",
-    note: "Tal vez can take either mood. Subjunctive keeps the maybe open. Indicative means you lean toward yes.",
+    note: "Tal vez can take either mood. Subjunctive keeps the maybe open. Indicative means you think it is more likely.",
     introducedIn: 56,
     examples: [
       { es: "Tal vez empiecen tarde.", en: "Maybe they’ll start late." },
@@ -3559,7 +3850,7 @@ export const CONCEPTS: Concept[] = [
     label: "Tal vez + indicative",
     kind: "pattern",
     meaning: "Maybe, and you think it is likely.",
-    note: "Use the ordinary present or future when you lean toward yes.",
+    note: "Use the ordinary present or future when you think the maybe is more likely.",
     introducedIn: 56,
     parentId: "tal-vez",
     examples: [
@@ -3624,7 +3915,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 57,
     examples: [
       { es: "Cada vez más gente llega tarde.", en: "More and more people arrive late." },
-      { es: "Cada vez más caro está el café.", en: "Coffee is getting more and more expensive." },
+      { es: "El café está cada vez más caro.", en: "Coffee is getting more and more expensive." },
     ],
   },
   {
@@ -3636,7 +3927,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 57,
     parentId: "cada-vez-mas",
     examples: [
-      { es: "Cada vez menos tiempo tengo.", en: "I have less and less time." },
+      { es: "Tengo cada vez menos tiempo.", en: "I have less and less time." },
       { es: "Cada vez menos gente viene.", en: "Fewer and fewer people come." },
     ],
   },
@@ -3673,6 +3964,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 57,
     examples: [
       { es: "Por alguna razón no contestó.", en: "For some reason he didn’t answer." },
+      { es: "Por alguna razón no llegó.", en: "For some reason it didn’t arrive." },
     ],
   },
   {
@@ -3732,6 +4024,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 58,
     examples: [
       { es: "Hablamos desde la mañana hasta la noche.", en: "We talked from morning to night." },
+      { es: "Trabajo desde las nueve hasta las seis.", en: "I work from nine to six." },
     ],
   },
   {
@@ -3755,6 +4048,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 58,
     examples: [
       { es: "Está claro que no están.", en: "It’s clear that they aren’t here." },
+      { es: "Está claro que hay que esperar.", en: "It’s clear that we have to wait." },
     ],
   },
   {
@@ -3778,6 +4072,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 58,
     examples: [
       { es: "Lo más difícil para mí es esperar.", en: "The hardest thing for me is waiting." },
+      { es: "Lo más difícil ya pasó.", en: "The hardest part is already over." },
     ],
   },
   {
@@ -3789,6 +4084,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 58,
     examples: [
       { es: "Lo busqué por todas partes.", en: "I looked for it everywhere." },
+      { es: "Hay puestos por todas partes.", en: "There are stalls everywhere." },
     ],
   },
   {
@@ -3825,6 +4121,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "hacerlo",
     examples: [
       { es: "Al hacerlo, avísame.", en: "When you do it, let me know." },
+      { es: "Al salir, cierra la puerta.", en: "When you leave, close the door." },
     ],
   },
   {
@@ -3884,6 +4181,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 59,
     examples: [
       { es: "¿Y tú qué haces aquí?", en: "And what are you doing here?" },
+      { es: "¿Qué haces aquí tan tarde?", en: "What are you doing here so late?" },
     ],
   },
   {
@@ -3932,6 +4230,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "hacerse",
     examples: [
       { es: "Se hizo muy amiga de Ana.", en: "She became a close friend of Ana." },
+      { es: "Me hice amigo de mi vecino.", en: "I became friends with my neighbor." },
     ],
   },
   {
@@ -3999,12 +4298,13 @@ export const CONCEPTS: Concept[] = [
     id: "quise-intentar",
     label: "Quise",
     kind: "word",
-    meaning: "I meant to. I tried to.",
-    note: "Quise can mean I meant to, or I tried, not only I wanted.",
+    meaning: "I meant to / I wanted to, sometimes implying a try.",
+    note: "Quise is still a bounded past desire or intention. In some contexts it can sound like I meant to or I tried. Intenté is clearer when the point is the attempt.",
     introducedIn: 60,
     parentId: "quise",
     examples: [
       { es: "Cuando quise decir que sí, dije otra cosa.", en: "When I meant to say yes, I said something else." },
+      { es: "Quise llamarte, pero no pude.", en: "I meant to call you, but I couldn’t." },
     ],
   },
   {
@@ -4028,6 +4328,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 61,
     examples: [
       { es: "Basta. Ya te dije.", en: "Stop. I already told you." },
+      { es: "Basta, ya entendí.", en: "That’s enough, I already got it." },
     ],
   },
   {
@@ -4039,6 +4340,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 61,
     examples: [
       { es: "Casi es de día.", en: "It’s almost daytime." },
+      { es: "Casi llego tarde.", en: "I almost arrived late." },
     ],
   },
   {
@@ -4050,6 +4352,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 61,
     examples: [
       { es: "Dale, nos vemos.", en: "Sure, see you." },
+      { es: "Dale, te espero.", en: "Sure, I’ll wait for you." },
     ],
   },
   {
@@ -4122,6 +4425,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "ni-siquiera",
     examples: [
       { es: "¿Siquiera preguntaste?", en: "Did you even ask?" },
+      { es: "Ni siquiera me avisó.", en: "He didn’t even let me know." },
     ],
   },
   {
@@ -4133,6 +4437,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 62,
     examples: [
       { es: "Hay como mil personas.", en: "There are about a thousand people." },
+      { es: "Costó como mil pesos.", en: "It cost about a thousand pesos." },
     ],
   },
   {
@@ -4168,6 +4473,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 62,
     examples: [
       { es: "En primer lugar, no tengo tiempo.", en: "In the first place, I don’t have time." },
+      { es: "En primer lugar, gracias por venir.", en: "In the first place, thanks for coming." },
     ],
   },
   {
@@ -4191,6 +4497,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 62,
     examples: [
       { es: "Se llevó todo, hasta la casa.", en: "They took everything, even the house." },
+      { es: "Invitó a todos, hasta a mí.", en: "He invited everyone, even me." },
     ],
   },
   {
@@ -4226,6 +4533,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 62,
     examples: [
       { es: "Es de los años sesenta.", en: "It’s from the sixties." },
+      { es: "Nací en los años noventa.", en: "I was born in the nineties." },
     ],
   },
   {
@@ -4383,6 +4691,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 64,
     examples: [
       { es: "Hubo un problema.", en: "There was a problem." },
+      { es: "Ayer hubo un temblor.", en: "Yesterday there was an earthquake." },
     ],
   },
   {
@@ -4419,6 +4728,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 64,
     examples: [
       { es: "¡Ven!", en: "Come on!" },
+      { es: "Ven acá un momento.", en: "Come here a moment." },
     ],
   },
   {
@@ -4442,7 +4752,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 65,
     examples: [
       { es: "¿De veras?", en: "Really?" },
-      { es: "¿De veras?", en: "Really?" },
+      { es: "¿De veras? No lo sabía.", en: "Really? I didn’t know." },
     ],
   },
   {
@@ -4454,6 +4764,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 65,
     examples: [
       { es: "Quiero ir a Oaxaca de vuelta.", en: "I want to go back to Oaxaca." },
+      { es: "Ya estoy de vuelta.", en: "I’m back now." },
     ],
   },
   {
@@ -4489,6 +4800,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 65,
     examples: [
       { es: "No tiene la culpa.", en: "It isn’t his fault." },
+      { es: "Yo tengo la culpa.", en: "It’s my fault." },
     ],
   },
   {
@@ -4512,6 +4824,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 66,
     examples: [
       { es: "Estoy a la espera de una respuesta.", en: "I’m waiting for an answer." },
+      { es: "Sigo a la espera del paquete.", en: "I’m still waiting for the package." },
     ],
   },
   {
@@ -4523,6 +4836,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 66,
     examples: [
       { es: "¿Me das una mano?", en: "Can you give me a hand?" },
+      { es: "¿Te doy una mano con las bolsas?", en: "Can I give you a hand with the bags?" },
     ],
   },
   {
@@ -4541,12 +4855,12 @@ export const CONCEPTS: Concept[] = [
     id: "de-todas-formas",
     label: "De todas formas",
     kind: "phrase",
-    meaning: "One way or another. Regardless.",
-    note: "De todas formas means regardless, or one way or another.",
+    meaning: "Anyway. Regardless.",
+    note: "De todas formas means anyway or regardless. The everyday English is usually anyway, not one way or another.",
     introducedIn: 66,
     examples: [
-      { es: "De todas formas, vine a buscarlo.", en: "One way or another, I came to look for him." },
-      { es: "De todas formas, la tengo.", en: "One way or another, I have it." },
+      { es: "De todas formas, vine a buscarlo.", en: "Anyway, I came to look for him." },
+      { es: "De todas formas, la tengo.", en: "Anyway, I have it." },
     ],
   },
   {
@@ -4570,6 +4884,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 66,
     examples: [
       { es: "En ese entonces el pueblo era chico.", en: "Back then the town was small." },
+      { es: "En ese entonces vivía en Puebla.", en: "Back then I lived in Puebla." },
     ],
   },
   {
@@ -4593,6 +4908,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 66,
     examples: [
       { es: "No estaba en ningún lado.", en: "It wasn’t anywhere." },
+      { es: "No lo encuentro en ningún lado.", en: "I can’t find it anywhere." },
     ],
   },
   {
@@ -4604,6 +4920,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 66,
     examples: [
       { es: "Entra por la puerta de atrás.", en: "Come in through the back door." },
+      { es: "La puerta de atrás está abierta.", en: "The back door is open." },
     ],
   },
   {
@@ -4615,6 +4932,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 66,
     examples: [
       { es: "Bajo ese punto de vista, es mala idea.", en: "From that point of view, it’s a bad idea." },
+      { es: "Desde mi punto de vista, sí conviene.", en: "From my point of view, it is worth it." },
     ],
   },
   {
@@ -4626,7 +4944,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 66,
     examples: [
       { es: "Necesito un par de días.", en: "I need a couple of days." },
-      { es: "Un par de casas de la escuela.", en: "A couple of houses from the school." },
+      { es: "Un par de casas de la escuela.", en: "A couple of houses away from the school." },
     ],
   },
   {
@@ -4638,6 +4956,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 68,
     examples: [
       { es: "Me veo. Lo hice yo mismo. Es para mí. Ven conmigo.", en: "I see myself. I did it myself. It’s for me. Come with me." },
+      { es: "Te ves. Lo hiciste tú misma. Es para ti. Ven conmigo.", en: "You see yourself. You did it yourself. It’s for you. Come with me." },
     ],
   },
   {
@@ -4757,6 +5076,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "conmigo",
     examples: [
       { es: "Habla consigo mismo.", en: "He talks to himself." },
+      { es: "Siempre lleva las llaves consigo.", en: "She always carries the keys with her." },
     ],
   },
   {
@@ -4768,6 +5088,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 68,
     examples: [
       { es: "Se miente a sí mismo.", en: "He lies to himself." },
+      { es: "Se habla a sí misma en el espejo.", en: "She talks to herself in the mirror." },
     ],
   },
   {
@@ -4779,6 +5100,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 68,
     examples: [
       { es: "Lo hizo por sí mismo.", en: "He did it by himself." },
+      { es: "Ella lo resolvió por sí misma.", en: "She solved it by herself." },
     ],
   },
   {
@@ -4840,6 +5162,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "una-vez-que",
     examples: [
       { es: "Una vez que el hombre haya salido, empezamos.", en: "Once the man has left, we’ll start." },
+      { es: "Una vez que hayas comido, salimos.", en: "Once you have eaten, we’ll go out." },
     ],
   },
   {
@@ -4887,6 +5210,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 70,
     examples: [
       { es: "Realmente no sé dónde está.", en: "I really don’t know where it is." },
+      { es: "Realmente me gustó.", en: "I really liked it." },
     ],
   },
   {
@@ -4898,6 +5222,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 71,
     examples: [
       { es: "Ni bien llegue, te aviso.", en: "As soon as I arrive, I’ll let you know." },
+      { es: "Ni bien termine, te llamo.", en: "As soon as I finish, I’ll call you." },
     ],
   },
   {
@@ -4909,6 +5234,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 71,
     examples: [
       { es: "Sea lo que sea, te ayudo.", en: "No matter what, I’ll help you." },
+      { es: "Sea lo que sea, avísame.", en: "Whatever it is, let me know." },
     ],
   },
   {
@@ -4921,6 +5247,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "sea-lo-que-sea",
     examples: [
       { es: "Toma el que sea.", en: "Take whichever one." },
+      { es: "Dame la que sea.", en: "Give me whichever one." },
     ],
   },
   {
@@ -4932,6 +5259,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 71,
     examples: [
       { es: "Sí o sí tengo que ir.", en: "I have to go, one way or another." },
+      { es: "Sí o sí hay que pagar hoy.", en: "We have to pay today, one way or another." },
     ],
   },
   {
@@ -4942,6 +5270,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 71,
     examples: [
       { es: "Lo hizo de una vez por todas.", en: "He did it once and for all." },
+      { es: "Dímelo de una vez por todas.", en: "Tell me once and for all." },
     ],
   },
   {
@@ -4964,6 +5293,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 72,
     examples: [
       { es: "Es que no la tengo.", en: "The thing is, I don’t have it." },
+      { es: "Es que no tuve tiempo.", en: "The thing is, I didn’t have time." },
     ],
   },
   {
@@ -4975,6 +5305,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 72,
     examples: [
       { es: "Es más, es muy bueno.", en: "What’s more, it’s very good." },
+      { es: "Es más, ya lo terminé.", en: "What’s more, I already finished it." },
     ],
   },
   {
@@ -4986,6 +5317,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 72,
     examples: [
       { es: "Para entonces ya se habrá ido.", en: "By then she will already have left." },
+      { es: "Para entonces ya habremos llegado.", en: "By then we will already have arrived." },
     ],
   },
   {
@@ -4996,6 +5328,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 72,
     examples: [
       { es: "Era tiempo de estar en casa.", en: "It was time to be home." },
+      { es: "Ya era tiempo de irnos.", en: "It was already time for us to leave." },
     ],
   },
   {
@@ -5005,7 +5338,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "Better than ever.",
     introducedIn: 72,
     examples: [
-      { es: "Estuve mejor que nunca.", en: "I’ve been better than ever." },
+      { es: "Estuve mejor que nunca.", en: "I was better than ever." },
+      { es: "Hoy me siento mejor que nunca.", en: "Today I feel better than ever." },
     ],
   },
   {
@@ -5017,6 +5351,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 72,
     examples: [
       { es: "No seas así.", en: "Don’t be like that." },
+      { es: "No sea así, por favor.", en: "Don’t be like that, please." },
     ],
   },
   {
@@ -5027,6 +5362,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 72,
     examples: [
       { es: "Por suerte no tengo que preocuparme.", en: "Fortunately I don’t have to worry." },
+      { es: "Por suerte ya llegamos.", en: "Fortunately we already arrived." },
     ],
   },
   {
@@ -5037,6 +5373,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 72,
     examples: [
       { es: "Sobre todo con el dinero.", en: "Especially with money." },
+      { es: "Me gusta, sobre todo el pan.", en: "I like it, especially the bread." },
     ],
   },
   {
@@ -5048,6 +5385,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 72,
     examples: [
       { es: "Qué bueno que seas tú.", en: "How nice that it’s you." },
+      { es: "Qué bueno que hayas venido.", en: "How nice that you came." },
     ],
   },
   {
@@ -5059,6 +5397,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 73,
     examples: [
       { es: "Si lo hubieras hecho con cariño, lo habría hecho.", en: "If you had done it nicely, I would have done it." },
+      { es: "Lo preparé con cariño.", en: "I prepared it with care." },
     ],
   },
   {
@@ -5070,6 +5409,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "suerte",
     examples: [
       { es: "¡Qué suerte! Muchas gracias.", en: "What luck! Thanks so much." },
+      { es: "Qué suerte que te encontré.", en: "What luck that I found you." },
     ],
   },
   {
@@ -5080,6 +5420,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 73,
     examples: [
       { es: "Gracias a Dios lo encontró.", en: "Thank God he found it." },
+      { es: "Gracias a Dios no pasó nada.", en: "Thank God nothing happened." },
     ],
   },
   {
@@ -5090,6 +5431,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 73,
     examples: [
       { es: "No había ni comida ni dinero.", en: "There was neither food nor money." },
+      { es: "No quiero ni café ni té.", en: "I want neither coffee nor tea." },
     ],
   },
   {
@@ -5101,6 +5443,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 73,
     examples: [
       { es: "Dio un paso atrás.", en: "He took a step back." },
+      { es: "Da un paso adelante.", en: "Take a step forward." },
     ],
   },
   {
@@ -5111,16 +5454,18 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 73,
     examples: [
       { es: "Ponte aquí a mi lado.", en: "Get over here next to me." },
+      { es: "Siéntate a mi lado.", en: "Sit next to me." },
     ],
   },
   {
     id: "tiene-de-todo",
     label: "Tiene de todo",
     kind: "phrase",
-    meaning: "It has some of everything.",
+    meaning: "It has everything.",
     introducedIn: 73,
     examples: [
-      { es: "La casa es pequeña, pero tiene de todo.", en: "The house is small, but it has some of everything." },
+      { es: "La casa es pequeña, pero tiene de todo.", en: "The house is small, but it has everything." },
+      { es: "Ese mercado tiene de todo.", en: "That market has everything." },
     ],
   },
   {
@@ -5132,6 +5477,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 73,
     examples: [
       { es: "Me tuve que ir de la ciudad.", en: "I had to leave the city." },
+      { es: "Me tuve que ir temprano.", en: "I had to leave early." },
     ],
   },
   {
@@ -5141,7 +5487,8 @@ export const CONCEPTS: Concept[] = [
     meaning: "In that case.",
     introducedIn: 73,
     examples: [
-      { es: "En ese caso no lo haría.", en: "In that case she wouldn’t do it." },
+      { es: "En ese caso no lo haría.", en: "In that case I wouldn’t do it." },
+      { es: "En ese caso, mejor esperamos.", en: "In that case, we’d better wait." },
     ],
   },
   {
@@ -5152,6 +5499,7 @@ export const CONCEPTS: Concept[] = [
     introducedIn: 73,
     examples: [
       { es: "Hagamos un trato.", en: "Let’s make a deal." },
+      { es: "Hicimos un trato.", en: "We made a deal." },
     ],
   },
   {
@@ -5164,6 +5512,7 @@ export const CONCEPTS: Concept[] = [
     parentId: "el-agua",
     examples: [
       { es: "Hay que encontrar el arma.", en: "We have to find the weapon." },
+      { es: "El arma nueva está en la caja.", en: "The new weapon is in the box." },
     ],
   },
 ]
@@ -5180,5 +5529,29 @@ export function getConcept(id: string): Concept | undefined {
 export function childConcepts(id: string): Concept[] {
   return CONCEPTS.filter(function (concept) {
     return concept.parentId === id
+  })
+}
+
+export function relatedConcepts(id: string): Concept[] {
+  const concept = getConcept(id)
+  if (!concept) return []
+  const ids: string[] = []
+  function add(otherId: string | undefined) {
+    if (!otherId || otherId === id || ids.indexOf(otherId) !== -1) return
+    if (!getConcept(otherId)) return
+    ids.push(otherId)
+  }
+  add(concept.parentId)
+  const children = childConcepts(id)
+  for (let i = 0; i < children.length; i++) add(children[i].id)
+  const related = concept.relatedIds || []
+  for (let i = 0; i < related.length; i++) add(related[i])
+  for (let i = 0; i < CONCEPTS.length; i++) {
+    const other = CONCEPTS[i]
+    const otherRelated = other.relatedIds || []
+    if (otherRelated.indexOf(id) !== -1) add(other.id)
+  }
+  return ids.map(function (relatedId) {
+    return getConcept(relatedId) as Concept
   })
 }

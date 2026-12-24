@@ -29,7 +29,33 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) (or the port you pass).
 
+Study progress is saved in this browser and in `data/progress.json`. That file is local only and is not committed. Clearing site data does not erase the file; Reset progress on the Progress page clears both.
+
 TTS uses OpenAI (`gpt-4o-mini-tts` + Mexican Spanish instructions) via `POST /api/tts`. Without a key, the app falls back to the browser voice.
+
+Listening scenes are written with ChatGPT in Mexican Spanish:
+
+```bash
+yarn write-listening
+```
+
+That script reads each lesson’s practiced phrases, writes a new two-speaker conversation, and saves `lib/tutor/listening.ts`. Use `--lesson 1` for one scene, or `--assemble` to rebuild the file from drafts in `data/listening-drafts`.
+
+Conversation prompts are written the same way:
+
+```bash
+yarn write-talk
+```
+
+That script writes one situated prompt per overview concept, asks for at least two original sentences, and saves the talk arrays in the module packs. Use `--lesson 1` for one lesson. Drafts stay in `data/talk-drafts`. After every lesson is written, run it again with `--apply`.
+
+After a lesson is written or revised, check its accuracy with ChatGPT:
+
+```bash
+yarn review-lessons --lesson 2
+```
+
+That script reviews the overview and the rest of the lesson, then writes the findings to `data/lesson-reviews`. Fix every accuracy error before treating the lesson as finished.
 
 Optional extract (archive only):
 
@@ -45,5 +71,6 @@ npm run extract-pdfs
 ├── components/          # Tutor screens + Matinee-style UI kit
 ├── lib/tutor/           # Curriculum, phrase bank, grading, progress
 ├── data/extracted/      # Archive JSON (generated)
+├── data/progress.json   # Local study progress (gitignored)
 └── pdfs/                # Archive source files
 ```

@@ -42,6 +42,19 @@ function isToneAdvice(value: string): boolean {
   )
 }
 
+function sentenceCount(text: string): number {
+  return text
+    .split(/[.!?]+/)
+    .map(function (part) {
+      return part.trim()
+    })
+    .filter(Boolean).length
+}
+
+function isSentenceCountComplaint(value: string): boolean {
+  return /sentence|oraci[oó]n/i.test(value)
+}
+
 function looksSpanish(value: string): boolean {
   const text = value.toLowerCase()
   if (/[áéíóúñ¿¡]/.test(text)) return true
@@ -155,18 +168,22 @@ export async function POST(request: Request) {
           role: "system",
           content: [
             "You grade open-ended Mexican Spanish (es-MX) conversation practice for an adult learner.",
-            "There is NO single correct script. Accept any reply that reasonably does what the prompt asks.",
+            "There is NO single correct script. Accept any reply that reasonably does what the visible Prompt asks.",
+            "Grade only the tasks written in the Prompt. Do not add extra required details from sample replies, language hints, or the lesson theme.",
+            "If the Prompt asks for two things, both must appear for a correct verdict. If the Prompt asks for one thing, do not mark the reply down for omitting a sample's extra sentence.",
+            "If the Prompt asks for al menos dos oraciones, a correct reply needs at least two Spanish sentences and must use the form the Prompt names. A question counts as a sentence. ¿Cómo me veo? Esta camisa me queda rara. is two sentences. One sentence is partial even when the idea is right. If the learner already wrote two sentences, do not mark the reply down for sentence count and do not say they need two sentences.",
             "Prefer meaning and usefulness over matching sample answers.",
             "Samples are only optional natural models, not required wording.",
+            "A language hint describes useful Spanish. It is not an extra required task unless the Prompt itself asks for that content.",
             "Be fair to slang and informal register when the scene is casual (friends, CDMX vibe).",
             "Do not judge the learner's opinion or tone. Positive, negative, blunt, or unkind content is acceptable if it answers the prompt. Never ask the learner to use positive or neutral language. Comparing someone to a family member is a valid way to describe appearance. If the learner describes the person named in the prompt, addressesPrompt is true.",
             "Mark incorrect only when the answer is not Spanish, does not address the prompt, or is too broken to understand. A grammar mistake alone is not enough for incorrect when the idea is understandable.",
             "Mark partial when the learner addresses the prompt but the grammar or wording is shaky, or only part of the prompt is covered.",
             "Mark correct when the learner answered the prompt in understandable Spanish, even if wording differs from samples.",
             "tip: 1–3 English sentences. The first sentence must say why this verdict was given: whether the reply answers the prompt. Then say what was wrong in the Spanish. Do not give tone advice.",
-            "expected: the learner's OWN sentence corrected into natural Mexican Spanish. Keep their meaning, opinion, and tone. Fix grammar, word choice, and agreement. Do not replace it with a different answer. Do not restate or translate the prompt. It must be a reply in Spanish, never an instruction such as 'Describe...' or 'Describe cómo...'.",
-            "english: natural English meaning of that corrected Spanish sentence. Not a translation of the prompt.",
-            "mistakes: an array of short English notes, one for each language mistake in the learner's sentence. Empty array if the Spanish is already fine.",
+            "expected: the learner's OWN sentences corrected into natural Mexican Spanish. Keep their meaning, opinion, and tone. Fix grammar, word choice, and agreement. Do not add a new sentence the learner did not write. Do not replace them with a different answer. Do not restate or translate the prompt. It must be a reply in Spanish, never an instruction such as 'Describe...' or 'Describe cómo...'.",
+            "english: natural English meaning of that corrected Spanish reply. Not a translation of the prompt.",
+            "mistakes: an array of short English notes, one for each language mistake in the learner's reply. Empty array if the Spanish is already fine.",
             "addressesPrompt: true when the learner talks about the subject the prompt asks about. Grammar errors do not make this false. If the prompt asks how your sister looks and the learner describes your sister, addressesPrompt is true even if the description is negative or uses resemblance.",
             "Return JSON only with keys: verdict, score, expected, english, tip, mistakes, addressesPrompt.",
             "verdict must be correct | partial | incorrect.",
@@ -178,7 +195,7 @@ export async function POST(request: Request) {
           role: "user",
           content: [
             "Prompt:\n" + prompt,
-            rule ? "Teaching note:\n" + rule : "",
+            rule ? "Language hint (not an extra required task):\n" + rule : "",
             "Optional sample replies:\n" + sampleBlock,
             "Learner answer:\n" + answer,
           ]
@@ -195,7 +212,7 @@ export async function POST(request: Request) {
     let english = asString(parsed.english)
     if (isNotACorrection(expected, prompt, answer)) {
       completion = await requestGrade(
-        "Your previous expected was not a correction of the learner's own sentence. expected MUST keep the learner's meaning and only fix their Spanish. tip MUST explain why the verdict was given."
+        "Your previous expected was not a correction of the learner's own sentences. expected MUST keep the learner's meaning and only fix their Spanish. tip MUST explain why the verdict was given."
       )
       parsed = JSON.parse(completion.choices[0]?.message?.content || "{}") as Partial<ModelGrade>
       expected = asString(parsed.expected)
@@ -223,23 +240,53 @@ export async function POST(request: Request) {
         english = ""
       }
     }
-    const mistakes = asStringArray(parsed.mistakes).filter(function (mistake) {
-      return !isToneAdvice(mistake)
+    const needsTwoSentences = /al menos dos oraciones/i.test(prompt)
+    const shortReply = needsTwoSentences && sentenceCount(answer) < 2
+    const rawMistakes = asStringArray(parsed.mistakes)
+    const mistakes = rawMistakes.filter(function (mistake) {
+      if (isToneAdvice(mistake)) return false
+      if (!shortReply && isSentenceCountComplaint(mistake)) return false
+      return true
     })
     const modelTip = asString(parsed.tip)
       .split(/(?<=[.!?])\s+/)
       .filter(function (sentence) {
-        return !isToneAdvice(sentence)
+        if (isToneAdvice(sentence)) return false
+        if (!shortReply && isSentenceCountComplaint(sentence)) return false
+        return true
       })
       .join(" ")
+    if (!shortReply && sentenceCount(expected) > sentenceCount(answer)) {
+      expected = answer
+    }
+    const sentenceOnlyPartial =
+      !shortReply &&
+      verdict === "partial" &&
+      mistakes.length === 0 &&
+      looksSpanish(answer)
+    if (sentenceOnlyPartial && addressesPrompt && looksSpanish(answer)) {
+      verdict = "correct"
+      parsed.score = 1
+    }
+    if (shortReply && verdict === "correct") {
+      verdict = "partial"
+    }
+    if (verdict === "correct" && looksSpanish(answer)) {
+      expected = answer
+    }
     const reason = !addressesPrompt
       ? "This is marked " + verdict + " because it does not answer the prompt."
-      : verdict === "correct"
-        ? "This answers the prompt."
-        : "This answers the prompt, but the Spanish needs work."
+      : shortReply
+        ? "This is marked partial because the prompt asks for at least two sentences."
+        : verdict === "correct"
+          ? "This answers the prompt."
+          : "This answers the prompt, but the Spanish needs work."
     const grade: Grade = {
       verdict,
-      score: verdict === "partial" && parsed.verdict === "incorrect" ? 0.5 : normalizeScore(verdict, parsed.score),
+      score:
+        shortReply || (verdict === "partial" && parsed.verdict === "incorrect")
+          ? 0.5
+          : normalizeScore(verdict, parsed.score),
       expected,
       english: english || undefined,
       mistakes,

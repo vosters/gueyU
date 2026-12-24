@@ -11,13 +11,17 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         { es: "Te ves cansado.", en: "You look tired." },
         { es: "Me veo mayor con esta luz.", en: "I look older in this light." },
         { es: "Se ve bien hoy.", en: "He/She looks good today." },
+        { es: "Te ves bien.", en: "You look good." },
+        { es: "Se ve que dormiste mal.", en: "It’s obvious you slept badly." },
       ],
       related: [
         {
           conceptId: "como-me-veo",
           form: "¿Cómo me veo?",
           meaning: "How do I look?",
-          examples: [{ es: "¿Cómo me veo?", en: "How do I look?" }],
+          examples: [{ es: "¿Cómo me veo?", en: "How do I look?" },
+      { es: "¿Cómo me veo con esto?", en: "How do I look in this?" },
+    ],
         },
         {
           conceptId: "se-ve-que",
@@ -59,6 +63,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           note: "Use this for a prediction or a general impression, such as weather or what someone is about to do.",
           examples: [
             { es: "Parece que va a llover.", en: "It looks like it’s going to rain." },
+            { es: "Parece que ya llegaron.", en: "It looks like they already arrived." },
           ],
         },
         {
@@ -71,6 +76,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
               es: "Parece mentira que ya sea marzo.",
               en: "It seems unreal that it’s already March.",
             },
+            { es: "Parece mentira que ya se hayan ido.", en: "It seems unreal that they already left." },
           ],
         },
       ],
@@ -91,20 +97,27 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
     {
       conceptId: "quise",
       word: "quise",
-      meaning: "A specific attempt that is over.",
-      note: "Quise rentar means you tried, and that try is finished. It is not the same as wanting something over a stretch of time.",
+      meaning: "I wanted to, referring to a specific past occasion or period.",
+      note: "Quise is the preterite of querer. It looks at that wanting as a whole, whether it lasted a moment or longer. It can imply an attempt, but it does not guarantee one. If you need to say you tried, intenté is more precise.",
       examples: [
-        { es: "Quise rentar este departamento.", en: "I tried to rent this apartment." },
-        { es: "Quiso apartarlo ayer.", en: "He/She tried to put a hold on it yesterday." },
+        { es: "Quise rentar este departamento.", en: "I wanted to rent this apartment." },
+        { es: "Quiso apartarlo ayer.", en: "He wanted to reserve it yesterday." },
+        { es: "Quise llamarte, pero no tenía tu número.", en: "I wanted to call you, but I didn’t have your number." },
+        { es: "Quise salir, pero no pude.", en: "I wanted to go out, but I couldn’t." },
+        { es: "Quise abrir la puerta, pero no pude.", en: "I tried to open the door, but I couldn’t." },
       ],
       related: [
         {
           conceptId: "no-quise",
           form: "no quise",
-          meaning: "I refused / I chose not to.",
-          note: "No quise firmar is a decision, not a long reluctance.",
+          meaning: "I didn’t want to, often implying a decision not to do something.",
+          note: "The preterite presents that unwillingness as a whole, whether it lasted a moment or years. It does not always mean a hard refusal. No quise molestarte is I didn’t mean to bother you.",
           examples: [
-            { es: "No quise firmar el contrato.", en: "I refused to sign the contract." },
+            { es: "No quise firmar el contrato.", en: "I chose not to sign the contract." },
+            { es: "No quise molestarte.", en: "I didn’t mean to bother you." },
+            { es: "No quise salir anoche.", en: "I didn’t want to go out last night." },
+            { es: "Durante años, no quise hablar con él.", en: "For years, I didn’t want to talk to him." },
+            { es: "No quise ir a la fiesta, así que me quedé en casa.", en: "I chose not to go to the party, so I stayed home." },
           ],
         },
       ],
@@ -112,29 +125,47 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
     {
       conceptId: "queria",
       word: "quería",
-      meaning: "A desire that lasted, or a wish you did not act on in one moment.",
-      note: "Quería un lugar con luz describes what you wanted, even if you never got it.",
+      meaning: "I wanted to, describing a past desire without emphasizing when it began or ended.",
+      note: "Quería is the imperfect of querer. You can still act on that desire: Quería vivir en México, así que me mudé. The contrast with quise is preterite versus imperfect, not tried versus wanted.",
       examples: [
         { es: "Quería un lugar más grande.", en: "I wanted a bigger place." },
         { es: "Queríamos vivir cerca del metro.", en: "We wanted to live near the metro." },
-        { es: "No quería pelear con el administrador.", en: "I didn’t want to argue with the building manager." },
+        { es: "Quería vivir en México, así que me mudé.", en: "I wanted to live in Mexico, so I moved." },
+        { es: "Quería salir, así que salí.", en: "I wanted to go out, so I did." },
+      ],
+      related: [
+        {
+          conceptId: "no-queria",
+          form: "no quería",
+          meaning: "I didn’t want to, describing how I felt at the time.",
+          note: "No quería describes how you felt then. No quise presents that unwillingness as a completed whole.",
+          examples: [
+            { es: "No quería firmar el contrato.", en: "I didn’t want to sign the contract." },
+            { es: "No quería pelear con el administrador.", en: "I didn’t want to argue with the building manager." },
+            { es: "No quería ir a la fiesta, pero fui.", en: "I didn’t want to go to the party, but I went." },
+          ],
+        },
       ],
     },
     {
       conceptId: "mudarse",
       word: "mudarse",
       meaning: "To move residence.",
+      note: "Mudarse a names the destination. Mudarse de names the place you are leaving.",
       examples: [
         { es: "Me mudé el mes pasado.", en: "I moved last month." },
         { es: "Se mudaron a Roma Norte.", en: "They moved to Roma Norte." },
+        { es: "Me voy a mudar a otro departamento.", en: "I’m going to move to another apartment." },
       ],
     },
     {
       conceptId: "apartar",
       word: "apartar",
-      meaning: "To reserve or put a hold on a place.",
+      meaning: "To reserve or put a hold on something.",
       examples: [
-        { es: "Ya lo habían apartado.", en: "Someone had already put a hold on it." },
+        { es: "Ya lo habían apartado.", en: "Someone had already reserved it." },
+        { es: "¿Me apartas una mesa para las ocho?", en: "Can you reserve a table for eight o’clock?" },
+        { es: "Quiero apartar el departamento.", en: "I want to put a hold on the apartment." },
       ],
     },
   ],
@@ -182,6 +213,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       examples: [
         { es: "Acabo de terminar de trabajar.", en: "I just finished working." },
         { es: "Acaban de firmar el contrato.", en: "They just signed the contract." },
+        { es: "Acabo de mandar el archivo.", en: "I just sent the file." },
+        { es: "Acabo de colgar.", en: "I just hung up." },
       ],
     },
     {
@@ -229,7 +262,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       conceptId: "caer-bien",
       word: "caer bien",
       meaning: "To like someone’s vibe.",
-      examples: [{ es: "Me caes muy bien.", en: "I really like you (as a person)." }],
+      examples: [{ es: "Me caes muy bien.", en: "I really like you (as a person)." },
+      { es: "Tu hermana me cae muy bien.", en: "I really like your sister." },
+    ],
     },
     {
       conceptId: "terminar-con",
@@ -237,6 +272,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "To break up with someone.",
       examples: [
         { es: "Terminó con su novio.", en: "She broke up with her boyfriend." },
+        { es: "Terminé con ella el mes pasado.", en: "I broke up with her last month." },
       ],
     },
   ],
@@ -298,6 +334,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         { es: "Apenas dormí anoche.", en: "I barely slept last night." },
         { es: "Llegué a las once.", en: "I arrived at eleven." },
         { es: "Ayer terminé tarde.", en: "I finished late yesterday." },
+        { es: "Un día se fue la luz.", en: "One day the power went out." },
+        { es: "Esa noche no dormí.", en: "That night I didn’t sleep." },
+        { es: "En medio de la reunión, conté la historia.", en: "In the middle of the meeting, I told the story." },
       ],
     },
     {
@@ -309,6 +348,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         { es: "No sabía que venías.", en: "I didn’t know you were coming." },
         { es: "Antes dormía tarde.", en: "I used to go to bed late." },
         { es: "De niño jugaba en la calle.", en: "As a kid I used to play in the street." },
+        { es: "De niño vivíamos en un departamento chico.", en: "As a kid we lived in a small apartment." },
+        { es: "Mi mamá cocinaba mientras yo hacía la tarea.", en: "My mom would cook while I did homework." },
+        { es: "Para entonces ya se reían.", en: "By then they were already laughing." },
       ],
     },
     {
@@ -327,6 +369,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           meaning: "Knowledge you already had.",
           examples: [
             { es: "Sabía la dirección, pero no la recordé.", en: "I knew the address, but I didn’t remember it." },
+            { es: "Ya sabía que ibas a llegar tarde.", en: "I already knew you were going to arrive late." },
           ],
         },
       ],
@@ -340,16 +383,21 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       examples: [
         { es: "Te ves bien.", en: "You look good." },
         { es: "Se ve que dormiste mal.", en: "It’s obvious you slept badly." },
+        { es: "Te ves cansado.", en: "You look tired." },
+        { es: "Me veo mayor con esta luz.", en: "I look older in this light." },
+        { es: "Se ve bien hoy.", en: "He/She looks good today." },
       ],
     },
     {
       conceptId: "quise-vs-queria",
       word: "quise / quería",
-      meaning: "A finished attempt vs. an ongoing wish.",
-      note: "Quise mudarme is the try that already happened. Quería un lugar con luz is what you wanted.",
+      meaning: "A specific past occasion or period vs. a past desire without emphasizing when it began or ended.",
+      note: "Quise is preterite. Quería is imperfect. Quise mudarme can mean I wanted to move, and sometimes that I tried. Quería un lugar con luz is what you wanted, even if you later acted on it.",
       examples: [
-        { es: "Quise mudarme a la Juárez.", en: "I tried to move to Juárez." },
+        { es: "Quise mudarme a la Juárez.", en: "I wanted to move to Juárez." },
         { es: "Quería un lugar con luz.", en: "I wanted a place with light." },
+        { es: "Quería salir, así que salí.", en: "I wanted to go out, so I did." },
+        { es: "Quise salir, pero no pude.", en: "I wanted to go out, but I couldn’t." },
       ],
     },
     {
@@ -390,6 +438,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       examples: [
         { es: "La pasamos muy bien.", en: "We had a great time." },
         { es: "La pasé increíble en Oaxaca.", en: "I had an amazing time in Oaxaca." },
+        { es: "La pasamos bien.", en: "We had a good time." },
       ],
     },
     {
@@ -468,6 +517,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       examples: [
         { es: "Quiero que el doctor me revise.", en: "I want the doctor to check me." },
         { es: "Quiero que me revises.", en: "I want you to check me." },
+        { es: "Quiero que lo cambien.", en: "I want them to change it." },
       ],
     },
   ],
@@ -497,6 +547,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       examples: [
         { es: "Acabo de mandar el archivo.", en: "I just sent the file." },
         { es: "Acabo de colgar.", en: "I just hung up." },
+        { es: "Acabo de terminar de trabajar.", en: "I just finished working." },
+        { es: "Acaban de firmar el contrato.", en: "They just signed the contract." },
       ],
     },
   ],
@@ -508,6 +560,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       examples: [
         { es: "Tengo que renovar mi residencia.", en: "I have to renew my residency." },
         { es: "Tienes que llegar temprano.", en: "You have to arrive early." },
+        { es: "Tengo que pasar al doctor.", en: "I have to stop by the doctor." },
       ],
     },
     {
@@ -534,6 +587,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "A concrete need.",
       examples: [
         { es: "Necesito un comprobante de domicilio.", en: "I need a proof of address." },
+        { es: "Necesito hablar contigo.", en: "I need to talk to you." },
       ],
     },
   ],
@@ -555,6 +609,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           note: "Aunque esté cansado treats tiredness as a possibility you are willing to ignore.",
           examples: [
             { es: "Aunque fracase, no voy a rendirme.", en: "Even if I fail, I’m not going to give up." },
+            { es: "Aunque esté cansado, voy.", en: "Even if I’m tired, I’m going." },
           ],
         },
         {
@@ -564,6 +619,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           note: "Aunque estoy cansado says you are tired right now, and you are still going.",
           examples: [
             { es: "Aunque estoy cansado, voy.", en: "Even though I’m tired, I’m going." },
+            { es: "Aunque está lloviendo, salimos.", en: "Even though it’s raining, we’re going out." },
           ],
         },
       ],
@@ -576,6 +632,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       examples: [
         { es: "Traigo el contrato por si lo piden.", en: "I’m bringing the contract in case they ask for it." },
         { es: "Voy por si acaso.", en: "I’m going just in case." },
+        { es: "Traigo un suéter por si refresca.", en: "I’m bringing a sweater in case it cools off." },
+        { es: "Traigo efectivo por si no aceptan tarjetas.", en: "I’m bringing cash in case they don’t accept cards." },
       ],
     },
     {
@@ -584,7 +642,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "So that. The next verb is subjunctive.",
       note: "Para que names the purpose of the first action, and the next verb stays in the subjunctive.",
       examples: [
-        { es: "Lo explico para que todos lo entiendan.", en: "I’ll explain it so that everyone understands it." },
+        { es: "Lo explico para que todos lo entiendan.", en: "I explain it so that everyone understands it." },
         { es: "Hablo claro para que me entiendas.", en: "I speak clearly so that you understand me." },
       ],
     },
@@ -594,25 +652,36 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       conceptId: "aunque",
       word: "aunque",
       meaning: "Even if. Review connector.",
-      examples: [{ es: "Aunque esté cansado, voy.", en: "Even if I’m tired, I’m going." }],
+      examples: [{ es: "Aunque esté cansado, voy.", en: "Even if I’m tired, I’m going." },
+      { es: "Aunque estoy cansado, voy.", en: "Even though I’m tired, I’m going." },
+    ],
     },
     {
       conceptId: "tener-que",
       word: "tener que",
       meaning: "A personal obligation.",
-      examples: [{ es: "Tengo que pasar al doctor.", en: "I have to stop by the doctor." }],
+      examples: [{ es: "Tengo que pasar al doctor.", en: "I have to stop by the doctor." },
+      { es: "Tengo que renovar mi residencia.", en: "I have to renew my residency." },
+      { es: "Tienes que llegar temprano.", en: "You have to arrive early." },
+    ],
     },
     {
       conceptId: "doler",
       word: "doler",
       meaning: "The body part is the subject.",
-      examples: [{ es: "Me duele la garganta.", en: "My throat hurts." }],
+      examples: [{ es: "Me duele la garganta.", en: "My throat hurts." },
+      { es: "Me duelen los pies.", en: "My feet hurt." },
+      { es: "Le duele la espalda.", en: "His/Her back hurts." },
+    ],
     },
     {
       conceptId: "pasarla",
       word: "pasarla",
       meaning: "To have a good time.",
-      examples: [{ es: "La pasamos bien.", en: "We had a good time." }],
+      examples: [{ es: "La pasamos bien.", en: "We had a good time." },
+      { es: "La pasamos muy bien.", en: "We had a great time." },
+      { es: "La pasé increíble en Oaxaca.", en: "I had an amazing time in Oaxaca." },
+    ],
     },
   ],
   15: [
@@ -624,6 +693,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       examples: [
         { es: "Traigo un suéter por si refresca.", en: "I’m bringing a sweater in case it cools off." },
         { es: "Traigo efectivo por si no aceptan tarjetas.", en: "I’m bringing cash in case they don’t accept cards." },
+        { es: "Traigo el contrato por si lo piden.", en: "I’m bringing the contract in case they ask for it." },
+        { es: "Voy por si acaso.", en: "I’m going just in case." },
       ],
     },
     {
@@ -640,7 +711,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       conceptId: "quedar",
       word: "quedar",
       meaning: "To arrange to meet.",
-      examples: [{ es: "Quedamos a las ocho.", en: "We’re meeting at eight." }],
+      examples: [{ es: "Quedamos a las ocho.", en: "We’re meeting at eight." },
+      { es: "¿Quedamos mañana en el café?", en: "Shall we meet tomorrow at the café?" },
+    ],
     },
   ],
   16: [
@@ -668,13 +741,17 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           conceptId: "se-me-hizo-tarde",
           form: "se me hizo tarde",
           meaning: "I ended up running late.",
-          examples: [{ es: "Se me hizo tarde.", en: "I ended up running late." }],
+          examples: [{ es: "Se me hizo tarde.", en: "I ended up running late." },
+      { es: "Perdón, se me hizo tarde.", en: "Sorry, I ended up running late." },
+    ],
         },
         {
           conceptId: "no-se-me-ocurrio",
           form: "no se me ocurrió",
           meaning: "It didn’t occur to me.",
-          examples: [{ es: "No se me ocurrió revisar.", en: "It didn’t occur to me to check." }],
+          examples: [{ es: "No se me ocurrió revisar.", en: "It didn’t occur to me to check." },
+      { es: "No se me ocurrió preguntar.", en: "It didn’t occur to me to ask." },
+    ],
         },
       ],
     },
@@ -685,7 +762,10 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       word: "ponerse",
       meaning: "A feeling or a short physical change.",
       note: "Ponerse is the change that comes over you in the moment, like getting nervous in a meeting.",
-      examples: [{ es: "Me puse nervioso.", en: "I got nervous." }],
+      examples: [{ es: "Me puse nervioso.", en: "I got nervous." },
+      { es: "Se puso contenta.", en: "She got happy." },
+      { es: "Me pongo nervioso antes de hablar.", en: "I get nervous before speaking." },
+    ],
     },
     {
       conceptId: "volverse",
@@ -714,6 +794,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       note: "Convertirse en is the thing turning into a different thing, like a hobby becoming a business.",
       examples: [
         { es: "Mi hobby se convirtió en un negocio.", en: "My hobby became a business." },
+        { es: "Se convirtió en un negocio.", en: "It became a business." },
       ],
     },
   ],
@@ -735,6 +816,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       note: "Negating the belief flips the next verb into the subjunctive.",
       examples: [
         { es: "No creo que alcance el tiempo.", en: "I don’t think there’ll be enough time." },
+        { es: "No creo que lleguen a tiempo.", en: "I don’t think they’ll arrive on time." },
       ],
     },
     {
@@ -755,6 +837,10 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       examples: [
         { es: "De niño vivíamos en un departamento chico.", en: "As a kid we lived in a small apartment." },
         { es: "Mi mamá cocinaba mientras yo hacía la tarea.", en: "My mom would cook while I did homework." },
+        { es: "No sabía que venías.", en: "I didn’t know you were coming." },
+        { es: "Antes dormía tarde.", en: "I used to go to bed late." },
+        { es: "De niño jugaba en la calle.", en: "As a kid I used to play in the street." },
+        { es: "Para entonces ya se reían.", en: "By then they were already laughing." },
       ],
     },
     {
@@ -764,6 +850,10 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       examples: [
         { es: "Un día se fue la luz.", en: "One day the power went out." },
         { es: "Esa noche no dormí.", en: "That night I didn’t sleep." },
+        { es: "Apenas dormí anoche.", en: "I barely slept last night." },
+        { es: "Llegué a las once.", en: "I arrived at eleven." },
+        { es: "Ayer terminé tarde.", en: "I finished late yesterday." },
+        { es: "En medio de la reunión, conté la historia.", en: "In the middle of the meeting, I told the story." },
       ],
     },
     {
@@ -772,6 +862,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "How that stretch of time ended up.",
       examples: [
         { es: "Terminamos platicando a oscuras.", en: "We ended up talking in the dark." },
+        { es: "Terminé trabajando hasta tarde.", en: "I ended up working late." },
       ],
     },
   ],
@@ -793,6 +884,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       examples: [
         { es: "Nunca había organizado un evento tan grande.", en: "I had never organized such a big event." },
         { es: "Cuando llegué, ya había empezado.", en: "When I arrived, it had already started." },
+        { es: "Ya se habían ido.", en: "They had already left." },
+        { es: "Había dicho que no iba a hablar.", en: "I had said I wasn’t going to speak." },
       ],
     },
   ],
@@ -802,7 +895,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       word: "voy a / future",
       meaning: "A plan.",
       examples: [
-        { es: "El año que viene voy a abrir otra fecha.", en: "Next year I’m going to open another date." },
+        { es: "El año que viene voy a abrir otra fecha.", en: "Next year I’m going to set another date." },
+        { es: "Mañana voy a llamar al médico.", en: "Tomorrow I’m going to call the doctor." },
       ],
     },
     {
@@ -813,6 +907,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         { es: "Me gustaría vivir aquí otros cinco años.", en: "I’d like to live here another five years." },
         { es: "¿Vendrías de socio?", en: "Would you come in as a partner?" },
         { es: "Sería un buen año.", en: "It would be a good year." },
+        { es: "Si tuviera más calma, me retiraría.", en: "If I had more calm, I would retire." },
       ],
       related: [
         {
@@ -821,6 +916,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           meaning: "If something were true, then the conditional.",
           examples: [
             { es: "Si tuviera más dinero, me retiraría.", en: "If I had more money, I would retire." },
+            { es: "Si tuviera otra semana, movería la fecha.", en: "If I had another week, I’d move the date." },
+            { es: "Si el salón estuviera libre, lo apartaría.", en: "If the hall were free, I’d book it." },
           ],
         },
       ],
@@ -846,6 +943,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
               es: "Quiero a alguien con quien pueda compartir mi vida.",
               en: "I want someone with whom I can share my life.",
             },
+            { es: "Busco a alguien con quien pueda platicar.", en: "I’m looking for someone I can talk with." },
           ],
         },
       ],
@@ -868,6 +966,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           meaning: "I’d like. Polite.",
           examples: [
             { es: "Quisiera confirmarlo por escrito.", en: "I’d like to confirm it in writing." },
+            { es: "Quisiera un café, por favor.", en: "I’d like a coffee, please." },
           ],
         },
       ],
@@ -887,7 +986,10 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       conceptId: "querer-que",
       word: "querer que",
       meaning: "What you want someone else to do. The next verb is subjunctive.",
-      examples: [{ es: "Quiero que lo cambien.", en: "I want them to change it." }],
+      examples: [{ es: "Quiero que lo cambien.", en: "I want them to change it." },
+      { es: "Quiero que el doctor me revise.", en: "I want the doctor to check me." },
+      { es: "Quiero que me revises.", en: "I want you to check me." },
+    ],
     },
   ],
   25: [
@@ -920,33 +1022,43 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       word: "cañón",
       meaning: "Rough or intense. Informal.",
       note: "Use this with friends. With a client, say complicado or pesado instead.",
-      examples: [{ es: "Está cañón el tráfico.", en: "Traffic is rough." }],
+      examples: [{ es: "Está cañón el tráfico.", en: "Traffic is rough." },
+      { es: "La tarea está cañón.", en: "The homework is rough." },
+    ],
     },
     {
       conceptId: "no-manches",
       word: "no manches",
       meaning: "No way / you’re kidding. Informal.",
       note: "This is a casual reaction. Keep it with friends, not in a client email.",
-      examples: [{ es: "No manches.", en: "No way. / You’re kidding." }],
+      examples: [{ es: "No manches.", en: "No way. / You’re kidding." },
+      { es: "No manches, ¿en serio?", en: "No way, seriously?" },
+    ],
     },
     {
       conceptId: "andale",
       word: "ándale",
       meaning: "Come on / that’s right.",
-      examples: [{ es: "Ándale.", en: "Come on. / That’s right." }],
+      examples: [{ es: "Ándale.", en: "Come on. / That’s right." },
+      { es: "Ándale, ya vámonos.", en: "Come on, let’s go already." },
+    ],
     },
     {
       conceptId: "sale",
       word: "sale",
       meaning: "Ok / deal.",
       note: "Sale closes a plan among friends. With a client, está bien or de acuerdo is safer.",
-      examples: [{ es: "Sale.", en: "Ok. / Deal." }],
+      examples: [{ es: "Sale.", en: "Ok. / Deal." },
+      { es: "Sale, te veo a las ocho.", en: "Ok, I’ll see you at eight." },
+    ],
     },
     {
       conceptId: "echale-ganas",
       word: "échale ganas",
       meaning: "Give it your best.",
-      examples: [{ es: "Échale ganas.", en: "Give it your best." }],
+      examples: [{ es: "Échale ganas.", en: "Give it your best." },
+      { es: "Échale ganas a la chamba.", en: "Give the job your best." },
+    ],
     },
   ],
   27: [
@@ -956,25 +1068,32 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "At first. Opens the story.",
       examples: [
         { es: "Primero pensé que nadie iba a llegar.", en: "At first I thought nobody was going to arrive." },
+        { es: "Primero desayuno y luego salgo.", en: "First I eat breakfast and then I leave." },
       ],
     },
     {
       conceptId: "luego",
       word: "luego",
       meaning: "Then. The next event.",
-      examples: [{ es: "Luego se llenó la sala.", en: "Then the room filled up." }],
+      examples: [{ es: "Luego se llenó la sala.", en: "Then the room filled up." },
+      { es: "Luego te marco.", en: "Then I’ll call you." },
+    ],
     },
     {
       conceptId: "al-final",
       word: "al final",
       meaning: "In the end.",
-      examples: [{ es: "Al final tocaron otra rola.", en: "In the end they played another song." }],
+      examples: [{ es: "Al final tocaron otra rola.", en: "In the end they played another song." },
+      { es: "Al final sí llegamos a tiempo.", en: "In the end we did arrive on time." },
+    ],
     },
     {
       conceptId: "o-sea",
       word: "o sea",
       meaning: "I mean. Restates the point.",
-      examples: [{ es: "O sea, salió mucho mejor.", en: "I mean, it turned out much better." }],
+      examples: [{ es: "O sea, salió mucho mejor.", en: "I mean, it turned out much better." },
+      { es: "O sea, no pudiste venir.", en: "I mean, you couldn’t come." },
+    ],
     },
   ],
   28: [
@@ -982,19 +1101,27 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       conceptId: "present-perfect",
       word: "he vivido",
       meaning: "Experience up to now.",
-      examples: [{ es: "He vivido aquí tres meses.", en: "I’ve lived here for three months." }],
+      examples: [{ es: "He vivido aquí tres meses.", en: "I’ve lived here for three months." },
+      { es: "¿Has visto la lista?", en: "Have you seen the list?" },
+      { es: "Todavía no he comido.", en: "I still haven’t eaten." },
+    ],
     },
     {
       conceptId: "convertirse-en",
       word: "convertirse en",
       meaning: "To turn into something else.",
-      examples: [{ es: "Se convirtió en un negocio.", en: "It became a business." }],
+      examples: [{ es: "Se convirtió en un negocio.", en: "It became a business." },
+      { es: "Mi hobby se convirtió en un negocio.", en: "My hobby became a business." },
+    ],
     },
     {
       conceptId: "accidental-se",
       word: "accidental se",
       meaning: "The thing is the subject.",
-      examples: [{ es: "Se me cayó el celular.", en: "I dropped my phone." }],
+      examples: [{ es: "Se me cayó el celular.", en: "I dropped my phone." },
+      { es: "Se me olvidaron las llaves.", en: "I forgot my keys." },
+      { es: "Se me perdió la cartera.", en: "I lost my wallet." },
+    ],
     },
     {
       conceptId: "conditional",
@@ -1002,6 +1129,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "What would happen.",
       examples: [
         { es: "Si tuviera más calma, me retiraría.", en: "If I had more calm, I would retire." },
+        { es: "Me gustaría vivir aquí otros cinco años.", en: "I’d like to live here another five years." },
+        { es: "¿Vendrías de socio?", en: "Would you come in as a partner?" },
+        { es: "Sería un buen año.", en: "It would be a good year." },
       ],
     },
   ],
@@ -1014,6 +1144,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       examples: [
         { es: "Si tuviera otra semana, movería la fecha.", en: "If I had another week, I’d move the date." },
         { es: "Si el salón estuviera libre, lo apartaría.", en: "If the hall were free, I’d book it." },
+        { es: "Si tuviera más dinero, me retiraría.", en: "If I had more money, I would retire." },
       ],
     },
     {
@@ -1022,13 +1153,16 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "I wish. With the imperfect subjunctive, the wish is not real now.",
       examples: [
         { es: "Ojalá pudiera decidirlo hoy.", en: "I wish I could decide it today." },
+        { es: "Ojalá lleguen a tiempo.", en: "I hope they arrive on time." },
       ],
     },
     {
       conceptId: "no-es-que",
       word: "no es que",
       meaning: "It’s not that. The next verb is subjunctive.",
-      examples: [{ es: "No es que quiera cancelar.", en: "It’s not that I want to cancel." }],
+      examples: [{ es: "No es que quiera cancelar.", en: "It’s not that I want to cancel." },
+      { es: "No es que sea frío.", en: "It’s not that he’s cold." },
+    ],
     },
   ],
   30: [
@@ -1036,9 +1170,12 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       conceptId: "conditional-perfect",
       word: "si hubiera + participle",
       meaning: "If I had done something. Then habría + participle.",
+      note: "Si hubiera plus a participle is the past perfect subjunctive in the if-clause. Habría plus a participle is the conditional perfect result.",
       examples: [
         { es: "Si hubiera sabido que venías, me habría quedado.", en: "If I had known you were coming, I would have stayed." },
         { es: "Si hubiera sabido el precio, no lo habría comprado.", en: "If I had known the price, I wouldn’t have bought it." },
+        { es: "Si lo hubiera planeado, no habría salido tan bien.", en: "If I had planned it, it wouldn’t have turned out so well." },
+        { es: "Si hubiera sabido, habría salido antes.", en: "If I had known, I would have left earlier." },
       ],
       related: [
         {
@@ -1047,6 +1184,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           meaning: "The pronoun goes before habría.",
           examples: [
             { es: "No lo habría comprado.", en: "I wouldn’t have bought it." },
+            { es: "Te lo habría dicho antes.", en: "I would have told you earlier." },
           ],
         },
       ],
@@ -1057,25 +1195,35 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       conceptId: "por-un-lado",
       word: "por un lado",
       meaning: "On one hand.",
-      examples: [{ es: "Por un lado, nos daría aire.", en: "On one hand, it would give us room." }],
+      examples: [{ es: "Por un lado, nos daría aire.", en: "On one hand, it would give us room." },
+      { es: "Por un lado, sí me conviene.", en: "On one hand, it does work for me." },
+    ],
     },
     {
       conceptId: "por-otro",
-      word: "por otro",
-      meaning: "On the other.",
-      examples: [{ es: "Por otro, perderíamos el control.", en: "On the other, we’d lose control." }],
+      word: "por otro lado",
+      meaning: "On the other hand.",
+      note: "Por otro lado is the usual Mexican form. Por otro also appears after por un lado.",
+      examples: [{ es: "Por otro lado, perderíamos el control.", en: "On the other hand, we’d lose control." },
+      { es: "Por otro lado, no tengo tiempo.", en: "On the other hand, I don’t have time." },
+    ],
     },
     {
       conceptId: "dicho-esto",
       word: "dicho esto",
       meaning: "That said.",
-      examples: [{ es: "Dicho esto, el margen mejoró.", en: "That said, the margin improved." }],
+      examples: [{ es: "Dicho esto, el margen mejoró.", en: "That said, the margin improved." },
+      { es: "Dicho esto, podemos intentarlo.", en: "That said, we can try it." },
+    ],
     },
     {
       conceptId: "aun-asi",
       word: "aun así",
       meaning: "Even so.",
-      examples: [{ es: "Aun así, no firmaría.", en: "Even so, I wouldn’t sign." }],
+      examples: [{ es: "Aun así, no firmaría.", en: "Even so, I wouldn’t sign." },
+      { es: "Aun así, no me convence.", en: "Even so, it doesn’t convince me." },
+      { es: "Aun así, salió bien.", en: "Even so, it went well." },
+    ],
     },
   ],
   32: [
@@ -1083,19 +1231,25 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       conceptId: "no-es-que",
       word: "no es que",
       meaning: "It’s not that. Denies an explanation without attacking the person.",
-      examples: [{ es: "No es que sea frío.", en: "It’s not that he’s cold." }],
+      examples: [{ es: "No es que sea frío.", en: "It’s not that he’s cold." },
+      { es: "No es que quiera cancelar.", en: "It’s not that I want to cancel." },
+    ],
     },
     {
       conceptId: "tender-a",
       word: "tender a",
       meaning: "To tend to.",
-      examples: [{ es: "Tiende a dudar.", en: "He tends to hesitate." }],
+      examples: [{ es: "Tiende a dudar.", en: "He tends to hesitate." },
+      { es: "Tiendo a llegar tarde.", en: "I tend to arrive late." },
+    ],
     },
     {
       conceptId: "cerrarse",
       word: "cerrarse",
       meaning: "To shut down.",
-      examples: [{ es: "Se cierra cuando hay presión.", en: "He shuts down when there’s pressure." }],
+      examples: [{ es: "Se cierra cuando hay presión.", en: "He shuts down when there’s pressure." },
+      { es: "No te cierres, platícalo.", en: "Don’t shut down, talk it through." },
+    ],
     },
     {
       conceptId: "arrepentirse",
@@ -1103,6 +1257,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "To regret.",
       examples: [
         { es: "Me acelero y después me arrepiento.", en: "I speed up and then I regret it." },
+        { es: "No me arrepiento de haber venido.", en: "I don’t regret coming." },
       ],
     },
   ],
@@ -1122,6 +1277,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "A reported yes/no question.",
       examples: [
         { es: "Le pregunté si podía esperar.", en: "I asked him if he could wait." },
+        { es: "Me preguntó si ya había comido.", en: "He asked me if I had already eaten." },
       ],
     },
     {
@@ -1139,7 +1295,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       conceptId: "tiene-razon-en",
       word: "tiene razón en",
       meaning: "He’s right about. Grant a point.",
-      examples: [{ es: "Tiene razón en el costo.", en: "He’s right about the cost." }],
+      examples: [{ es: "Tiene razón en el costo.", en: "He’s right about the cost." },
+      { es: "Tienes razón en eso.", en: "You’re right about that." },
+    ],
     },
     {
       conceptId: "donde-no-coincido",
@@ -1147,13 +1305,17 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "Where I don’t agree. Locate the disagreement.",
       examples: [
         { es: "Donde no coincido es en la solución.", en: "Where I don’t agree is on the solution." },
+        { es: "Donde no coincido es en el precio.", en: "Where I don’t agree is on the price." },
       ],
     },
     {
       conceptId: "aun-asi",
       word: "aun así",
       meaning: "Even so. Keep your position after the concession.",
-      examples: [{ es: "Aun así, no me convence.", en: "Even so, it doesn’t convince me." }],
+      examples: [{ es: "Aun así, no me convence.", en: "Even so, it doesn’t convince me." },
+      { es: "Aun así, no firmaría.", en: "Even so, I wouldn’t sign." },
+      { es: "Aun así, salió bien.", en: "Even so, it went well." },
+    ],
     },
   ],
   35: [
@@ -1161,19 +1323,25 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       conceptId: "que-relax",
       word: "qué relax",
       meaning: "Said against an obvious mess, this is sarcasm.",
-      examples: [{ es: "Sí, claro, qué relax.", en: "Yes, of course, so relaxing." }],
+      examples: [{ es: "Sí, claro, qué relax.", en: "Yes, of course, so relaxing." },
+      { es: "Qué relax, se nos fue el camión.", en: "So relaxing, we missed the bus." },
+    ],
     },
     {
       conceptId: "no-en-serio",
       word: "no, en serio",
       meaning: "No, seriously. The repair after the joke.",
-      examples: [{ es: "No, en serio.", en: "No, seriously." }],
+      examples: [{ es: "No, en serio.", en: "No, seriously." },
+      { es: "No, en serio, sí pasó.", en: "No, seriously, it did happen." },
+    ],
     },
     {
       conceptId: "era-broma",
       word: "era broma",
       meaning: "It was a joke.",
-      examples: [{ es: "Era broma.", en: "It was a joke." }],
+      examples: [{ es: "Era broma.", en: "It was a joke." },
+      { es: "Era broma, no te enojes.", en: "It was a joke, don’t get mad." },
+    ],
     },
   ],
   36: [
@@ -1182,7 +1350,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       word: "cañón / sale",
       meaning: "Friend register.",
       note: "These words sound natural with a friend. They sound too casual in a client thread.",
-      examples: [{ es: "Está cañón, pero sale.", en: "It’s rough, but ok." }],
+      examples: [{ es: "Está cañón, pero sale.", en: "It’s rough, but ok." },
+      { es: "No manches, está cañón.", en: "No way, it’s rough." },
+    ],
     },
     {
       conceptId: "client-register",
@@ -1198,7 +1368,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       conceptId: "quedo-al-pendiente",
       word: "quedo al pendiente",
       meaning: "I’ll keep an eye on it. Professional.",
-      examples: [{ es: "Quedo al pendiente.", en: "I’ll keep an eye on it." }],
+      examples: [{ es: "Quedo al pendiente.", en: "I’ll keep an eye on it." },
+      { es: "Quedo al pendiente de su respuesta.", en: "I’ll keep an eye out for your reply." },
+    ],
     },
   ],
   37: [
@@ -1206,13 +1378,19 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       conceptId: "se-tardo",
       word: "se tardó",
       meaning: "Took a long time.",
-      examples: [{ es: "El camión se tardó.", en: "The bus took forever." }],
+      examples: [{ es: "El camión se tardó.", en: "The bus took forever." },
+      { es: "Me tardé en el tráfico.", en: "I took a long time in traffic." },
+    ],
     },
     {
       conceptId: "past-perfect",
       word: "ya se habían ido",
       meaning: "They had already left.",
-      examples: [{ es: "Ya se habían ido.", en: "They had already left." }],
+      examples: [{ es: "Ya se habían ido.", en: "They had already left." },
+      { es: "Nunca había organizado un evento tan grande.", en: "I had never organized such a big event." },
+      { es: "Cuando llegué, ya había empezado.", en: "When I arrived, it had already started." },
+      { es: "Había dicho que no iba a hablar.", en: "I had said I wasn’t going to speak." },
+    ],
     },
     {
       conceptId: "marcar",
@@ -1220,6 +1398,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "To call someone, in casual Mexican Spanish.",
       examples: [
         { es: "Les marqué y no contestaron.", en: "I called them and they didn’t answer." },
+        { es: "¿Me marcas cuando llegues?", en: "Will you call me when you arrive?" },
       ],
     },
   ],
@@ -1230,13 +1409,22 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "What was already said before the night.",
       examples: [
         { es: "Había dicho que no iba a hablar.", en: "I had said I wasn’t going to speak." },
+        { es: "Nunca había organizado un evento tan grande.", en: "I had never organized such a big event." },
+        { es: "Cuando llegué, ya había empezado.", en: "When I arrived, it had already started." },
+        { es: "Ya se habían ido.", en: "They had already left." },
       ],
     },
     {
       conceptId: "preterite",
       word: "conté",
       meaning: "The event of that night.",
-      examples: [{ es: "A la mitad conté la historia.", en: "Halfway through I told the story." }],
+      examples: [{ es: "En medio de la reunión, conté la historia.", en: "In the middle of the meeting, I told the story." },
+      { es: "Apenas dormí anoche.", en: "I barely slept last night." },
+      { es: "Llegué a las once.", en: "I arrived at eleven." },
+      { es: "Ayer terminé tarde.", en: "I finished late yesterday." },
+      { es: "Un día se fue la luz.", en: "One day the power went out." },
+      { es: "Esa noche no dormí.", en: "That night I didn’t sleep." },
+    ],
     },
     {
       conceptId: "imperfect",
@@ -1244,6 +1432,11 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "The scene while he spoke.",
       examples: [
         { es: "Para entonces ya se reían.", en: "By then they were already laughing." },
+        { es: "No sabía que venías.", en: "I didn’t know you were coming." },
+        { es: "Antes dormía tarde.", en: "I used to go to bed late." },
+        { es: "De niño jugaba en la calle.", en: "As a kid I used to play in the street." },
+        { es: "De niño vivíamos en un departamento chico.", en: "As a kid we lived in a small apartment." },
+        { es: "Mi mamá cocinaba mientras yo hacía la tarea.", en: "My mom would cook while I did homework." },
       ],
     },
     {
@@ -1255,6 +1448,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           es: "Si lo hubiera planeado, no habría salido tan bien.",
           en: "If I had planned it, it wouldn’t have turned out so well.",
         },
+        { es: "Si hubiera sabido que venías, me habría quedado.", en: "If I had known you were coming, I would have stayed." },
+        { es: "Si hubiera sabido el precio, no lo habría comprado.", en: "If I had known the price, I wouldn’t have bought it." },
+        { es: "Si hubiera sabido, habría salido antes.", en: "If I had known, I would have left earlier." },
       ],
     },
   ],
@@ -1265,6 +1461,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "Informal. Fits in a text.",
       examples: [
         { es: "Oye, ¿le movemos la junta?", en: "Hey, can we move the meeting?" },
+        { es: "Oye, ¿le movemos para mañana?", en: "Hey, can we move it to tomorrow?" },
       ],
     },
     {
@@ -1276,13 +1473,16 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           es: "¿Podríamos recorrer la reunión al jueves?",
           en: "Could we push the meeting to Thursday?",
         },
+        { es: "¿Podríamos recorrer la cita una hora?", en: "Could we push the appointment an hour?" },
       ],
     },
     {
       conceptId: "quedo-al-pendiente",
       word: "quedo al pendiente",
       meaning: "I’ll keep an eye on it.",
-      examples: [{ es: "Quedo al pendiente.", en: "I’ll keep an eye on it." }],
+      examples: [{ es: "Quedo al pendiente.", en: "I’ll keep an eye on it." },
+      { es: "Quedo al pendiente de su respuesta.", en: "I’ll keep an eye out for your reply." },
+    ],
     },
   ],
   40: [
@@ -1290,14 +1490,18 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       conceptId: "concedo-que",
       word: "concedo que",
       meaning: "I grant that. Opens the other side.",
-      examples: [{ es: "Concedo que el costo importa.", en: "I grant that cost matters." }],
+      note: "Concedo que is a formal concession. In everyday Mexican talk, reconozco que is more common.",
+      examples: [{ es: "Concedo que el costo importa.", en: "I grant that cost matters." },
+      { es: "Concedo que tienes un punto.", en: "I grant that you have a point." },
+    ],
     },
     {
       conceptId: "ahora-bien",
       word: "ahora bien",
-      meaning: "Now. Turns the argument.",
+      meaning: "That said. Turns the argument.",
       examples: [
-        { es: "Ahora bien, no es el único criterio.", en: "Now, it is not the only criterion." },
+        { es: "Ahora bien, no es el único criterio.", en: "That said, it is not the only criterion." },
+        { es: "Ahora bien, falta ver el costo.", en: "That said, we still need to see the cost." },
       ],
     },
     {
@@ -1306,6 +1510,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "By contrast.",
       examples: [
         { es: "En cambio, el control sí cambia el negocio.", en: "By contrast, control does change the business." },
+        { es: "En cambio, esta opción es más barata.", en: "By contrast, this option is cheaper." },
       ],
     },
     {
@@ -1314,6 +1519,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "Therefore. Lands the conclusion.",
       examples: [
         { es: "Por lo tanto, no vendería la mayoría.", en: "Therefore I would not sell the majority." },
+        { es: "Por lo tanto, seguimos como estamos.", en: "Therefore, we stay as we are." },
       ],
     },
   ],
@@ -1336,13 +1542,19 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       meaning: "If I had known. Then habría.",
       examples: [
         { es: "Si hubiera sabido, habría salido antes.", en: "If I had known, I would have left earlier." },
+        { es: "Si hubiera sabido que venías, me habría quedado.", en: "If I had known you were coming, I would have stayed." },
+        { es: "Si hubiera sabido el precio, no lo habría comprado.", en: "If I had known the price, I wouldn’t have bought it." },
+        { es: "Si lo hubiera planeado, no habría salido tan bien.", en: "If I had planned it, it wouldn’t have turned out so well." },
       ],
     },
     {
       conceptId: "aun-asi",
       word: "aun así",
       meaning: "Even so.",
-      examples: [{ es: "Aun así, salió bien.", en: "Even so, it went well." }],
+      examples: [{ es: "Aun así, salió bien.", en: "Even so, it went well." },
+      { es: "Aun así, no firmaría.", en: "Even so, I wouldn’t sign." },
+      { es: "Aun así, no me convence.", en: "Even so, it doesn’t convince me." },
+    ],
     },
     {
       conceptId: "register",
@@ -1443,7 +1655,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Estoy triste porque se canceló.",
           "en": "I’m sad because it was canceled."
-        }
+        },
+        { es: "Ella está triste hoy.", en: "She is sad today." },
       ]
     },
     {
@@ -1458,7 +1671,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "¿Estás loca?",
           "en": "Are you crazy?"
-        }
+        },
+        { es: "Ella está loca de contenta.", en: "She’s crazy happy." },
       ],
       "note": "¿Estás loco? is common and blunt."
     },
@@ -1474,7 +1688,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Su jefe es viejo.",
           "en": "His boss is old."
-        }
+        },
+        { es: "La casa es vieja.", en: "The house is old." },
       ],
       "note": "Viejo is normal for things. For a person, mayor is kinder.",
       "related": [
@@ -1486,7 +1701,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "Mi abuelo es mayor.",
               "en": "My grandfather is elderly."
-            }
+            },
+            { es: "Mi abuela ya es mayor.", en: "My grandmother is already elderly." },
           ],
           "note": "Mayor is the safer word for an older person."
         }
@@ -1531,7 +1747,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "Vivo en el primer piso.",
               "en": "I live on the first floor."
-            }
+            },
+            { es: "Es mi primer día aquí.", en: "It’s my first day here." },
           ],
           "note": "Primero becomes primer in that same slot."
         }
@@ -1551,7 +1768,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "El depa nuevo es pequeño.",
           "en": "The new apartment is small."
-        }
+        },
+        { es: "La chamarra es nueva.", en: "The jacket is new." },
       ],
       "note": "Nuevo usually follows the noun."
     },
@@ -1578,7 +1796,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "¿Es posible pagar menos?",
           "en": "Is it possible to pay less?"
-        }
+        },
+        { es: "Es posible que llueva.", en: "It’s possible that it will rain." },
       ],
       "related": [
         {
@@ -1589,7 +1808,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "No es imposible.",
               "en": "It isn’t impossible."
-            }
+            },
+            { es: "Es imposible llegar a tiempo.", en: "It’s impossible to arrive on time." },
           ]
         }
       ]
@@ -1608,7 +1828,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           "en": "It isn’t the same as the photo."
         }
       ],
-      "note": "Igual a means the same as."
+      "note": "Igual a means the same as. Igual can also mean equally."
     },
     {
       "conceptId": "raro",
@@ -1618,7 +1838,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "El otro era raro.",
           "en": "The other one was strange."
-        }
+        },
+        { es: "Esa pregunta es rara.", en: "That question is strange." },
       ],
       "note": "In everyday talk, raro is strange."
     },
@@ -1630,7 +1851,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Este es normal.",
           "en": "This one is normal."
-        }
+        },
+        { es: "Es normal tener sueño.", en: "It’s normal to be sleepy." },
       ]
     },
     {
@@ -1641,7 +1863,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Es necesario firmar hoy.",
           "en": "It’s necessary to sign today."
-        }
+        },
+        { es: "No es necesario esperar.", en: "It isn’t necessary to wait." },
       ]
     },
     {
@@ -1656,7 +1879,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "El camión es rápido.",
           "en": "The bus is fast."
-        }
+        },
+        { es: "La moto es rápida.", en: "The motorcycle is fast." },
       ],
       "note": "After a verb, rápido means quickly."
     },
@@ -1667,12 +1891,13 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       "examples": [
         {
           "es": "Estoy seguro de que sí.",
-          "en": "I’m sure that yes."
+          "en": "I’m sure of it."
         },
         {
           "es": "El barrio es seguro.",
           "en": "The neighborhood is safe."
-        }
+        },
+        { es: "Estoy segura de que sí.", en: "I’m sure of it." },
       ],
       "note": "Estar seguro is sure. Ser seguro is safe."
     },
@@ -1684,7 +1909,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Es diferente a lo que pensé.",
           "en": "It’s different from what I thought."
-        }
+        },
+        { es: "Esta camisa es diferente.", en: "This shirt is different." },
       ],
       "note": "En México, diferente a is the everyday form."
     }
@@ -1702,7 +1928,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Toda la familia come aquí.",
           "en": "The whole family eats here."
-        }
+        },
+        { es: "Voy a ver a mi familia.", en: "I’m going to see my family." },
       ],
       "note": "Familia is singular."
     },
@@ -1734,7 +1961,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Mi hija se queda con mi madre.",
           "en": "My daughter stays with my mother."
-        }
+        },
+        { es: "Mi mamá llega el domingo.", en: "My mom arrives on Sunday." },
       ],
       "note": "At home, mamá is more natural than madre."
     },
@@ -1746,7 +1974,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Mi hijo se queda con mi abuela.",
           "en": "My son stays with my grandmother."
-        }
+        },
+        { es: "Tienen dos hijos.", en: "They have two children." },
       ]
     },
     {
@@ -1757,7 +1986,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Mi hija tiene ocho años.",
           "en": "My daughter is eight."
-        }
+        },
+        { es: "Su hija estudia aquí.", en: "His daughter studies here." },
       ]
     },
     {
@@ -1772,7 +2002,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Su esposa se llama Laura.",
           "en": "His wife’s name is Laura."
-        }
+        },
+        { es: "Voy con mi esposa.", en: "I’m going with my wife." },
       ],
       "related": [
         {
@@ -1783,7 +2014,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "Él es mi esposo.",
               "en": "He is my husband."
-            }
+            },
+            { es: "Mi esposo trabaja hoy.", en: "My husband is working today." },
           ],
           "note": "Marido is also common for husband."
         }
@@ -1817,7 +2049,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Hay mucha gente.",
           "en": "There are a lot of people."
-        }
+        },
+        { es: "La gente ya se fue.", en: "The people already left." },
       ],
       "note": "Gente is singular."
     },
@@ -1829,7 +2062,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Un hombre preguntó por la salida.",
           "en": "A man asked about the exit."
-        }
+        },
+        { es: "Ese hombre es mi tío.", en: "That man is my uncle." },
       ]
     },
     {
@@ -1840,7 +2074,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Una mujer espera en la puerta.",
           "en": "A woman is waiting at the door."
-        }
+        },
+        { es: "Esa mujer es mi jefa.", en: "That woman is my boss." },
       ]
     },
     {
@@ -1855,7 +2090,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Mi abuelo es mayor.",
           "en": "My grandfather is elderly."
-        }
+        },
+        { es: "Mi hijo se queda con mi abuela.", en: "My son stays with my grandmother." },
       ],
       "note": "Abuela is grandmother."
     }
@@ -1873,7 +2109,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Hola, buenos días.",
           "en": "Hi, good morning."
-        }
+        },
+        { es: "Hola, buen día.", en: "Hi, good morning." },
       ]
     },
     {
@@ -1884,7 +2121,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Buenos días, señora.",
           "en": "Good morning, ma’am."
-        }
+        },
+        { es: "Hola, buenos días.", en: "Hi, good morning." },
+        { es: "Buenos días, ¿cómo está?", en: "Good morning, how are you?" },
       ],
       "note": "Buenos días until about noon.",
       "related": [
@@ -1896,7 +2135,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "Buenas tardes.",
               "en": "Good afternoon."
-            }
+            },
+            { es: "Buenas tardes, ¿tiene mesa?", en: "Good afternoon, do you have a table?" },
           ]
         }
       ]
@@ -1913,7 +2153,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Perdón, ¿dónde está la salida?",
           "en": "Sorry, where is the exit?"
-        }
+        },
+        { es: "Perdón, no te vi.", en: "Sorry, I didn’t see you." },
       ],
       "note": "Disculpe is more careful with a stranger."
     },
@@ -1956,7 +2197,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Qué genial que viniste.",
           "en": "How great that you came."
-        }
+        },
+        { es: "Me parece genial.", en: "That sounds great to me." },
       ]
     },
     {
@@ -1966,8 +2208,10 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       "examples": [
         {
           "es": "Estoy seguro de que sí.",
-          "en": "I’m sure that yes."
-        }
+          "en": "I’m sure of it."
+        },
+        { es: "El barrio es seguro.", en: "The neighborhood is safe." },
+        { es: "Estoy segura de que sí.", en: "I’m sure of it." },
       ],
       "note": "Estar seguro is sure. Ser seguro is safe."
     },
@@ -1983,7 +2227,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Suerte.",
           "en": "Good luck."
-        }
+        },
+        { es: "Tuve mucha suerte.", en: "I was very lucky." },
       ],
       "note": "Suerte on its own is the wish."
     },
@@ -1999,7 +2244,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Adiós.",
           "en": "Goodbye."
-        }
+        },
+        { es: "Adiós, que te vaya bien.", en: "Goodbye, take care." },
       ],
       "note": "Nos vemos is the lighter goodbye."
     },
@@ -2011,7 +2257,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Gracias. No hay de qué.",
           "en": "Thanks. Don’t mention it."
-        }
+        },
+        { es: "Muchas gracias por venir.", en: "Thank you very much for coming." },
       ]
     }
   ],
@@ -2040,7 +2287,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Mira, no encuentro las llaves.",
           "en": "Look, I can’t find the keys."
-        }
+        },
+        { es: "Estoy mirando el mapa.", en: "I’m looking at the map." },
       ],
       "note": "Mirar is to look. Ver is to see."
     },
@@ -2052,7 +2300,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "No encuentro el teléfono.",
           "en": "I can’t find the phone."
-        }
+        },
+        { es: "¿Encontraste las llaves?", en: "Did you find the keys?" },
       ],
       "note": "Encuentro, encuentras, encuentra."
     },
@@ -2064,7 +2313,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Escucha un momento.",
           "en": "Listen for a moment."
-        }
+        },
+        { es: "No te escucho bien.", en: "I can’t hear you well." },
       ],
       "note": "Escuchar is to listen. Oír is to hear."
     },
@@ -2080,7 +2330,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Entro a la oficina a las nueve.",
           "en": "I go into the office at nine."
-        }
+        },
+        { es: "Entré a la casa sin llaves.", en: "I went into the house without keys." },
       ],
       "note": "Entrar a, in everyday Mexican Spanish."
     },
@@ -2096,7 +2347,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Busco un departamento.",
           "en": "I’m looking for an apartment."
-        }
+        },
+        { es: "Estoy buscando mi celular.", en: "I’m looking for my cell phone." },
       ],
       "note": "Do not add para after buscar."
     },
@@ -2128,7 +2380,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Te ayudo a cocinar.",
           "en": "I’ll help you cook."
-        }
+        },
+        { es: "¿Me ayudas con esto?", en: "Can you help me with this?" },
       ],
       "note": "Ayudar a + infinitive."
     },
@@ -2140,7 +2393,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Hay que comprar otras.",
           "en": "We have to buy others."
-        }
+        },
+        { es: "Compré pan en la tienda.", en: "I bought bread at the store." },
       ]
     },
     {
@@ -2172,7 +2426,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La ropa está en la cama.",
           "en": "The clothes are on the bed."
-        }
+        },
+        { es: "Tengo que lavar la ropa.", en: "I have to wash the clothes." },
       ],
       "note": "Ropa is singular."
     },
@@ -2184,7 +2439,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La cama es pequeña.",
           "en": "The bed is small."
-        }
+        },
+        { es: "Ya me voy a la cama.", en: "I’m going to bed now." },
       ]
     },
     {
@@ -2199,7 +2455,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Compré un libro.",
           "en": "I bought a book."
-        }
+        },
+        { es: "Estoy leyendo un libro.", en: "I’m reading a book." },
       ]
     },
     {
@@ -2214,7 +2471,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Cierra la puerta del baño.",
           "en": "Close the bathroom door."
-        }
+        },
+        { es: "El baño está ocupado.", en: "The bathroom is occupied." },
       ]
     },
     {
@@ -2229,7 +2487,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Necesito comprar comida.",
           "en": "I need to buy food."
-        }
+        },
+        { es: "¿Ya está la comida?", en: "Is the food ready yet?" },
       ]
     },
     {
@@ -2244,7 +2503,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "¿Dónde está mi teléfono?",
           "en": "Where is my phone?"
-        }
+        },
+        { es: "El teléfono está sonando.", en: "The phone is ringing." },
       ],
       "note": "For a mobile, people usually say celular.",
       "related": [
@@ -2256,7 +2516,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "El celular no tiene batería.",
               "en": "The phone has no battery."
-            }
+            },
+            { es: "Dejé el celular en el carro.", en: "I left the cell phone in the car." },
           ]
         }
       ]
@@ -2273,7 +2534,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La tienda abre a las nueve.",
           "en": "The store opens at nine."
-        }
+        },
+        { es: "La tienda cierra a las nueve.", en: "The store closes at nine." },
       ]
     },
     {
@@ -2288,7 +2550,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Mi hija sale de la escuela a las dos.",
           "en": "My daughter leaves school at two."
-        }
+        },
+        { es: "Mis hijos van a la escuela.", en: "My kids go to school." },
       ]
     },
     {
@@ -2303,7 +2566,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "El carro es nuevo.",
           "en": "The car is new."
-        }
+        },
+        { es: "Voy en carro.", en: "I’m going by car." },
       ],
       "note": "Carro is the everyday word in Mexico.",
       "related": [
@@ -2315,7 +2579,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "El coche está en la calle.",
               "en": "The car is on the street."
-            }
+            },
+            { es: "Dejé el coche en el estacionamiento.", en: "I left the car in the parking lot." },
           ],
           "note": "Coche is understood in Mexico and more common in Spain."
         }
@@ -2329,7 +2594,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Cierra la puerta del baño.",
           "en": "Close the bathroom door."
-        }
+        },
+        { es: "Alguien tocó la puerta.", en: "Someone knocked on the door." },
       ]
     }
   ],
@@ -2346,7 +2612,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Está demasiado caro.",
           "en": "It’s too expensive."
-        }
+        },
+        { es: "Hay demasiada gente.", en: "There are too many people." },
       ],
       "note": "Demasiado is too. Muy is very."
     },
@@ -2358,7 +2625,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Espera un minuto.",
           "en": "Wait a minute."
-        }
+        },
+        { es: "Llego en cinco minutos.", en: "I’ll be there in five minutes." },
       ]
     },
     {
@@ -2373,7 +2641,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Siempre espero un minuto.",
           "en": "I always wait a minute."
-        }
+        },
+        { es: "Siempre llego temprano.", en: "I always arrive early." },
       ]
     },
     {
@@ -2388,7 +2657,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Todavía no estoy listo.",
           "en": "I’m not ready yet."
-        }
+        },
+        { es: "Todavía estoy aquí.", en: "I’m still here." },
       ],
       "note": "Todavía no means not yet."
     },
@@ -2415,7 +2685,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Está bastante lejos.",
           "en": "It’s pretty far."
-        }
+        },
+        { es: "Hay bastante comida.", en: "There’s plenty of food." },
       ]
     },
     {
@@ -2426,7 +2697,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Además, cierra pronto.",
           "en": "Besides, it closes soon."
-        }
+        },
+        { es: "Además, no tengo efectivo.", en: "Besides, I don’t have cash." },
       ],
       "related": [
         {
@@ -2437,7 +2709,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "Llego pronto.",
               "en": "I’ll arrive soon."
-            }
+            },
+            { es: "Nos vemos pronto.", en: "See you soon." },
           ]
         }
       ]
@@ -2450,7 +2723,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "El baño está arriba.",
           "en": "The bathroom is upstairs."
-        }
+        },
+        { es: "Mira hacia arriba.", en: "Look up." },
       ]
     },
     {
@@ -2465,7 +2739,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "El baño está a la derecha.",
           "en": "The bathroom is on the right."
-        }
+        },
+        { es: "Sigue derecho y luego a la derecha.", en: "Go straight and then to the right." },
       ],
       "note": "A la derecha.",
       "related": [
@@ -2477,7 +2752,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "Gira a la izquierda.",
               "en": "Turn left."
-            }
+            },
+            { es: "La tienda está a la izquierda.", en: "The store is on the left." },
           ],
           "note": "A la izquierda."
         }
@@ -2491,7 +2767,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La caja está adentro.",
           "en": "The register is inside."
-        }
+        },
+        { es: "Pasa adentro, por favor.", en: "Come inside, please." },
       ],
       "related": [
         {
@@ -2502,7 +2779,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "No está afuera.",
               "en": "It isn’t outside."
-            }
+            },
+            { es: "Te espero afuera.", en: "I’ll wait for you outside." },
           ]
         }
       ]
@@ -2522,7 +2800,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La última semana fue difícil.",
           "en": "Last week was difficult."
-        }
+        },
+        { es: "El último tren sale a las once.", en: "The last train leaves at eleven." },
       ]
     },
     {
@@ -2550,7 +2829,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Pedí el segundo.",
           "en": "I ordered the second one."
-        }
+        },
+        { es: "Espera un segundo.", en: "Wait a second." },
       ]
     },
     {
@@ -2565,7 +2845,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La respuesta es correcta.",
           "en": "The answer is correct."
-        }
+        },
+        { es: "Sí, es correcto.", en: "Yes, that’s correct." },
       ]
     },
     {
@@ -2576,7 +2857,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "El vaso es bonito.",
           "en": "The glass is pretty."
-        }
+        },
+        { es: "La casa es bonita.", en: "The house is pretty." },
       ]
     },
     {
@@ -2588,18 +2870,21 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La próxima semana vuelvo.",
           "en": "Next week I’ll come back."
-        }
+        },
+        { es: "El próximo mes nos mudamos.", en: "Next month we’re moving." },
       ]
     },
     {
       "conceptId": "perfecto",
       "word": "perfecto",
       "meaning": "Perfect.",
+      "note": "In a shop or cafe, el trato can mean the way they treated you.",
       "examples": [
         {
           "es": "El trato fue perfecto.",
           "en": "The service was perfect."
-        }
+        },
+        { es: "Perfecto, nos vemos ahí.", en: "Perfect, see you there." },
       ]
     },
     {
@@ -2615,7 +2900,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Tranquilo, no pasa nada.",
           "en": "Don’t worry, it’s fine."
-        }
+        },
+        { es: "Ella está tranquila.", en: "She is calm." },
       ]
     },
     {
@@ -2626,7 +2912,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La taza es hermosa.",
           "en": "The cup is beautiful."
-        }
+        },
+        { es: "El parque es hermoso.", en: "The park is beautiful." },
       ]
     },
     {
@@ -2642,7 +2929,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Llegamos juntos.",
           "en": "We arrived together."
-        }
+        },
+        { es: "Vamos juntos.", en: "Let’s go together." },
       ]
     }
   ],
@@ -2660,7 +2948,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Tengo un carro negro.",
           "en": "I have a black car."
-        }
+        },
+        { es: "El carro es negro.", en: "The car is black." },
       ]
     },
     {
@@ -2671,7 +2960,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "No la blanca.",
           "en": "Not the white one."
-        }
+        },
+        { es: "Quiero el pan blanco.", en: "I want the white bread." },
       ]
     },
     {
@@ -2682,7 +2972,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La roja es más larga.",
           "en": "The red one is longer."
-        }
+        },
+        { es: "El semáforo está en rojo.", en: "The light is red." },
       ]
     },
     {
@@ -2694,7 +2985,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La calle es larga.",
           "en": "The street is long."
-        }
+        },
+        { es: "El día fue muy largo.", en: "The day was very long." },
       ]
     },
     {
@@ -2705,7 +2997,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Es un café especial.",
           "en": "It’s a special coffee."
-        }
+        },
+        { es: "Hoy es un día especial.", en: "Today is a special day." },
       ]
     },
     {
@@ -2731,7 +3024,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "El barrio no es pobre.",
           "en": "The neighborhood isn’t poor."
-        }
+        },
+        { es: "Pobre, se le olvidó.", en: "Poor thing, he forgot." },
       ]
     },
     {
@@ -2747,7 +3041,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Este café está peor que el de ayer.",
           "en": "This coffee is worse than yesterday’s."
-        }
+        },
+        { es: "Esto es peor de lo que pensé.", en: "This is worse than I thought." },
       ]
     },
     {
@@ -2759,7 +3054,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La tienda está abierta.",
           "en": "The store is open."
-        }
+        },
+        { es: "El banco está abierto.", en: "The bank is open." },
       ]
     },
     {
@@ -2774,7 +3070,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La puerta está cerrada.",
           "en": "The door is closed."
-        }
+        },
+        { es: "El banco ya está cerrado.", en: "The bank is already closed." },
       ]
     },
     {
@@ -2785,7 +3082,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "El pan está duro.",
           "en": "The bread is hard."
-        }
+        },
+        { es: "Fue un día duro.", en: "It was a hard day." },
       ]
     },
     {
@@ -2801,7 +3099,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Qué día tan lindo.",
           "en": "What a lovely day."
-        }
+        },
+        { es: "Qué casa tan linda.", en: "What a pretty house." },
       ]
     }
   ],
@@ -2814,7 +3113,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La película es divertida.",
           "en": "The movie is fun."
-        }
+        },
+        { es: "El juego está divertido.", en: "The game is fun." },
       ],
       "note": "Divertida matches película."
     },
@@ -2826,7 +3126,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Mi hermano es gracioso.",
           "en": "My brother is funny."
-        }
+        },
+        { es: "Mi hermana es graciosa.", en: "My sister is funny." },
       ],
       "note": "Gracioso is the person who makes you laugh."
     },
@@ -2838,7 +3139,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La señora es muy amable.",
           "en": "The woman is very kind."
-        }
+        },
+        { es: "El mesero fue muy amable.", en: "The waiter was very kind." },
       ]
     },
     {
@@ -2849,7 +3151,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Es una pregunta inteligente.",
           "en": "It’s a smart question."
-        }
+        },
+        { es: "Tu hijo es muy inteligente.", en: "Your son is very smart." },
       ]
     },
     {
@@ -2860,7 +3163,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "El tráfico está horrible.",
           "en": "The traffic is horrible."
-        }
+        },
+        { es: "La película estuvo horrible.", en: "The movie was horrible." },
       ]
     },
     {
@@ -2871,7 +3175,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Tuve un día terrible.",
           "en": "I had a terrible day."
-        }
+        },
+        { es: "Hace un frío terrible.", en: "It’s terribly cold." },
       ]
     },
     {
@@ -2882,7 +3187,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "El servicio fue excelente.",
           "en": "The service was excellent."
-        }
+        },
+        { es: "La comida estuvo excelente.", en: "The food was excellent." },
       ]
     },
     {
@@ -2893,7 +3199,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Qué idea tan fantástica.",
           "en": "What a fantastic idea."
-        }
+        },
+        { es: "El concierto fue fantástico.", en: "The concert was fantastic." },
       ]
     },
     {
@@ -2904,7 +3211,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Fue un viaje maravilloso.",
           "en": "It was a wonderful trip."
-        }
+        },
+        { es: "Qué noticia tan maravillosa.", en: "What wonderful news." },
       ]
     },
     {
@@ -2915,7 +3223,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La siguiente calle es Reforma.",
           "en": "The next street is Reforma."
-        }
+        },
+        { es: "El siguiente es el mío.", en: "The next one is mine." },
       ],
       "note": "Siguiente usually comes before the noun."
     },
@@ -2927,7 +3236,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La tarde está agradable.",
           "en": "The afternoon is pleasant."
-        }
+        },
+        { es: "Es una persona agradable.", en: "He’s a pleasant person." },
       ]
     },
     {
@@ -2938,7 +3248,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Es una receta simple.",
           "en": "It’s a simple recipe."
-        }
+        },
+        { es: "Es un cambio simple.", en: "It’s a simple change." },
       ]
     },
     {
@@ -2949,7 +3260,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Qué lugar tan precioso.",
           "en": "What a lovely place."
-        }
+        },
+        { es: "Qué vestido tan precioso.", en: "What a lovely dress." },
       ]
     },
     {
@@ -2960,7 +3272,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "No seas tonto.",
           "en": "Don’t be silly."
-        }
+        },
+        { es: "No seas tonta.", en: "Don’t be silly." },
       ],
       "note": "Tonto is blunt."
     },
@@ -2972,7 +3285,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Ya estoy preparado.",
           "en": "I’m ready now."
-        }
+        },
+        { es: "Ella ya está preparada.", en: "She’s already ready." },
       ],
       "note": "Estar preparado means ready."
     }
@@ -2986,7 +3300,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Estoy muerto de cansancio.",
           "en": "I’m dead tired."
-        }
+        },
+        { es: "Estoy muerta de cansancio.", en: "I’m dead tired." },
       ],
       "note": "Estoy muerto de cansancio means I’m exhausted."
     },
@@ -2998,7 +3313,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Querida Ana, gracias por esperar.",
           "en": "Dear Ana, thanks for waiting."
-        }
+        },
+        { es: "Querido Luis, gracias por venir.", en: "Dear Luis, thanks for coming." },
       ],
       "note": "Querida opens a note to a woman."
     },
@@ -3010,7 +3326,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Esa es la verdadera razón.",
           "en": "That is the real reason."
-        }
+        },
+        { es: "Ese es su verdadero nombre.", en: "That is his real name." },
       ]
     },
     {
@@ -3021,7 +3338,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Ella es capaz de hacerlo.",
           "en": "She is able to do it."
-        }
+        },
+        { es: "Soy capaz de hacerlo solo.", en: "I’m able to do it myself." },
       ],
       "note": "Capaz de + infinitive."
     },
@@ -3033,7 +3351,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Esa calle es peligrosa de noche.",
           "en": "That street is dangerous at night."
-        }
+        },
+        { es: "Ese perro es peligroso.", en: "That dog is dangerous." },
       ]
     },
     {
@@ -3044,7 +3363,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Estoy perdido.",
           "en": "I’m lost."
-        }
+        },
+        { es: "Estoy perdida.", en: "I’m lost." },
       ]
     },
     {
@@ -3055,7 +3375,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Estás equivocado.",
           "en": "You’re wrong."
-        }
+        },
+        { es: "Estás equivocada.", en: "You’re wrong." },
       ]
     },
     {
@@ -3066,7 +3387,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Ese billete es falso.",
           "en": "That bill is fake."
-        }
+        },
+        { es: "Esa noticia es falsa.", en: "That news is false." },
       ]
     },
     {
@@ -3077,7 +3399,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Estoy orgulloso de ti.",
           "en": "I’m proud of you."
-        }
+        },
+        { es: "Estoy orgullosa de ti.", en: "I’m proud of you." },
       ],
       "note": "Orgulloso de."
     },
@@ -3089,7 +3412,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Tengo mi propio carro.",
           "en": "I have my own car."
-        }
+        },
+        { es: "Tiene su propia casa.", en: "She has her own house." },
       ],
       "note": "Propio usually comes before the noun."
     },
@@ -3101,7 +3425,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Es un error humano.",
           "en": "It’s a human error."
-        }
+        },
+        { es: "Es una reacción humana.", en: "It’s a human reaction." },
       ]
     },
     {
@@ -3112,7 +3437,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Todavía no es oficial.",
           "en": "It isn’t official yet."
-        }
+        },
+        { es: "Ya salió la lista oficial.", en: "The official list is already out." },
       ]
     },
     {
@@ -3123,7 +3449,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Nos vemos en un lugar público.",
           "en": "We’ll meet in a public place."
-        }
+        },
+        { es: "Es un parque público.", en: "It’s a public park." },
       ]
     },
     {
@@ -3134,7 +3461,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Fue un error estúpido.",
           "en": "It was a stupid mistake."
-        }
+        },
+        { es: "No seas estúpida.", en: "Don’t be stupid." },
       ],
       "note": "Estúpido is blunt."
     },
@@ -3146,7 +3474,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Qué comentario tan idiota.",
           "en": "What an idiotic comment."
-        }
+        },
+        { es: "No seas idiota.", en: "Don’t be an idiot." },
       ],
       "note": "Idiota is blunt."
     }
@@ -3177,7 +3506,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "¿Puedo pasar?",
               "en": "Can I get by?"
-            }
+            },
+            { es: "Con permiso, ¿me deja pasar?", en: "Excuse me, can I get by?" },
           ]
         }
       ]
@@ -3195,7 +3525,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Perdón, fue sin querer.",
           "en": "Sorry, it was an accident."
-        }
+        },
+        { es: "Perdón por llegar tarde.", en: "Sorry for arriving late." },
+        { es: "Perdón, no te vi.", en: "Sorry, I didn’t see you." },
       ]
     },
     {
@@ -3239,7 +3571,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "Disculpa, ¿me dejas pasar?",
               "en": "Sorry, can you let me by?"
-            }
+            },
+            { es: "Disculpa, ¿qué hora es?", en: "Sorry, what time is it?" },
           ]
         }
       ]
@@ -3269,7 +3602,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Adelante.",
           "en": "Go ahead."
-        }
+        },
+        { es: "Adelante, pasa.", en: "Go ahead, come in." },
       ],
       "related": [
         {
@@ -3280,7 +3614,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "Pase usted.",
               "en": "After you."
-            }
+            },
+            { es: "Pase usted primero.", en: "You go first." },
           ]
         },
         {
@@ -3291,7 +3626,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "Después de usted.",
               "en": "After you."
-            }
+            },
+            { es: "No, después de usted.", en: "No, after you." },
           ]
         }
       ]
@@ -3305,7 +3641,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "No pasa nada.",
           "en": "It’s fine. No harm done."
-        }
+        },
+        { es: "No pasa nada, de verdad.", en: "It’s fine, really." },
       ]
     },
     {
@@ -3317,7 +3654,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Perdón, fue sin querer.",
           "en": "Sorry, it was an accident."
-        }
+        },
+        { es: "Fue sin querer, lo juro.", en: "It was an accident, I swear." },
       ]
     },
     {
@@ -3328,7 +3666,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Cuidado.",
           "en": "Careful."
-        }
+        },
+        { es: "Cuidado con el escalón.", en: "Watch the step." },
       ]
     },
     {
@@ -3340,7 +3679,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "No se preocupe.",
           "en": "Don’t worry."
-        }
+        },
+        { es: "No te preocupes.", en: "Don’t worry." },
       ]
     }
   ],
@@ -3353,7 +3693,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Hola, buenos días.",
           "en": "Hi, good morning."
-        }
+        },
+        { es: "Hola, ¿cómo estás?", en: "Hi, how are you?" },
+        { es: "Hola, buen día.", en: "Hi, good morning." },
       ]
     },
     {
@@ -3364,7 +3706,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Mi hermano está ocupado.",
           "en": "My brother is busy."
-        }
+        },
+        { es: "Hoy está ocupado.", en: "He’s busy today." },
+        { es: "Estoy ocupada hoy.", en: "I’m busy today." },
       ]
     },
     {
@@ -3375,7 +3719,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Busco el carro.",
           "en": "I’m looking for the car."
-        }
+        },
+        { es: "El carro está afuera.", en: "The car is outside." },
+        { es: "Voy en carro.", en: "I’m going by car." },
       ]
     },
     {
@@ -3390,7 +3736,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Estoy seguro.",
           "en": "I’m sure."
-        }
+        },
+        { es: "Estoy seguro de que sí.", en: "I’m sure of it." },
+        { es: "Estoy segura de que sí.", en: "I’m sure of it." },
       ],
       "note": "Ser seguro is safe. Estar seguro is sure."
     },
@@ -3402,7 +3750,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Mi familia llega pronto.",
           "en": "My family arrives soon."
-        }
+        },
+        { es: "Mi familia llega el domingo.", en: "My family arrives on Sunday." },
+        { es: "Voy a ver a mi familia.", en: "I’m going to see my family." },
       ]
     },
     {
@@ -3413,7 +3763,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "¿Me ayudas, por favor?",
           "en": "Can you help me, please?"
-        }
+        },
+        { es: "¿Me pasas la sal, por favor?", en: "Can you pass me the salt, please?" },
+        { es: "Un café, por favor.", en: "A coffee, please." },
       ]
     },
     {
@@ -3424,7 +3776,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "La comida está adentro.",
           "en": "The food is inside."
-        }
+        },
+        { es: "La comida está en la mesa.", en: "The food is on the table." },
+        { es: "¿Ya está la comida?", en: "Is the food ready yet?" },
       ]
     },
     {
@@ -3435,7 +3789,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Suerte. Adiós.",
           "en": "Good luck. Bye."
-        }
+        },
+        { es: "Adiós, nos vemos.", en: "Bye, see you." },
+        { es: "Adiós, que te vaya bien.", en: "Goodbye, take care." },
       ]
     }
   ],
@@ -3443,16 +3799,34 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
     {
       "conceptId": "desde-ya",
       "word": "Desde ya",
-      "meaning": "Thanks in advance. Also of course.",
-      "note": "Desde ya, gracias thanks someone before they help. Claro, desde ya is closer to of course.",
+      "meaning": "Thanks in advance.",
+      "note": "Desde ya, muchas gracias is a thanks-in-advance you will hear, especially in Argentina and Uruguay. In Mexico the usual form is gracias de antemano.",
       "examples": [
         {
           "es": "Desde ya, muchas gracias.",
           "en": "Thanks so much in advance."
         },
         {
-          "es": "Claro, desde ya.",
-          "en": "Sure, of course."
+          "es": "Desde ya, te agradezco.",
+          "en": "Thank you in advance."
+        }
+      ],
+      "related": [
+        {
+          "conceptId": "gracias-de-antemano",
+          "form": "gracias de antemano",
+          "meaning": "Thanks in advance. The usual Mexican form.",
+          "note": "Use gracias de antemano or de antemano, gracias when you thank someone before they help.",
+          "examples": [
+            {
+              "es": "Gracias de antemano por tu ayuda.",
+              "en": "Thanks in advance for your help."
+            },
+            {
+              "es": "De antemano, gracias por venir.",
+              "en": "Thanks in advance for coming."
+            }
+          ]
         }
       ]
     },
@@ -3492,7 +3866,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       "conceptId": "tal-vez",
       "word": "Tal vez",
       "meaning": "Maybe.",
-      "note": "Tal vez can take either mood. Subjunctive keeps the maybe open. Indicative means you lean toward yes.",
+      "note": "Tal vez can take either mood. Subjunctive keeps the maybe open. Indicative means you think it is more likely.",
       "examples": [
         {
           "es": "Tal vez empiecen tarde.",
@@ -3500,8 +3874,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         },
         {
           "es": "Tal vez tenga un lugar.",
-          "en": "Maybe he has a spot."
-        }
+          "en": "Maybe there’s a spot."
+        },
+        { es: "Tal vez empiezan tarde.", en: "Maybe they’ll start late. I think they probably will." },
       ],
       "related": [
         {
@@ -3524,7 +3899,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           "conceptId": "tal-vez-indicative",
           "form": "tal vez + indicative",
           "meaning": "Maybe, and you think it is likely.",
-          "note": "Use the ordinary present or future when you lean toward yes. Tal vez ya están aquí means you think they are probably here.",
+          "note": "Use the ordinary present or future when you think the maybe is more likely. Tal vez ya están aquí means you think they are probably here.",
           "examples": [
             {
               "es": "Tal vez empiezan tarde.",
@@ -3615,7 +3990,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           "en": "More and more people arrive late."
         },
         {
-          "es": "Cada vez más caro está el café.",
+          "es": "El café está cada vez más caro.",
           "en": "Coffee is getting more and more expensive."
         }
       ]
@@ -3627,7 +4002,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       "note": "Cada vez menos is the opposite of cada vez más.",
       "examples": [
         {
-          "es": "Cada vez menos tiempo tengo.",
+          "es": "Tengo cada vez menos tiempo.",
           "en": "I have less and less time."
         },
         {
@@ -3741,7 +4116,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Por alguna razón no contestó.",
           "en": "For some reason he didn’t answer."
-        }
+        },
+        { es: "Por alguna razón no llegó.", en: "For some reason it didn’t arrive." },
       ]
     }
   ],
@@ -3803,7 +4179,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Lo busqué por todas partes.",
           "en": "I looked for it everywhere."
-        }
+        },
+        { es: "Hay puestos por todas partes.", en: "There are stalls everywhere." },
       ]
     },
     {
@@ -3847,7 +4224,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Lo más difícil para mí es esperar.",
           "en": "The hardest thing for me is waiting."
-        }
+        },
+        { es: "Lo más difícil ya pasó.", en: "The hardest part is already over." },
       ]
     },
     {
@@ -3858,7 +4236,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "O sea, ya lo hablamos.",
           "en": "I mean, we already talked about it."
-        }
+        },
+        { es: "O sea, salió mucho mejor.", en: "I mean, it turned out much better." },
+        { es: "O sea, no pudiste venir.", en: "I mean, you couldn’t come." },
       ]
     },
     {
@@ -3870,7 +4250,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Hablamos desde la mañana hasta la noche.",
           "en": "We talked from morning to night."
-        }
+        },
+        { es: "Trabajo desde las nueve hasta las seis.", en: "I work from nine to six." },
       ]
     },
     {
@@ -3898,7 +4279,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Está claro que no están.",
           "en": "It’s clear that they aren’t here."
-        }
+        },
+        { es: "Está claro que hay que esperar.", en: "It’s clear that we have to wait." },
       ]
     }
   ],
@@ -4008,7 +4390,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Al hacerlo, avísame.",
           "en": "When you do it, let me know."
-        }
+        },
+        { es: "Al salir, cierra la puerta.", en: "When you leave, close the door." },
       ]
     },
     {
@@ -4019,7 +4402,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Sin querer, tiré el vaso.",
           "en": "Without meaning to, I knocked over the glass."
-        }
+        },
+        { es: "Perdón, fue sin querer.", en: "Sorry, it was an accident." },
+        { es: "Fue sin querer, lo juro.", en: "It was an accident, I swear." },
       ]
     },
     {
@@ -4031,7 +4416,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "¿Y tú qué haces aquí?",
           "en": "And what are you doing here?"
-        }
+        },
+        { es: "¿Qué haces aquí tan tarde?", en: "What are you doing here so late?" },
       ]
     }
   ],
@@ -4055,13 +4441,14 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
     {
       "conceptId": "quise-intentar",
       "word": "Quise",
-      "meaning": "I meant to. I tried to.",
-      "note": "Quise can mean I meant to, or I tried, not only I wanted.",
+      "meaning": "I meant to / I wanted to, sometimes implying a try.",
+      "note": "Quise is still a bounded past desire or intention. In some contexts it can sound like I meant to or I tried. Intenté is clearer when the point is the attempt.",
       "examples": [
         {
           "es": "Cuando quise decir que sí, dije otra cosa.",
           "en": "When I meant to say yes, I said something else."
-        }
+        },
+        { es: "Quise llamarte, pero no pude.", en: "I meant to call you, but I couldn’t." },
       ]
     },
     {
@@ -4153,7 +4540,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Se hizo muy amiga de Ana.",
           "en": "She became a close friend of Ana."
-        }
+        },
+        { es: "Me hice amigo de mi vecino.", en: "I became friends with my neighbor." },
       ]
     },
     {
@@ -4165,7 +4553,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Cuando pueda ir, lo haré.",
           "en": "When I’m able to go, I’ll do it."
-        }
+        },
+        { es: "Si se puede, lo hacemos.", en: "If it’s possible, we’ll do it." },
+        { es: "Solo se puede ir de noche.", en: "You can only go at night." },
       ]
     }
   ],
@@ -4195,7 +4585,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "¿Siquiera preguntaste?",
           "en": "Did you even ask?"
-        }
+        },
+        { es: "Ni siquiera me avisó.", en: "He didn’t even let me know." },
       ]
     },
     {
@@ -4271,7 +4662,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Basta. Ya te dije.",
           "en": "Stop. I already told you."
-        }
+        },
+        { es: "Basta, ya entendí.", en: "That’s enough, I already got it." },
       ]
     },
     {
@@ -4283,7 +4675,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Dale, nos vemos.",
           "en": "Sure, see you."
-        }
+        },
+        { es: "Dale, te espero.", en: "Sure, I’ll wait for you." },
       ]
     },
     {
@@ -4310,7 +4703,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Tampoco es de día.",
           "en": "It isn’t daytime either."
-        }
+        },
+        { es: "Tampoco quiero ese.", en: "I don’t want that one either." },
+        { es: "Yo tampoco.", en: "Me neither." },
       ]
     },
     {
@@ -4322,7 +4717,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Casi es de día.",
           "en": "It’s almost daytime."
-        }
+        },
+        { es: "Casi llego tarde.", en: "I almost arrived late." },
       ]
     }
   ],
@@ -4336,7 +4732,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "En primer lugar, no tengo tiempo.",
           "en": "In the first place, I don’t have time."
-        }
+        },
+        { es: "En primer lugar, gracias por venir.", en: "In the first place, thanks for coming." },
       ]
     },
     {
@@ -4428,7 +4825,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Hay como mil personas.",
           "en": "There are about a thousand people."
-        }
+        },
+        { es: "Costó como mil pesos.", en: "It cost about a thousand pesos." },
       ]
     },
     {
@@ -4472,7 +4870,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Se llevó todo, hasta la casa.",
           "en": "They took everything, even the house."
-        }
+        },
+        { es: "Invitó a todos, hasta a mí.", en: "He invited everyone, even me." },
       ]
     },
     {
@@ -4484,7 +4883,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Es de los años sesenta.",
           "en": "It’s from the sixties."
-        }
+        },
+        { es: "Nací en los años noventa.", en: "I was born in the nineties." },
       ]
     }
   ],
@@ -4593,7 +4993,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "En cuanto llegue, se lo digo.",
           "en": "As soon as I arrive, I’ll tell him."
-        }
+        },
+        { es: "Me lo dijo Ana.", en: "Ana told me." },
+        { es: "Se lo voy a contar mañana.", en: "I’m going to tell him/her tomorrow." },
       ]
     },
     {
@@ -4626,7 +5028,10 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Se puso feliz.",
           "en": "She got happy."
-        }
+        },
+        { es: "Me puse nervioso.", en: "I got nervous." },
+        { es: "Se puso contenta.", en: "She got happy." },
+        { es: "Me pongo nervioso antes de hablar.", en: "I get nervous before speaking." },
       ]
     },
     {
@@ -4718,7 +5123,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "¡Ven!",
           "en": "Come on!"
-        }
+        },
+        { es: "Ven acá un momento.", en: "Come here a moment." },
       ]
     },
     {
@@ -4733,7 +5139,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "¿Cómo supo eso?",
           "en": "How did he find that out?"
-        }
+        },
+        { es: "Supe la noticia ayer.", en: "I found out the news yesterday." },
+        { es: "Cuando supe, ya era tarde.", en: "When I found out, it was already late." },
       ]
     },
     {
@@ -4745,7 +5153,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Hubo un problema.",
           "en": "There was a problem."
-        }
+        },
+        { es: "Ayer hubo un temblor.", en: "Yesterday there was an earthquake." },
       ]
     }
   ],
@@ -4762,7 +5171,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Me doy cuenta de que no es verdad.",
           "en": "I’m realizing it isn’t true."
-        }
+        },
+        { es: "Me di cuenta de que estaba perdiendo el tiempo.", en: "I realized I was wasting my time." },
+        { es: "¿Te diste cuenta de que ya es tarde?", en: "Did you realize it’s already late?" },
       ]
     },
     {
@@ -4794,7 +5205,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Yo les hago caso a mis papás.",
           "en": "I listen to my parents."
-        }
+        },
+        { es: "No le hagas caso.", en: "Don’t pay attention to him." },
+        { es: "Les hago caso a mis papás.", en: "I listen to my parents." },
       ]
     },
     {
@@ -4838,7 +5251,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "No tiene la culpa.",
           "en": "It isn’t his fault."
-        }
+        },
+        { es: "Yo tengo la culpa.", en: "It’s my fault." },
       ]
     },
     {
@@ -4854,7 +5268,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "De hecho, el guardia le dijo que habría tenido que irse.",
           "en": "In fact, the guard told him he would have had to leave."
-        }
+        },
+        { es: "De hecho, ya lo sabía.", en: "In fact, I already knew." },
       ]
     },
     {
@@ -4866,6 +5281,10 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "¿De veras?",
           "en": "Really?"
+        },
+        {
+          "es": "¿De veras? No lo sabía.",
+          "en": "Really? I didn’t know."
         }
       ]
     },
@@ -4878,7 +5297,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Quiero ir a Oaxaca de vuelta.",
           "en": "I want to go back to Oaxaca."
-        }
+        },
+        { es: "Ya estoy de vuelta.", en: "I’m back now." },
       ]
     },
     {
@@ -4889,7 +5309,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Hay que tener cuidado.",
           "en": "You have to be careful."
-        }
+        },
+        { es: "Cuidado.", en: "Careful." },
+        { es: "Cuidado con el escalón.", en: "Watch the step." },
       ]
     }
   ],
@@ -4897,16 +5319,16 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
     {
       "conceptId": "de-todas-formas",
       "word": "De todas formas",
-      "meaning": "One way or another. Regardless.",
-      "note": "De todas formas means regardless, or one way or another.",
+      "meaning": "Anyway. Regardless.",
+      "note": "De todas formas means anyway or regardless. The everyday English is usually anyway, not one way or another.",
       "examples": [
         {
           "es": "De todas formas, vine a buscarlo.",
-          "en": "One way or another, I came to look for him."
+          "en": "Anyway, I came to look for him."
         },
         {
           "es": "De todas formas, la tengo.",
-          "en": "One way or another, I have it."
+          "en": "Anyway, I have it."
         }
       ]
     },
@@ -4922,7 +5344,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Al final no era nada.",
           "en": "In the end it was nothing."
-        }
+        },
+        { es: "Al final tocaron otra rola.", en: "In the end they played another song." },
+        { es: "Al final sí llegamos a tiempo.", en: "In the end we did arrive on time." },
       ]
     },
     {
@@ -4950,7 +5374,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "¿Me das una mano?",
           "en": "Can you give me a hand?"
-        }
+        },
+        { es: "¿Te doy una mano con las bolsas?", en: "Can I give you a hand with the bags?" },
       ]
     },
     {
@@ -4981,7 +5406,7 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         },
         {
           "es": "Un par de casas de la escuela.",
-          "en": "A couple of houses from the school."
+          "en": "A couple of houses away from the school."
         }
       ]
     },
@@ -5010,7 +5435,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Entra por la puerta de atrás.",
           "en": "Come in through the back door."
-        }
+        },
+        { es: "La puerta de atrás está abierta.", en: "The back door is open." },
       ]
     },
     {
@@ -5022,7 +5448,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "No estaba en ningún lado.",
           "en": "It wasn’t anywhere."
-        }
+        },
+        { es: "No lo encuentro en ningún lado.", en: "I can’t find it anywhere." },
       ]
     },
     {
@@ -5034,7 +5461,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "En ese entonces el pueblo era chico.",
           "en": "Back then the town was small."
-        }
+        },
+        { es: "En ese entonces vivía en Puebla.", en: "Back then I lived in Puebla." },
       ]
     },
     {
@@ -5046,7 +5474,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Bajo ese punto de vista, es mala idea.",
           "en": "From that point of view, it’s a bad idea."
-        }
+        },
+        { es: "Desde mi punto de vista, sí conviene.", en: "From my point of view, it is worth it." },
       ]
     },
     {
@@ -5058,7 +5487,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Estoy a la espera de una respuesta.",
           "en": "I’m waiting for an answer."
-        }
+        },
+        { es: "Sigo a la espera del paquete.", en: "I’m still waiting for the package." },
       ]
     }
   ],
@@ -5066,12 +5496,25 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
     {
       "conceptId": "desde-ya",
       "word": "Desde ya",
-      "meaning": "Thanks in advance. Also of course.",
-      "note": "Desde ya, gracias thanks someone before they help. Claro, desde ya is closer to of course.",
+      "meaning": "Thanks in advance.",
+      "note": "Desde ya, muchas gracias is a thanks-in-advance you will hear, especially in Argentina and Uruguay. In Mexico the usual form is gracias de antemano.",
       "examples": [
         {
           "es": "Desde ya, gracias.",
           "en": "Thanks in advance."
+        },
+        { es: "Desde ya, muchas gracias.", en: "Thanks so much in advance." },
+        { es: "Gracias de antemano por tu ayuda.", en: "Thanks in advance for your help." },
+      ],
+      "related": [
+        {
+          "conceptId": "gracias-de-antemano",
+          "form": "gracias de antemano",
+          "meaning": "Thanks in advance. The usual Mexican form.",
+          "examples": [
+            { es: "Gracias de antemano por tu ayuda.", en: "Thanks in advance for your help." },
+            { es: "De antemano, gracias por venir.", en: "Thanks in advance for coming." },
+          ]
         }
       ]
     },
@@ -5084,7 +5527,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Tienes razón.",
           "en": "You’re right."
-        }
+        },
+        { es: "Tienes razón, este libro es buenísimo.", en: "You’re right, this book is great." },
       ]
     },
     {
@@ -5096,7 +5540,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Me da igual el lugar.",
           "en": "I don’t care about the place."
-        }
+        },
+        { es: "No sé, me da igual.", en: "I don’t know, it’s all the same to me." },
+        { es: "Me da igual qué libro leamos.", en: "I don’t care which book we read." },
       ]
     },
     {
@@ -5108,7 +5554,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Puede que llegue tarde.",
           "en": "I might arrive late."
-        }
+        },
+        { es: "Puede que no sea seguro.", en: "It might not be safe." },
+        { es: "Puede que estén ahí.", en: "They might be there." },
       ]
     },
     {
@@ -5120,7 +5568,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Ni siquiera sé la dirección.",
           "en": "I don’t even know the address."
-        }
+        },
+        { es: "Ni siquiera sé dónde está.", en: "I don’t even know where it is." },
+        { es: "Ni siquiera sabes dónde está.", en: "You don’t even know where she is." },
       ]
     },
     {
@@ -5132,7 +5582,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "De hecho, me hace falta una mano.",
           "en": "In fact, I need a hand."
-        }
+        },
+        { es: "De hecho, me tengo que ir.", en: "In fact, I have to leave." },
+        { es: "De hecho, ya lo sabía.", en: "In fact, I already knew." },
       ]
     },
     {
@@ -5144,19 +5596,23 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "De hecho, me hace falta una mano.",
           "en": "In fact, I need a hand."
-        }
+        },
+        { es: "Me hace falta tiempo.", en: "I need time." },
+        { es: "Nos hacen falta un par de años.", en: "We need a couple more years." },
       ]
     },
     {
       "conceptId": "de-todas-formas",
       "word": "De todas formas",
-      "meaning": "One way or another. Regardless.",
-      "note": "De todas formas means regardless, or one way or another.",
+      "meaning": "Anyway. Regardless.",
+      "note": "De todas formas means anyway or regardless. The everyday English is usually anyway, not one way or another.",
       "examples": [
         {
           "es": "De todas formas, te aviso.",
-          "en": "One way or another, I’ll let you know."
-        }
+          "en": "Anyway, I’ll let you know."
+        },
+        { es: "De todas formas, vine a buscarlo.", en: "Anyway, I came to look for him." },
+        { es: "De todas formas, la tengo.", en: "Anyway, I have it." },
       ]
     },
     {
@@ -5168,7 +5624,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Te aviso ya mismo.",
           "en": "I’ll let you know right now."
-        }
+        },
+        { es: "Llámame ya mismo.", en: "Call me right now." },
+        { es: "Hazlo ya mismo.", en: "Do it right now." },
       ]
     },
     {
@@ -5180,7 +5638,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "No salgo a menos que me avisen.",
           "en": "I’m not leaving unless they let me know."
-        }
+        },
+        { es: "A menos que llueva, nos vemos en el parque.", en: "Unless it rains, we’ll meet in the park." },
       ]
     },
     {
@@ -5192,7 +5651,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Todo el mundo estaba de acuerdo.",
           "en": "Everyone agreed."
-        }
+        },
+        { es: "Todo el mundo estaba seguro.", en: "Everyone was sure." },
+        { es: "Todo el mundo en la casa va a ese lugar.", en: "Everyone in the house goes to that place." },
       ]
     },
     {
@@ -5204,7 +5665,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Todo el mundo estaba de acuerdo.",
           "en": "Everyone agreed."
-        }
+        },
+        { es: "No estamos de acuerdo.", en: "We don’t agree." },
+        { es: "De acuerdo. Nos vemos.", en: "Agreed. See you." },
       ]
     },
     {
@@ -5215,7 +5678,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Me di cuenta de que no tenía sentido.",
           "en": "I realized it didn’t make sense."
-        }
+        },
+        { es: "Me di cuenta de que estaba perdiendo el tiempo.", en: "I realized I was wasting my time." },
+        { es: "¿Te diste cuenta de que ya es tarde?", en: "Did you realize it’s already late?" },
       ]
     },
     {
@@ -5227,7 +5692,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Me di cuenta de que no tenía sentido.",
           "en": "I realized it didn’t make sense."
-        }
+        },
+        { es: "Eso no tiene sentido.", en: "That doesn’t make sense." },
+        { es: "Pueden no tener sentido.", en: "They might not make sense." },
       ]
     },
     {
@@ -5238,7 +5705,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Al final dimos una vuelta.",
           "en": "In the end we took a walk."
-        }
+        },
+        { es: "Al final tocaron otra rola.", en: "In the end they played another song." },
+        { es: "Al final sí llegamos a tiempo.", en: "In the end we did arrive on time." },
       ]
     },
     {
@@ -5250,7 +5719,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Al final dimos una vuelta.",
           "en": "In the end we took a walk."
-        }
+        },
+        { es: "Vamos a dar una vuelta.", en: "Let’s take a walk." },
+        { es: "Demos una vuelta por la ciudad.", en: "Let’s take a walk around the city." },
       ]
     },
     {
@@ -5262,7 +5733,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Al menos llegamos.",
           "en": "At least we arrived."
-        }
+        },
+        { es: "Al menos llegamos a tiempo.", en: "At least we arrived on time." },
+        { es: "Al menos sé dónde está.", en: "At least I know where it is." },
       ]
     },
     {
@@ -5274,7 +5747,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Por supuesto que sí.",
           "en": "Of course."
-        }
+        },
+        { es: "¡Por supuesto!", en: "Of course!" },
+        { es: "Por supuesto que puedes venir.", en: "Of course you can come." },
       ]
     },
     {
@@ -5286,6 +5761,10 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "¿De veras?",
           "en": "Really?"
+        },
+        {
+          "es": "¿De veras? No lo sabía.",
+          "en": "Really? I didn’t know."
         }
       ]
     },
@@ -5298,7 +5777,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Es momento de irnos.",
           "en": "It’s time to go."
-        }
+        },
+        { es: "Es momento de tener algo más.", en: "It’s time to have something else." },
       ]
     },
     {
@@ -5310,7 +5790,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "No le hagas caso.",
           "en": "Don’t pay attention to him."
-        }
+        },
+        { es: "Les hago caso a mis papás.", en: "I listen to my parents." },
       ]
     },
     {
@@ -5322,7 +5803,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "En fin, nos vemos.",
           "en": "Anyway, see you."
-        }
+        },
+        { es: "Bueno, en fin, esa es la historia.", en: "Well, anyway, that’s the story." },
+        { es: "En fin, esa es mi pregunta.", en: "Anyway, that’s my question." },
       ]
     }
   ],
@@ -5336,7 +5819,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         { "es": "Me veo.", "en": "I see myself. The verb acts back on me." },
         { "es": "Lo hice yo mismo.", "en": "I did it myself. Emphasis on who did it." },
         { "es": "Lo guardé para mí.", "en": "I kept it for myself. After a preposition." },
-        { "es": "Ven conmigo.", "en": "Come with me. The special form after con." }
+        { "es": "Ven conmigo.", "en": "Come with me. The special form after con." },
+        { es: "Me veo. Lo hice yo mismo. Es para mí. Ven conmigo.", en: "I see myself. I did it myself. It’s for me. Come with me." },
+        { es: "Te ves. Lo hiciste tú misma. Es para ti. Ven conmigo.", en: "You see yourself. You did it yourself. It’s for you. Come with me." },
       ]
     },
     {
@@ -5348,20 +5833,27 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         { "es": "Me veo en el espejo.", "en": "I see myself in the mirror." },
         { "es": "Lo hice yo mismo / yo misma.", "en": "I did it myself." },
         { "es": "Lo guardé para mí.", "en": "I kept it for myself." },
-        { "es": "Ven conmigo.", "en": "Come with me." }
+        { "es": "Ven conmigo.", "en": "Come with me." },
+        { es: "Lo hice yo mismo.", en: "I did it myself." },
       ],
       "related": [
         {
           "conceptId": "a-si-mismo",
           "form": "a mí mismo / a mí misma",
           "meaning": "To myself.",
-          "examples": [{ "es": "Me hablo a mí mismo.", "en": "I talk to myself." }]
+          "examples": [{ "es": "Me hablo a mí mismo.", "en": "I talk to myself." },
+      { es: "Se miente a sí mismo.", en: "He lies to himself." },
+      { es: "Se habla a sí misma en el espejo.", en: "She talks to herself in the mirror." },
+    ]
         },
         {
           "conceptId": "por-si-mismo",
           "form": "por mí mismo / por mí misma",
           "meaning": "By myself, without help.",
-          "examples": [{ "es": "Lo hice por mí misma.", "en": "I did it by myself." }]
+          "examples": [{ "es": "Lo hice por mí misma.", "en": "I did it by myself." },
+      { es: "Lo hizo por sí mismo.", en: "He did it by himself." },
+      { es: "Ella lo resolvió por sí misma.", en: "She solved it by herself." },
+    ]
         }
       ]
     },
@@ -5374,20 +5866,27 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         { "es": "Te ves en la foto.", "en": "You see yourself in the photo." },
         { "es": "Lo hiciste tú mismo / tú misma.", "en": "You did it yourself." },
         { "es": "Esto es para ti.", "en": "This is for you." },
-        { "es": "Quiero ir contigo.", "en": "I want to go with you." }
+        { "es": "Quiero ir contigo.", "en": "I want to go with you." },
+        { es: "Lo hiciste tú misma.", en: "You did it yourself." },
       ],
       "related": [
         {
           "conceptId": "a-si-mismo",
           "form": "a ti mismo / a ti misma",
           "meaning": "To yourself.",
-          "examples": [{ "es": "Te estás mintiendo a ti mismo.", "en": "You’re lying to yourself." }]
+          "examples": [{ "es": "Te estás mintiendo a ti mismo.", "en": "You’re lying to yourself." },
+      { es: "Se miente a sí mismo.", en: "He lies to himself." },
+      { es: "Se habla a sí misma en el espejo.", en: "She talks to herself in the mirror." },
+    ]
         },
         {
           "conceptId": "por-si-mismo",
           "form": "por ti mismo / por ti misma",
           "meaning": "By yourself, without help.",
-          "examples": [{ "es": "Lo hiciste por ti misma.", "en": "You did it by yourself." }]
+          "examples": [{ "es": "Lo hiciste por ti misma.", "en": "You did it by yourself." },
+      { es: "Lo hizo por sí mismo.", en: "He did it by himself." },
+      { es: "Ella lo resolvió por sí misma.", en: "She solved it by herself." },
+    ]
         }
       ]
     },
@@ -5407,13 +5906,19 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           "conceptId": "seguro-de-si-mismo",
           "form": "seguro de sí mismo / segura de sí misma",
           "meaning": "Sure of himself or herself. Confident.",
-          "examples": [{ "es": "Él está seguro de sí mismo.", "en": "He’s sure of himself." }]
+          "examples": [{ "es": "Él está seguro de sí mismo.", "en": "He’s sure of himself." },
+      { es: "Está muy seguro de sí mismo.", en: "He’s very sure of himself." },
+      { es: "Es muy segura de sí misma.", en: "She’s very sure of herself." },
+    ]
         },
         {
           "conceptId": "por-si-mismo",
           "form": "por sí mismo / por sí misma",
           "meaning": "By himself or herself, without help.",
-          "examples": [{ "es": "Ella lo armó por sí misma.", "en": "She assembled it by herself." }]
+          "examples": [{ "es": "Ella lo armó por sí misma.", "en": "She assembled it by herself." },
+      { es: "Lo hizo por sí mismo.", en: "He did it by himself." },
+      { es: "Ella lo resolvió por sí misma.", en: "She solved it by herself." },
+    ]
         }
       ]
     },
@@ -5426,14 +5931,18 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         { "es": "Nos vemos en el espejo.", "en": "We see ourselves in the mirror." },
         { "es": "Lo hicimos nosotros mismos / nosotras mismas.", "en": "We did it ourselves." },
         { "es": "Lo guardamos para nosotros mismos.", "en": "We kept it for ourselves." },
-        { "es": "Viene con nosotros.", "en": "She is coming with us." }
+        { "es": "Viene con nosotros.", "en": "She is coming with us." },
+        { es: "Lo hicimos nosotros mismos.", en: "We did it ourselves." },
       ],
       "related": [
         {
           "conceptId": "por-si-mismo",
           "form": "por nosotros mismos / por nosotras mismas",
           "meaning": "By ourselves, without help.",
-          "examples": [{ "es": "Lo hicimos por nosotros mismos.", "en": "We did it by ourselves." }]
+          "examples": [{ "es": "Lo hicimos por nosotros mismos.", "en": "We did it by ourselves." },
+      { es: "Lo hizo por sí mismo.", en: "He did it by himself." },
+      { es: "Ella lo resolvió por sí misma.", en: "She solved it by herself." },
+    ]
         }
       ]
     },
@@ -5454,7 +5963,10 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
           "form": "con ellos mismos / con ellas mismas",
           "meaning": "With themselves.",
           "note": "In everyday Mexican Spanish, con él mismo, con ella misma, or con ellos mismos often sounds more natural than consigo.",
-          "examples": [{ "es": "Hablan con ellos mismos.", "en": "They talk to themselves." }]
+          "examples": [{ "es": "Hablan con ellos mismos.", "en": "They talk to themselves." },
+      { es: "Habla consigo mismo.", en: "He talks to himself." },
+      { es: "Siempre lleva las llaves consigo.", en: "She always carries the keys with her." },
+    ]
         }
       ]
     },
@@ -5499,7 +6011,11 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Si él hubiera sido más claro, no habría pasado.",
           "en": "If he had been clearer, it wouldn’t have happened."
-        }
+        },
+        { es: "Si hubiera sabido que venías, me habría quedado.", en: "If I had known you were coming, I would have stayed." },
+        { es: "Si hubiera sabido el precio, no lo habría comprado.", en: "If I had known the price, I wouldn’t have bought it." },
+        { es: "Si lo hubiera planeado, no habría salido tan bien.", en: "If I had planned it, it wouldn’t have turned out so well." },
+        { es: "Si hubiera sabido, habría salido antes.", en: "If I had known, I would have left earlier." },
       ],
       "note": "Habría plus a participle is would have. The pronoun goes before habría: no lo habría comprado."
     },
@@ -5543,7 +6059,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Una vez que Marta haya salido, empezamos.",
           "en": "Once Marta has left, we’ll start."
-        }
+        },
+        { es: "Una vez que el hombre haya salido, empezamos.", en: "Once the man has left, we’ll start." },
+        { es: "Una vez que hayas comido, salimos.", en: "Once you have eaten, we’ll go out." },
       ],
       "note": "Una vez que haya plus a participle means once that thing has happened."
     },
@@ -5555,7 +6073,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "De hecho, habría tenido que irme esa noche.",
           "en": "In fact, I would have had to leave that night."
-        }
+        },
+        { es: "De hecho, me tengo que ir.", en: "In fact, I have to leave." },
+        { es: "De hecho, ya lo sabía.", en: "In fact, I already knew." },
       ],
       "note": "De hecho can introduce a longer reported fact, including habría tenido que."
     }
@@ -5589,7 +6109,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "De hecho, el guardia le dijo que habría tenido que irse.",
           "en": "In fact, the guard told him he would have had to leave."
-        }
+        },
+        { es: "De hecho, me tengo que ir.", en: "In fact, I have to leave." },
       ],
       "note": "De hecho can open a short fact or a longer reported sentence."
     },
@@ -5621,7 +6142,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "En verdad, todavía no termino.",
           "en": "Actually, I’m still not finished."
-        }
+        },
+        { es: "De verdad, gracias.", en: "Really, thank you." },
       ],
       "note": "En verdad and de verdad both mean actually, or truly.",
       "related": [
@@ -5633,7 +6155,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "De verdad, gracias.",
               "en": "Really, thank you."
-            }
+            },
+            { es: "En verdad, no estoy seguro.", en: "Actually, I’m not sure." },
           ]
         }
       ]
@@ -5646,7 +6169,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Realmente no sé dónde está.",
           "en": "I really don’t know where it is."
-        }
+        },
+        { es: "Realmente me gustó.", en: "I really liked it." },
       ],
       "note": "Realmente sits with the verb: realmente no sé."
     },
@@ -5680,7 +6204,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Ni bien eso pase, se lo digo.",
           "en": "As soon as that happens, I’ll tell him."
-        }
+        },
+        { es: "Ni bien termine, te llamo.", en: "As soon as I finish, I’ll call you." },
       ],
       "note": "Ni bien is a casual as soon as. The next verb is often subjunctive when the moment is still ahead."
     },
@@ -5696,7 +6221,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Sea lo que sea, voy a estar ahí.",
           "en": "No matter what, I’m going to be there."
-        }
+        },
+        { es: "Sea lo que sea, avísame.", en: "Whatever it is, let me know." },
       ],
       "note": "Sea lo que sea means no matter what happens.",
       "related": [
@@ -5708,7 +6234,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
             {
               "es": "Toma el que sea.",
               "en": "Take whichever one."
-            }
+            },
+            { es: "Dame la que sea.", en: "Give me whichever one." },
           ],
           "note": "Lo que sea means whatever."
         }
@@ -5726,7 +6253,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Sí o sí vamos mañana.",
           "en": "We’re going tomorrow, no matter what."
-        }
+        },
+        { es: "Sí o sí hay que pagar hoy.", en: "We have to pay today, one way or another." },
       ],
       "note": "Sí o sí means it will happen either way."
     },
@@ -5738,7 +6266,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Lo hizo de una vez por todas.",
           "en": "He did it once and for all."
-        }
+        },
+        { es: "Dímelo de una vez por todas.", en: "Tell me once and for all." },
       ]
     },
     {
@@ -5768,7 +6297,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Hay que ir de noche.",
           "en": "You have to go at night."
-        }
+        },
+        { es: "Hay que llevar el pasaporte.", en: "You have to bring your passport." },
+        { es: "Hay que pagar en el banco.", en: "You have to pay at the bank." },
       ],
       "note": "Hay que is an impersonal you-have-to. It does not name who."
     }
@@ -5786,7 +6317,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Es que se había ido.",
           "en": "The thing is, she had left."
-        }
+        },
+        { es: "Es que no tuve tiempo.", en: "The thing is, I didn’t have time." },
       ],
       "note": "Es que opens the reason."
     },
@@ -5802,7 +6334,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Es más, ya hablamos.",
           "en": "What’s more, we already talked."
-        }
+        },
+        { es: "Es más, ya lo terminé.", en: "What’s more, I already finished it." },
       ],
       "note": "Es más adds a stronger point after the first one."
     },
@@ -5814,7 +6347,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Para entonces ya se habrá ido.",
           "en": "By then she will already have left."
-        }
+        },
+        { es: "Para entonces ya habremos llegado.", en: "By then we will already have arrived." },
       ],
       "note": "Para entonces looks forward to a later moment."
     },
@@ -5826,7 +6360,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Era tiempo de estar en casa.",
           "en": "It was time to be home."
-        }
+        },
+        { es: "Ya era tiempo de irnos.", en: "It was already time for us to leave." },
       ]
     },
     {
@@ -5836,8 +6371,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       "examples": [
         {
           "es": "Estuve mejor que nunca.",
-          "en": "I’ve been better than ever."
-        }
+          "en": "I was better than ever."
+        },
+        { es: "Hoy me siento mejor que nunca.", en: "Today I feel better than ever." },
       ]
     },
     {
@@ -5848,7 +6384,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "No seas así.",
           "en": "Don’t be like that."
-        }
+        },
+        { es: "No sea así, por favor.", en: "Don’t be like that, please." },
       ],
       "note": "No seas así is tú. No sea así is usted."
     },
@@ -5860,7 +6397,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Por suerte no tengo que preocuparme.",
           "en": "Fortunately I don’t have to worry."
-        }
+        },
+        { es: "Por suerte ya llegamos.", en: "Fortunately we already arrived." },
       ]
     },
     {
@@ -5871,7 +6409,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Sobre todo con el dinero.",
           "en": "Especially with money."
-        }
+        },
+        { es: "Me gusta, sobre todo el pan.", en: "I like it, especially the bread." },
       ]
     },
     {
@@ -5882,7 +6421,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Qué bueno que seas tú.",
           "en": "How nice that it’s you."
-        }
+        },
+        { es: "Qué bueno que hayas venido.", en: "How nice that you came." },
       ],
       "note": "Qué bueno que takes the subjunctive: seas, not eres."
     },
@@ -5894,7 +6434,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "No te preocupes, lo vas a encontrar.",
           "en": "Don’t worry, you’re going to find it."
-        }
+        },
+        { es: "No se preocupe.", en: "Don’t worry." },
+        { es: "No te preocupes.", en: "Don’t worry." },
       ],
       "note": "No te preocupes is tú. No se preocupe is usted."
     }
@@ -5908,7 +6450,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Si lo hubieras hecho con cariño, lo habría hecho.",
           "en": "If you had done it nicely, I would have done it."
-        }
+        },
+        { es: "Lo preparé con cariño.", en: "I prepared it with care." },
       ],
       "note": "Hacer algo con cariño means to do it nicely."
     },
@@ -5920,7 +6463,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "¡Qué suerte! Muchas gracias.",
           "en": "What luck! Thanks so much."
-        }
+        },
+        { es: "Qué suerte que te encontré.", en: "What luck that I found you." },
       ]
     },
     {
@@ -5931,7 +6475,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Gracias a Dios lo encontró.",
           "en": "Thank God he found it."
-        }
+        },
+        { es: "Gracias a Dios no pasó nada.", en: "Thank God nothing happened." },
       ]
     },
     {
@@ -5942,7 +6487,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Habla como si fuera el jefe.",
           "en": "He talks as if he were the boss."
-        }
+        },
+        { es: "Como si no importara.", en: "As if it didn't matter." },
       ],
       "note": "Como si takes the imperfect subjunctive: fuera, not es."
     },
@@ -5954,7 +6500,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "No había ni comida ni dinero.",
           "en": "There was neither food nor money."
-        }
+        },
+        { es: "No quiero ni café ni té.", en: "I want neither coffee nor tea." },
       ]
     },
     {
@@ -5965,7 +6512,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Dio un paso atrás.",
           "en": "He took a step back."
-        }
+        },
+        { es: "Da un paso adelante.", en: "Take a step forward." },
       ],
       "note": "Spanish gives a step: dar un paso."
     },
@@ -5977,18 +6525,20 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Ponte aquí a mi lado.",
           "en": "Get over here next to me."
-        }
+        },
+        { es: "Siéntate a mi lado.", en: "Sit next to me." },
       ]
     },
     {
       "conceptId": "tiene-de-todo",
       "word": "Tiene de todo",
-      "meaning": "It has some of everything.",
+      "meaning": "It has everything.",
       "examples": [
         {
           "es": "La casa es pequeña, pero tiene de todo.",
-          "en": "The house is small, but it has some of everything."
-        }
+          "en": "The house is small, but it has everything."
+        },
+        { es: "Ese mercado tiene de todo.", en: "That market has everything." },
       ]
     },
     {
@@ -5999,7 +6549,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Me tuve que ir de la ciudad.",
           "en": "I had to leave the city."
-        }
+        },
+        { es: "Me tuve que ir temprano.", en: "I had to leave early." },
       ],
       "note": "Me tuve que ir often means something forced the leaving."
     },
@@ -6010,8 +6561,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
       "examples": [
         {
           "es": "En ese caso no lo haría.",
-          "en": "In that case she wouldn’t do it."
-        }
+          "en": "In that case I wouldn’t do it."
+        },
+        { es: "En ese caso, mejor esperamos.", en: "In that case, we’d better wait." },
       ]
     },
     {
@@ -6022,7 +6574,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Hagamos un trato.",
           "en": "Let’s make a deal."
-        }
+        },
+        { es: "Hicimos un trato.", en: "We made a deal." },
       ]
     },
     {
@@ -6033,7 +6586,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Hay que encontrar el arma.",
           "en": "We have to find the weapon."
-        }
+        },
+        { es: "El arma nueva está en la caja.", en: "The new weapon is in the box." },
       ],
       "note": "Arma is feminine, but it takes el: el arma nueva."
     }
@@ -6047,7 +6601,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Si hubiera sabido, te habría avisado.",
           "en": "If I had known, I would have told you."
-        }
+        },
+        { es: "Si hubiera tenido tiempo, habría ido.", en: "If I had had time, I would have gone." },
       ]
     },
     {
@@ -6058,7 +6613,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Habría tenido que irme.",
           "en": "I would have had to leave."
-        }
+        },
+        { es: "Habría tenido que llamar antes.", en: "I would have had to call earlier." },
+        { es: "Me dijo que habría tenido que esperar.", en: "He told me I would have had to wait." },
       ]
     },
     {
@@ -6069,6 +6626,10 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "¿De veras?",
           "en": "Really?"
+        },
+        {
+          "es": "¿De veras? No lo sabía.",
+          "en": "Really? I didn’t know."
         }
       ]
     },
@@ -6080,7 +6641,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "¿En serio quieres ir?",
           "en": "Do you seriously want to go?"
-        }
+        },
+        { es: "En serio, no es broma.", en: "Seriously, it’s not a joke." },
       ]
     },
     {
@@ -6091,7 +6653,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Ni bien llegue, te aviso.",
           "en": "As soon as I arrive, I’ll let you know."
-        }
+        },
+        { es: "Ni bien termine, te llamo.", en: "As soon as I finish, I’ll call you." },
       ]
     },
     {
@@ -6102,7 +6665,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Sea lo que sea, te ayudo.",
           "en": "No matter what, I’ll help you."
-        }
+        },
+        { es: "Sea lo que sea, avísame.", en: "Whatever it is, let me know." },
       ]
     },
     {
@@ -6113,7 +6677,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Es que no la tengo.",
           "en": "The thing is, I don’t have it."
-        }
+        },
+        { es: "Es que no tuve tiempo.", en: "The thing is, I didn’t have time." },
       ]
     },
     {
@@ -6124,7 +6689,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Por suerte hay lugar.",
           "en": "Fortunately there’s space."
-        }
+        },
+        { es: "Por suerte no tengo que preocuparme.", en: "Fortunately I don’t have to worry." },
+        { es: "Por suerte ya llegamos.", en: "Fortunately we already arrived." },
       ]
     },
     {
@@ -6135,7 +6702,9 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Me tuve que ir.",
           "en": "I had to leave."
-        }
+        },
+        { es: "Me tuve que ir de la ciudad.", en: "I had to leave the city." },
+        { es: "Me tuve que ir temprano.", en: "I had to leave early." },
       ]
     },
     {
@@ -6146,7 +6715,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "De nada.",
           "en": "You’re welcome."
-        }
+        },
+        { es: "De nada, fue un gusto.", en: "You’re welcome, it was a pleasure." },
       ]
     },
     {
@@ -6157,7 +6727,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "Tal vez haya lugar.",
           "en": "Maybe there’s space."
-        }
+        },
+        { es: "Quiero que haya espacio.", en: "I want there to be space." },
       ]
     },
     {
@@ -6168,7 +6739,8 @@ export const LESSON_OVERVIEWS: Record<number, OverviewWord[]> = {
         {
           "es": "No importa.",
           "en": "It doesn’t matter."
-        }
+        },
+        { es: "No importa, igual vamos.", en: "It doesn’t matter, we’re going anyway." },
       ]
     }
   ]

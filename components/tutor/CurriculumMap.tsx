@@ -95,7 +95,6 @@ export function CurriculumMap() {
                             key={kind}
                             asChild
                             size="sm"
-                            className="min-h-9"
                             variant={done ? "default" : "outline"}
                           >
                             <Link

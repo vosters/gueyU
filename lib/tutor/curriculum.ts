@@ -94,7 +94,7 @@ export const LESSONS: LessonMeta[] = [
   { number: 63, module: 5, theme: "I don’t care", grammar: "Me da igual, por supuesto", canDo: "Say you don’t care, of course, and tell someone something.", seedStatus: "not_started" },
   { number: 64, module: 5, theme: "Get started and listen", grammar: "Ponerse a, hacer caso, debería", canDo: "Tell someone to come over, start doing something, and say should.", seedStatus: "not_started" },
   { number: 65, module: 5, theme: "Realize and need", grammar: "Darse cuenta, me hace falta", canDo: "Say you realized something, that you need it, and that it makes sense.", seedStatus: "not_started" },
-  { number: 66, module: 5, theme: "Anyway, a walk, a hand", grammar: "De todas formas, en fin", canDo: "Wrap up a story, ask for a hand, and take a walk.", seedStatus: "not_started" },
+  { number: 66, module: 5, theme: "Anyway, a walk, a hand", grammar: "De todas formas, en fin", canDo: "Say anyway, wrap up a story, ask for a hand, and take a walk.", seedStatus: "not_started" },
   { number: 67, module: 5, theme: "Module 5 assessment", grammar: "Idioms and set phrases", canDo: "Use the idiom lessons in a short conversation.", seedStatus: "not_started", assessment: true },
   { number: 68, module: 5, theme: "Every self-form", grammar: "Self forms by subject and job", canDo: "Pick the right form of myself, yourself, himself, herself, ourselves, or themselves.", seedStatus: "not_started" },
   { number: 69, module: 5, theme: "If I had", grammar: "Hubiera, habría, habría tenido que", canDo: "Say what you would have done, and what you would have had to do.", seedStatus: "not_started" },

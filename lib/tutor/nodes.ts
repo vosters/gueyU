@@ -5,7 +5,8 @@ import type { Exercise, LessonMeta, LessonNode, NodeKind } from "./types"
 import type { OverviewWord, Pair } from "./lesson-types"
 import { LESSON_OVERVIEWS } from "./overviews"
 import { LISTENING_SCENES } from "./listening"
-import type { ListeningQuestion, ListeningScene } from "./lesson-types"
+import type { ListeningQuestion, ListeningScene, TalkTurn } from "./lesson-types"
+import { getConcept } from "./concepts"
 
 function shuffle(items: string[], seed: string): string[] {
   const copy = items.slice()
@@ -98,6 +99,22 @@ function ruleForPair(def: LessonDef, pair: Pair): string | undefined {
     if (lead && key.indexOf(lead) === 0 && other.rule) return other.rule.trim()
   }
   return undefined
+}
+
+function conceptHint(conceptIds: string[]): string | undefined {
+  const bits: string[] = []
+  for (let i = 0; i < conceptIds.length; i++) {
+    const concept = getConcept(conceptIds[i])
+    if (!concept) continue
+    bits.push(concept.label + ": " + concept.meaning)
+  }
+  if (bits.length === 0) return undefined
+  return bits.join(" ")
+}
+
+function talkHint(turn: TalkTurn): string | undefined {
+  if (turn.rule && turn.rule.trim()) return turn.rule.trim()
+  return conceptHint(turn.conceptIds)
 }
 
 function fallbackOverviewWords(meta: LessonMeta, def: LessonDef): OverviewWord[] {
@@ -245,7 +262,7 @@ function listeningExercises(lessonNumber: number): Exercise[] {
       spanish: dict.es,
       speak: dict.es,
       accept: scene.dictation.accept && scene.dictation.accept.length > 0 ? scene.dictation.accept : [dict.es],
-      rule: scene.dictation.rule,
+      rule: scene.dictation.rule || conceptHint(scene.dictation.conceptIds),
       conceptIds: scene.dictation.conceptIds,
       listening: {
         scene,
@@ -398,19 +415,18 @@ export function buildLessonNodes(lessonNumber: number): LessonNode[] {
         prompt: turn.prompt,
         spanish: turn.accept[0],
         accept: turn.accept,
-        rule: turn.rule,
+        rule: talkHint(turn),
         conceptIds: turn.conceptIds,
       }
     }),
   })
 
-  const recapCount = Math.min(6, def.pairs.length)
   nodes.push({
     id: lessonNumber + ":recap",
     lessonNumber,
     kind: "recap",
     title: "Recap",
-    exercises: def.pairs.slice(0, recapCount).map(function (pair, index) {
+    exercises: def.pairs.map(function (pair, index) {
       return {
         id: lessonNumber + "-recap-" + index,
         kind: "produce" as const,

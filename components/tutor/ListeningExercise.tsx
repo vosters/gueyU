@@ -45,13 +45,11 @@ function clipsFor(exercise: Exercise) {
 
 export function ListeningFeedbackTranscript({ scene }: { scene: ListeningScene }) {
   const [open, setOpen] = useState(false)
-  const [english, setEnglish] = useState(false)
   return (
     <div>
       <Button
-        variant="ghost"
-        size="sm"
-        className="h-7 px-2 text-xs text-muted-foreground"
+        variant="muted"
+        size="xs"
         aria-expanded={open}
         onClick={function () {
           setOpen(!open)
@@ -61,18 +59,7 @@ export function ListeningFeedbackTranscript({ scene }: { scene: ListeningScene }
       </Button>
       {open ? (
         <div className="mt-3">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="mb-3 h-7 px-2 text-xs text-muted-foreground"
-            aria-pressed={english}
-            onClick={function () {
-              setEnglish(!english)
-            }}
-          >
-            {english ? "Hide English" : "Show English"}
-          </Button>
-          <ListeningTranscript scene={scene} showEnglish={english} />
+          <ListeningTranscript scene={scene} showEnglish />
         </div>
       ) : null}
     </div>
@@ -239,7 +226,6 @@ export function ListeningExercise({
         <div className="mb-4 flex flex-wrap gap-2">
           <Button
             variant="outline"
-            className="gap-2"
             onClick={function () {
               play()
             }}
@@ -249,7 +235,6 @@ export function ListeningExercise({
           </Button>
           <Button
             variant="ghost"
-            className="gap-2"
             onClick={function () {
               stopSpeaking()
               setSpeaker(null)
@@ -275,7 +260,7 @@ export function ListeningExercise({
                 <Button
                   key={choice}
                   variant="outline"
-                  className="h-auto justify-start gap-3 whitespace-normal rounded-xl px-3 py-3 text-left"
+                  size="choice"
                   onClick={function () {
                     onChoose(choice)
                   }}
@@ -309,11 +294,13 @@ export function ListeningExercise({
             />
             {children}
             <div className="mt-4 flex gap-2">
-              <Button variant="outline" className="flex-1 gap-2" disabled={grading} onClick={onHint}>
-                <ShortcutKey size="sm">H</ShortcutKey>
-                Hint
-              </Button>
-              <Button className="flex-1" disabled={grading} onClick={onCheck}>
+              {exercise.rule ? (
+                <Button variant="outline" width="grow" disabled={grading} onClick={onHint}>
+                  <ShortcutKey size="sm">H</ShortcutKey>
+                  Hint
+                </Button>
+              ) : null}
+              <Button width="grow" disabled={grading} onClick={onCheck}>
                 <EnterActionLabel size="sm">Check</EnterActionLabel>
               </Button>
             </div>
@@ -325,7 +312,7 @@ export function ListeningExercise({
           </Button>
         ) : null}
         {onBack ? (
-          <Button type="button" variant="ghost" size="sm" className="mt-3 h-9 w-full gap-2 text-muted-foreground" onClick={onBack}>
+          <Button type="button" variant="muted" size="fullSm" className="mt-3" onClick={onBack}>
             <ShortcutKey size="sm">←</ShortcutKey>
             Back
           </Button>

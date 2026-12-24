@@ -1,14 +1,32 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
-import { loadState, saveState } from "@/lib/tutor/store"
+import { hydrateState, loadState, saveState } from "@/lib/tutor/store"
 import type { TutorState } from "@/lib/tutor/types"
 
 export function useTutor() {
   const [state, setState] = useState<TutorState | null>(null)
 
   useEffect(function () {
-    setState(loadState())
+    let cancelled = false
+    hydrateState()
+      .then(function (next) {
+        if (cancelled) return
+        setState(function (current) {
+          return current ?? next
+        })
+      })
+      .catch(function (error) {
+        console.error("Could not hydrate progress", error)
+        if (!cancelled) {
+          setState(function (current) {
+            return current ?? loadState()
+          })
+        }
+      })
+    return function () {
+      cancelled = true
+    }
   }, [])
 
   const update = useCallback(function (next: TutorState) {

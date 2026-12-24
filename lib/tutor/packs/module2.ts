@@ -19,9 +19,9 @@ export const MODULE_2: Record<number, LessonDef> = {
       { es: "Por si acaso, salgo temprano.", en: "Just in case, I'm leaving early.", conceptIds: ["por-si"] },
     ],
     talk: [
-      { prompt: "Invita a un amigo a verse en la Juárez y di a qué hora.", accept: ["Quedamos en la Juárez a las ocho."], conceptIds: ["quedar"] },
-      { prompt: "¿Por qué traes efectivo?", accept: ["Por si no aceptan tarjetas.", "Traigo efectivo por si no aceptan tarjetas."], conceptIds: ["por-si"] },
-      { prompt: "¿Qué hacen si cierran la terraza?", accept: ["En caso de que cierren, nos metemos al bar."], conceptIds: ["en-caso-de-que"] },
+      { prompt: "Vas a salir con tus amigos y estás pensando en llevar un suéter. Explica por qué lo llevas usando 'por si'. Escribe al menos dos oraciones.", accept: ["Voy a llevar un suéter por si el clima cambia. No quiero tener frío en la noche.","Me llevo el suéter por si empieza a hacer viento. Siempre es mejor estar preparado."], rule: "Use indicative verb form after 'por si'.", conceptIds: ["por-si"] },
+      { prompt: "Estás organizando una reunión al aire libre, pero hay posibilidad de lluvia. Explica qué harás usando 'en caso de que'. Escribe al menos dos oraciones.", accept: ["Llevaremos una carpa en caso de que llueva. Así no nos mojamos.","En caso de que el clima no coopere, tengo un plan B. Nos moveremos a un lugar cubierto."], rule: "Use subjunctive verb form after 'en caso de que'.", conceptIds: ["en-caso-de-que"] },
+      { prompt: "Quieres reunirte con un amigo el próximo fin de semana. Explica cómo vas a organizar el encuentro usando 'quedar'. Escribe al menos dos oraciones.", accept: ["Podemos quedar en el parque a las cinco el sábado. Así aprovechamos la tarde juntos.","Vamos a quedar en la entrada del cine a las siete. Podemos ver una película y luego cenar."], rule: "Use 'quedar' to express meeting arrangements.", conceptIds: ["quedar"] },
     ],
   },
   16: {
@@ -42,9 +42,10 @@ export const MODULE_2: Record<number, LessonDef> = {
       { es: "Se me acabó la batería.", en: "My battery died on me.", conceptIds: ["accidental-se"] },
     ],
     talk: [
-      { prompt: "Llegas a la puerta sin llaves. ¿Qué dices?", accept: ["Se me olvidaron las llaves."], conceptIds: ["se-me-olvido", "accidental-se"] },
-      { prompt: "El celular está en el suelo. ¿Qué pasó?", accept: ["Se me cayó el celular."], conceptIds: ["accidental-se"] },
-      { prompt: "¿Lo hiciste a propósito?", accept: ["No, no fue a propósito."], conceptIds: ["accidental-se"] },
+      { prompt: "Acabas de darte cuenta de que se te cayó el teléfono. Describe la situación usando el accidental se. Escribe al menos dos oraciones.", accept: ["Se me cayó el teléfono y se rompió la pantalla. No puedo creer que se me haya caído, fue un accidente.","Se me cayó el teléfono mientras caminaba por la calle. Ahora tengo que arreglarlo porque se dañó."], rule: "Use se + me/te/le + verb to describe accidents.", conceptIds: ["accidental-se"] },
+      { prompt: "Estás en la tienda y te das cuenta de que olvidaste algo importante en casa. Usa se me olvidó / olvidaron para explicar lo que pasó. Escribe al menos dos oraciones.", accept: ["Se me olvidó la lista de compras en la casa. Ahora no estoy seguro de qué necesitaba comprar.","Se me olvidaron las llaves del coche en la mesa. Tendré que regresar a buscarlas."], rule: "Use singular verb for one item, plural for multiple.", conceptIds: ["se-me-olvido"] },
+      { prompt: "Llegas tarde a una reunión importante. Explica la situación usando se me hizo tarde. Escribe al menos dos oraciones.", accept: ["Se me hizo tarde porque había mucho tráfico. Intenté llegar a tiempo, pero no lo logré.","Se me hizo tarde porque no sonó mi alarma. Ahora tendré que disculparme con todos."], rule: "Say you ended up running late.", conceptIds: ["se-me-hizo-tarde"] },
+      { prompt: "Alguien te pregunta por qué no llevaste un paraguas y está lloviendo. Usa no se me ocurrió para explicar tu olvido. Escribe al menos dos oraciones.", accept: ["No se me ocurrió llevar un paraguas y ahora estoy empapado. La verdad es que no pensé que llovería.","No se me ocurrió que podría llover hoy. Debería haber revisado el pronóstico del tiempo."], rule: "Say it didn't occur to you.", conceptIds: ["no-se-me-ocurrio"] },
     ],
   },
   17: {
@@ -65,9 +66,10 @@ export const MODULE_2: Record<number, LessonDef> = {
       { es: "Se hizo famosa.", en: "She became famous.", conceptIds: ["hacerse"] },
     ],
     talk: [
-      { prompt: "¿Cómo cambiaste con el tiempo?", accept: ["Con el tiempo, me he vuelto más paciente."], conceptIds: ["volverse", "present-perfect"] },
-      { prompt: "¿Qué pasó con tu hobby?", accept: ["Se convirtió en un negocio.", "Mi hobby se convirtió en un negocio."], conceptIds: ["convertirse-en"] },
-      { prompt: "¿Cómo reaccionaste en la junta?", accept: ["Me puse nervioso."], conceptIds: ["ponerse"] },
+      { prompt: "Piensa en una situación reciente donde experimentaste un cambio emocional o físico. Describe cómo te sentiste usando el verbo 'ponerse'. Escribe al menos dos oraciones.", accept: ["En la reunión de trabajo, me puse muy nervioso cuando me pidieron hablar. Nunca antes me había sentido tan ansioso en una junta.","Ayer, al ver la película de terror, me puse muy asustado. No pude dormir bien esa noche."], rule: "Ponerse + adjective for quick changes.", conceptIds: ["ponerse"] },
+      { prompt: "Reflexiona sobre un cambio que hayas experimentado en tu carácter o forma de ser. Describe este cambio usando el verbo 'volverse'. Escribe al menos dos oraciones.", accept: ["Con el tiempo, me volví más paciente gracias a la práctica de la meditación. Antes era muy impaciente y me frustraba fácilmente.","Desde que empecé a trabajar en equipo, me volví más colaborativo. Ahora disfruto mucho más trabajar con otras personas."], rule: "Volverse + adjective for slower personality changes.", conceptIds: ["volverse"] },
+      { prompt: "Piensa en un cambio significativo en tu vida que implique un cambio de estatus o identidad. Describe este cambio usando el verbo 'hacerse'. Escribe al menos dos oraciones.", accept: ["Después de años de estudio, me hice médico. Fue un logro muy importante para mí y mi familia.","Con mucho esfuerzo y dedicación, me hice dueño de mi propio negocio. Ahora tengo más responsabilidades, pero también más libertad."], rule: "Hacerse + noun for status or identity changes.", conceptIds: ["hacerse"] },
+      { prompt: "Imagina un pasatiempo que se transformó en algo más importante en tu vida. Describe esta transformación usando 'convertirse en'. Escribe al menos dos oraciones.", accept: ["Lo que comenzó como un simple pasatiempo de cocina, se convirtió en mi profesión. Ahora soy chef en un restaurante reconocido.","Mi interés por la fotografía se convirtió en una carrera exitosa. He tenido la oportunidad de trabajar en proyectos increíbles."], rule: "Convertirse en + noun for transformations.", conceptIds: ["convertirse-en"] },
     ],
   },
   18: {
@@ -88,9 +90,9 @@ export const MODULE_2: Record<number, LessonDef> = {
       { es: "Dudo que lleguen a tiempo.", en: "I doubt they'll arrive on time.", conceptIds: ["dudar-que"] },
     ],
     talk: [
-      { prompt: "¿Crees que el evento va a funcionar?", accept: ["Creo que va a funcionar.", "Sí, creo que sí."], conceptIds: ["creo-que"] },
-      { prompt: "¿Crees que alcance el tiempo?", accept: ["No creo que alcance el tiempo."], conceptIds: ["no-creo-que", "creo-que"] },
-      { prompt: "La Juárez está cara. ¿Encuentras otro lugar?", accept: ["Dudo que encontremos un mejor lugar.", "Dudo que encontremos otro lugar."], conceptIds: ["dudar-que"] },
+      { prompt: "Estás en una reunión de trabajo y te preguntan sobre el nuevo proyecto. Da tu opinión utilizando 'creo que' y explica por qué piensas de esa manera. Escribe al menos dos oraciones.", accept: ["Creo que el nuevo proyecto tiene mucho potencial. Los datos son prometedores y el equipo está bien preparado.","Creo que podemos lograr buenos resultados. La estrategia está bien definida y los recursos son suficientes."], rule: "Certainty takes the indicative.", conceptIds: ["creo-que"] },
+      { prompt: "Estás discutiendo con un amigo sobre el éxito de una película reciente. Expresa tu duda utilizando 'no creo que' y justifica tu opinión. Escribe al menos dos oraciones.", accept: ["No creo que la película sea tan buena como dicen. La trama es predecible y los personajes no son interesantes.","No creo que el director haya hecho un buen trabajo. Las críticas no han sido favorables y la audiencia no está emocionada."], rule: "Doubt takes the subjunctive.", conceptIds: ["no-creo-que"] },
+      { prompt: "Estás hablando con tu hermana sobre un rumor que escuchaste. Expresa tus dudas utilizando 'dudar que' y explica por qué no estás seguro. Escribe al menos dos oraciones.", accept: ["Dudo que ese rumor sea cierto. No hay evidencia y la fuente no es confiable.","Dudo que ella haya dicho eso. Siempre ha sido muy reservada con sus opiniones."], rule: "The next verb is subjunctive.", conceptIds: ["dudar-que"] },
     ],
   },
   19: {
@@ -111,9 +113,9 @@ export const MODULE_2: Record<number, LessonDef> = {
       { es: "Terminamos quedándonos en casa.", en: "We ended up staying home.", conceptIds: ["terminar-gerund"] },
     ],
     talk: [
-      { prompt: "Cuéntame dónde vivías de niño.", accept: ["Vivíamos en un departamento chico.", "De niño vivíamos en un departamento chico."], conceptIds: ["departamento", "imperfect"] },
-      { prompt: "¿Qué pasó cuando se fue la luz?", accept: ["Terminamos platicando a oscuras."], conceptIds: ["terminar-gerund"] },
-      { prompt: "¿Qué hacías mientras tu mamá cocinaba?", accept: ["Hacía la tarea.", "Yo hacía la tarea."], conceptIds: ["imperfect"] },
+      { prompt: "Piensa en un día típico de tu infancia y descríbelo usando el imperfecto. Escribe al menos dos oraciones sobre cómo solía ser tu rutina diaria.", accept: ["Cuando era niño, solía levantarme temprano para ir a la escuela. Después de clases, jugaba con mis amigos en el parque hasta la hora de cenar.","Vivía en una casa grande con un jardín hermoso. Mis hermanos y yo siempre jugábamos en el jardín los fines de semana."], rule: "Use the imperfect for habitual past actions.", conceptIds: ["imperfect"] },
+      { prompt: "Recuerda una experiencia importante de tu infancia y cuéntame qué pasó usando el pretérito. Escribe al menos dos oraciones sobre ese momento.", accept: ["Una vez, fui al zoológico con mi familia y vi un elefante por primera vez. Fue un día increíble porque también monté en un pony.","En mi cumpleaños, mis padres me regalaron una bicicleta nueva. Estaba muy emocionado y pasé todo el día montándola."], rule: "Use the preterite for completed actions.", conceptIds: ["preterite"] },
+      { prompt: "Piensa en una actividad que solías hacer de niño y describe cómo solía terminar usando terminar + gerundio. Escribe al menos dos oraciones.", accept: ["Siempre comenzaba a hacer mi tarea después de la escuela y terminaba estudiando hasta la hora de cenar. Así podía salir a jugar después de cenar.","Los domingos íbamos al parque y terminábamos jugando al fútbol hasta que se hacía de noche. Era nuestra tradición semanal."], rule: "Use 'terminar + gerundio' to describe how an activity ended.", conceptIds: ["terminar-gerund"] },
     ],
   },
   20: {
@@ -134,17 +136,16 @@ export const MODULE_2: Record<number, LessonDef> = {
       { es: "Ya se habían ido.", en: "They had already left.", conceptIds: ["past-perfect"] },
     ],
     talk: [
-      { prompt: "¿Cuánto llevas en la Juárez? Usa el pretérito perfecto.", accept: ["He vivido aquí tres meses.", "He vivido en la Juárez tres meses."], conceptIds: ["present-perfect"] },
-      { prompt: "¿Habías organizado algo así?", accept: ["No, nunca había organizado un evento tan grande."], conceptIds: ["past-perfect"] },
-      { prompt: "Cuando llegaste, ¿ya habían vendido boletos?", accept: ["Sí, ya habían vendido la mitad."], conceptIds: ["past-perfect"] },
+      { prompt: "Cuéntame sobre una experiencia que has tenido recientemente en la Ciudad de México. Usa el perfecto (he + participio) y escribe al menos dos oraciones.", accept: ["He visitado el Museo Frida Kahlo y fue una experiencia increíble. También he comido tacos en un puesto local y me encantaron.","He caminado por el Centro Histórico y he visto muchos lugares interesantes. Además, he probado el famoso chocolate mexicano y me gustó mucho."], rule: "Use he + participle to describe recent experiences.", conceptIds: ["present-perfect"] },
+      { prompt: "Piensa en un evento importante en tu vida. Describe algo que ya habías hecho antes de que ocurriera ese evento. Usa el pluscuamperfecto (había + participio) y escribe al menos dos oraciones.", accept: ["Antes de mudarme a la Ciudad de México, había vivido en Guadalajara por cinco años. También había trabajado en una empresa de tecnología durante ese tiempo.","Había terminado mi carrera universitaria antes de conseguir mi primer trabajo. Además, ya había viajado a varios países antes de establecerme aquí."], rule: "Use había + participle to describe actions completed before a past event.", conceptIds: ["past-perfect"] },
     ],
   },
   21: {
     dialogue: "El año que viene voy a abrir otra fecha. Si tuviera más dinero, me retiraría, pero todavía no. Me gustaría vivir aquí otros cinco años. ¿Vendrías de socio?",
-    dialogueEn: "Next year I'm going to open another date. If I had more money, I would retire, but not yet. I'd like to live here another five years. Would you come in as a partner?",
+    dialogueEn: "Next year I'm going to set another date. If I had more money, I would retire, but not yet. I'd like to live here another five years. Would you come in as a partner?",
     grammarRule: "Voy a and the simple future are plans. The conditional is hypothetical: me retiraría, me gustaría, ¿vendrías?",
     pairs: [
-      { es: "El año que viene voy a abrir otra fecha.", en: "Next year I'm going to open another date.", conceptIds: ["future"] },
+      { es: "El año que viene voy a abrir otra fecha.", en: "Next year I'm going to set another date.", conceptIds: ["future"] },
       { es: "Si tuviera más dinero, me retiraría.", en: "If I had more money, I would retire.", conceptIds: ["si-imperfect-subjunctive", "conditional"] },
       { es: "Me gustaría vivir aquí otros cinco años.", en: "I'd like to live here another five years.", conceptIds: ["conditional"] },
       { es: "¿Vendrías de socio?", en: "Would you come in as a partner?", conceptIds: ["conditional"] },
@@ -157,9 +158,9 @@ export const MODULE_2: Record<number, LessonDef> = {
       { es: "Si pudiera, viajaría más.", en: "If I could, I would travel more.", conceptIds: ["si-imperfect-subjunctive", "conditional"] },
     ],
     talk: [
-      { prompt: "¿Qué vas a hacer el año que viene?", accept: ["Voy a abrir otra fecha.", "El año que viene voy a abrir otra fecha."], conceptIds: ["future"] },
-      { prompt: "Si tuvieras más dinero, ¿qué harías?", accept: ["Me retiraría.", "Si tuviera más dinero, me retiraría."], conceptIds: ["conditional", "si-imperfect-subjunctive"] },
-      { prompt: "¿Te gustaría quedarte en México?", accept: ["Sí, me gustaría vivir aquí otros cinco años.", "Me gustaría quedarme."], conceptIds: ["conditional"] },
+      { prompt: "Imagina que estás planeando tus vacaciones para el próximo año. Escribe al menos dos oraciones sobre lo que vas a hacer en esas vacaciones usando \"voy a\" o el futuro. Por ejemplo, ¿a dónde irás y qué actividades harás?", accept: ["Voy a visitar Cancún y disfrutar de sus playas. También iré a un parque acuático para divertirme.","El próximo año iré a Oaxaca para probar su famosa gastronomía. Además, voy a explorar las ruinas arqueológicas cercanas."], rule: "Use voy a or future tense for plans.", conceptIds: ["future"] },
+      { prompt: "Piensa en un sueño que tienes para el futuro. Escribe al menos dos oraciones sobre lo que harías si ese sueño se hiciera realidad, usando el condicional. ¿Cómo cambiaría tu vida?", accept: ["Si tuviera mi propio negocio, viajaría por el mundo para conocer nuevos mercados. También contrataría a un equipo diverso para fomentar la innovación.","Si comprara una casa en la playa, pasaría los fines de semana relajándome con la vista al mar. Invitaría a mis amigos para hacer reuniones y disfrutar juntos."], rule: "Use conditional for hypothetical situations.", conceptIds: ["conditional"] },
+      { prompt: "Imagina que tienes la oportunidad de cambiar de carrera. Escribe al menos dos oraciones sobre lo que harías si cambiaras de carrera, usando \"si\" + imperfecto de subjuntivo. ¿Qué harías diferente?", accept: ["Si estudiara medicina, dedicaría mi tiempo a ayudar a las personas en comunidades rurales. También participaría en investigaciones para encontrar nuevas curas.","Si me convirtiera en chef, abriría mi propio restaurante en la ciudad. Crearía un menú con platillos innovadores y utilizaría ingredientes locales."], rule: "Use si + imperfect subjunctive to set up a hypothetical.", conceptIds: ["si-imperfect-subjunctive"] },
     ],
   },
   22: {
@@ -180,9 +181,8 @@ export const MODULE_2: Record<number, LessonDef> = {
       { es: "Necesito a alguien que pueda viajar.", en: "I need someone who can travel.", conceptIds: ["necesitar", "alguien-que"] },
     ],
     talk: [
-      { prompt: "¿Qué buscas en una pareja?", accept: ["Quiero a alguien que me entienda.", "Busco a alguien que me haga feliz."], conceptIds: ["alguien-que"] },
-      { prompt: "¿Quieres a alguien con quien hablar de tu trabajo?", accept: ["Quiero a alguien con quien pueda hablar de verdad.", "Sí, alguien con quien pueda compartir mi vida."], conceptIds: ["con-quien-pueda", "alguien-que"] },
-      { prompt: "¿Ya la conoces bien?", accept: ["No, apenas la conozco."], conceptIds: ["apenas"] },
+      { prompt: "Imagina que estás describiendo a una persona ideal para ti en una cita a ciegas. Usa la forma \"alguien que\" para hablar de sus características. Escribe al menos dos oraciones.", accept: ["Busco a alguien que sea amable y comprensivo. También quiero a alguien que tenga un buen sentido del humor.","Quisiera encontrar a alguien que disfrute de la música y que le guste viajar. Además, busco a alguien que sea honesto y leal."], rule: "Use 'alguien que' followed by the subjunctive to describe a desired but unknown person.", conceptIds: ["alguien-que"] },
+      { prompt: "Piensa en las actividades que te gustaría compartir con una pareja. Usa la forma \"con quien pueda\" para describirlas. Escribe al menos dos oraciones.", accept: ["Me gustaría encontrar a alguien con quien pueda compartir mis pasiones y sueños. Quiero a alguien con quien pueda hablar durante horas sin aburrirme.","Busco a alguien con quien pueda explorar nuevos lugares y vivir aventuras. También deseo a alguien con quien pueda reír y disfrutar de la vida."], rule: "Use 'con quien pueda' to express actions you want to do with someone.", conceptIds: ["con-quien-pueda"] },
     ],
   },
   23: {
@@ -203,9 +203,8 @@ export const MODULE_2: Record<number, LessonDef> = {
       { es: "¿Les importaría esperar?", en: "Would you mind waiting?", conceptIds: ["conditional", "polite-conditional"] },
     ],
     talk: [
-      { prompt: "Pide mover la fecha sin sonar brusco.", accept: ["¿Podríamos mover la fecha?", "¿Podríamos mover la fecha una semana?"], conceptIds: ["mover-reunion", "polite-conditional"] },
-      { prompt: "¿Qué pasaría si bajan el depósito?", accept: ["Si bajaran el depósito, firmaríamos hoy."], conceptIds: ["si-imperfect-subjunctive", "conditional", "polite-conditional"] },
-      { prompt: "Propón el jueves.", accept: ["¿Les parecería bien el jueves?"], conceptIds: ["conditional", "polite-conditional"] },
+      { prompt: "Imagina que estás en una tienda de artesanías y encuentras una pieza que te gusta, pero el precio es un poco alto para ti. Utiliza el condicional para pedir amablemente un mejor precio. Escribe al menos dos oraciones.", accept: ["¿Podría ser posible que me ofrecieran un descuento en esta pieza? Me gustaría comprarla, pero el precio actual es un poco elevado para mi presupuesto.","¿Sería posible ajustar el precio un poco? Quiero llevarme esta artesanía, pero necesito que sea más accesible."], rule: "Use 'podría' or 'sería' to soften requests.", conceptIds: ["polite-conditional"] },
+      { prompt: "Estás organizando una reunión con un cliente importante y prefieres que sea en una fecha diferente a la propuesta. Usa 'quisiera' para expresar tu preferencia de manera educada. Escribe al menos dos oraciones.", accept: ["Quisiera saber si es posible cambiar la reunión para la próxima semana. Me gustaría asegurarme de que tengamos suficiente tiempo para preparar todo.","Quisiera proponer cambiar la fecha de nuestra reunión. Creo que sería más conveniente para ambos si la hacemos el jueves."], rule: "Use 'quisiera' to politely express what you'd like.", conceptIds: ["quisiera"] },
     ],
   },
   24: {
@@ -226,9 +225,8 @@ export const MODULE_2: Record<number, LessonDef> = {
       { es: "Quiero que me llamen.", en: "I want them to call me.", conceptIds: ["querer-que"] },
     ],
     talk: [
-      { prompt: "El sonido falló. ¿Qué le pides al equipo?", accept: ["Díganle al técnico que lo revise.", "Quiero que lo cambien."], conceptIds: ["ustedes-commands", "querer-que"] },
-      { prompt: "Te dicen que no hay otro micrófono. Contesta.", accept: ["No me digan que no hay otro."], conceptIds: ["negative-commands", "ustedes-commands"] },
-      { prompt: "¿Cuándo lo necesitas?", accept: ["Hoy.", "Lo necesito hoy.", "Antes de la siguiente banda."], conceptIds: ["ustedes-commands", "necesitar"] },
+      { prompt: "Imagina que en un restaurante, el servicio ha sido muy lento y quieres que el personal mejore la atención. Escribe al menos dos oraciones usando comandos en forma de ustedes. Incluye pronombres en los comandos.", accept: ["Por favor, tráiganos la cuenta rápidamente. No nos hagan esperar más.","Atiéndannos mejor, por favor. No nos ignoren cuando llamamos."], rule: "Attach pronouns to affirmative commands. Put them first on negative commands.", conceptIds: ["ustedes-commands"] },
+      { prompt: "Imagina que compraste un producto defectuoso y hablas con el servicio al cliente. Escribe al menos dos oraciones sobre lo que quieres que hagan para resolver el problema, usando 'querer que'.", accept: ["Quiero que me envíen un producto nuevo. También quiero que me reembolsen el dinero.","Quiero que me ofrezcan una solución inmediata. Espero que me compensen por las molestias."], rule: "What you want someone else to do. The next verb is subjunctive.", conceptIds: ["querer-que"] },
     ],
   },
   25: {
@@ -249,9 +247,8 @@ export const MODULE_2: Record<number, LessonDef> = {
       { es: "Trabajo para mi propia empresa.", en: "I work for my own company.", conceptIds: ["para", "por-vs-para"] },
     ],
     talk: [
-      { prompt: "¿Por qué pagaste ese depósito?", accept: ["Por el salón.", "Pagué el depósito por el salón."], conceptIds: ["por", "por-vs-para"] },
-      { prompt: "¿Para cuándo es el resto?", accept: ["Para el viernes.", "El resto es para el viernes."], conceptIds: ["para", "por-vs-para"] },
-      { prompt: "¿Para quién es el recibo?", accept: ["Para mi contador.", "Es para mi contador."], conceptIds: ["para", "por-vs-para"] },
+      { prompt: "Imagina que acabas de pagar una cantidad de dinero por algo importante. Explica el motivo del pago usando la palabra \"por\" en al menos dos oraciones.", accept: ["Pagué mil pesos por el arreglo de mi coche. Fue necesario porque tenía una avería en el motor.","Pagué doscientos pesos por el regalo de cumpleaños de mi hermana. Lo compré en una tienda local."], rule: "Use 'por' to explain the exchange or reason.", conceptIds: ["por"] },
+      { prompt: "Supón que tienes que entregar un proyecto importante. Explica para cuándo es la fecha de entrega y para quién es el proyecto usando \"para\" en al menos dos oraciones.", accept: ["El proyecto es para el próximo lunes. Es para mi jefe en la oficina.","Tengo que entregar el informe para el viernes. Es para el comité de evaluación."], rule: "Use 'para' for the deadline or recipient.", conceptIds: ["para"] },
     ],
   },
   26: {
@@ -272,9 +269,11 @@ export const MODULE_2: Record<number, LessonDef> = {
       { es: "No manches, ¿en serio?", en: "No way, seriously?", conceptIds: ["no-manches", "no-en-serio"] },
     ],
     talk: [
-      { prompt: "Un amigo se queja del tráfico. Contesta en el mismo tono.", accept: ["Sí, está cañón.", "Está cañón el tráfico."], conceptIds: ["canon"] },
-      { prompt: "Quedan de verse después. Cierra la conversación.", accept: ["Sale, nos vemos al rato.", "Nos vemos al rato."], conceptIds: ["verse", "sale"] },
-      { prompt: "Tu amigo tiene un evento difícil. Anímalo.", accept: ["Échale ganas."], conceptIds: ["echale-ganas"] },
+      { prompt: "Estás platicando con un amigo sobre el trabajo y te cuenta que ha tenido una semana muy difícil. Usa la palabra 'cañón' para expresar que entiendes lo intenso que ha sido para él. Escribe al menos dos oraciones.", accept: ["Sí, me imagino que ha estado cañón. Espero que pronto te den un respiro.","¡Qué cañón! No me puedo imaginar lo cansado que debes estar."], rule: "Use 'cañón' to describe something rough or intense.", conceptIds: ["canon"] },
+      { prompt: "Tu amigo te cuenta una historia increíble que le pasó el fin de semana. Usa la expresión 'no manches' para mostrar tu sorpresa. Escribe al menos dos oraciones.", accept: ["¡No manches! Eso suena como una locura.","No manches, no me lo puedo creer. ¡Qué historia!"], rule: "Use 'no manches' to express disbelief or surprise.", conceptIds: ["no-manches"] },
+      { prompt: "Estás animando a tu amigo a que saque un proyecto adelante. Usa la palabra 'ándale' para motivarlo. Escribe al menos dos oraciones.", accept: ["Ándale, ya casi lo logras. Solo te falta un poco más.","Ándale, tú puedes. No te rindas ahora."], rule: "Use 'ándale' to encourage or affirm.", conceptIds: ["andale"] },
+      { prompt: "Estás organizando una salida con un grupo de amigos y ya tienen todos los detalles listos. Usa la palabra 'sale' para cerrar el acuerdo. Escribe al menos dos oraciones.", accept: ["Entonces, nos vemos mañana a las 8. ¡Sale!","Perfecto, ya está todo listo. ¡Sale, nos vemos pronto!"], rule: "Use 'sale' to confirm or finalize plans.", conceptIds: ["sale"] },
+      { prompt: "Tu amigo está pasando por un momento difícil y necesita apoyo. Usa la frase 'échale ganas' para animarlo. Escribe al menos dos oraciones.", accept: ["Sé que es complicado, pero échale ganas. Estoy aquí para lo que necesites.","Échale ganas, amigo. Sé que puedes con esto."], rule: "Use 'échale ganas' to encourage someone to do their best.", conceptIds: ["echale-ganas"] },
     ],
   },
   27: {
@@ -295,9 +294,10 @@ export const MODULE_2: Record<number, LessonDef> = {
       { es: "O sea, valió la pena.", en: "I mean, it was worth it.", conceptIds: ["vale-la-pena", "o-sea"] },
     ],
     talk: [
-      { prompt: "Cuenta la noche en orden: primero, luego, al final.", accept: ["Primero pensé que nadie iba a llegar. Luego se llenó. Al final salió mejor."], conceptIds: ["salir", "future-in-the-past", "primero", "luego", "al-final"] },
-      { prompt: "¿Por qué tocó otra rola la banda?", accept: ["Porque el público no se quería ir."], conceptIds: ["queria", "quise-vs-queria"] },
-      { prompt: "¿Cómo salió, o sea?", accept: ["O sea, salió mucho mejor de lo que esperaba.", "Salió mucho mejor."], conceptIds: ["salir", "o-sea", "mejor-de-lo-que-esperaba"] },
+      { prompt: "Imagina que estás contando una historia sobre tu primer día en un nuevo trabajo. Usa la palabra 'primero' para comenzar tu relato. Escribe al menos dos oraciones describiendo lo que sucedió al principio de tu día.", accept: ["Primero, llegué a la oficina nervioso pero emocionado. Me presentaron a mis compañeros de trabajo y me mostraron mi escritorio.","Primero, tomé un café en la cafetería para empezar bien el día. Luego, fui al área de recursos humanos para firmar algunos documentos."], rule: "Use 'primero' to start the story.", conceptIds: ["primero"] },
+      { prompt: "Estás contando una historia sobre un viaje que hiciste. Usa la palabra 'luego' para describir lo que sucedió después de llegar a tu destino. Escribe al menos dos oraciones.", accept: ["Llegamos al hotel y nos registramos. Luego, decidimos explorar la ciudad y visitar algunos museos.","Primero, descansamos un poco después del viaje. Luego, salimos a cenar a un restaurante típico del lugar."], rule: "Use 'luego' to describe the next event.", conceptIds: ["luego"] },
+      { prompt: "Estás contando una historia sobre un proyecto importante que completaste. Usa la frase 'al final' para describir el resultado del proyecto. Escribe al menos dos oraciones.", accept: ["Al final, el proyecto fue un éxito y todos quedaron muy contentos. Recibimos elogios por nuestro trabajo duro y dedicación.","Trabajamos muchas horas para cumplir con el plazo. Al final, todo valió la pena porque el cliente estaba muy satisfecho."], rule: "Use 'al final' to describe the outcome.", conceptIds: ["al-final"] },
+      { prompt: "Estás explicando por qué decidiste cambiar de carrera. Usa la frase 'o sea' para aclarar tu punto de vista. Escribe al menos dos oraciones.", accept: ["Quería un cambio en mi vida profesional, o sea, buscaba algo que me apasionara más. No estaba satisfecho con mi trabajo anterior.","Sentía que no estaba creciendo profesionalmente, o sea, necesitaba un nuevo desafío que me motivara. Por eso decidí estudiar otra cosa."], rule: "Use 'o sea' to restate the point.", conceptIds: ["o-sea"] },
     ],
   },
   28: {
@@ -318,9 +318,10 @@ export const MODULE_2: Record<number, LessonDef> = {
       { es: "Quiero a alguien que me entienda.", en: "I want someone who understands me.", conceptIds: ["alguien-que"] },
     ],
     talk: [
-      { prompt: "En cuatro ideas: cuánto llevas aquí, en qué se convirtió tu hobby, qué se te cayó, y qué harías con más calma.", accept: ["He vivido aquí tres meses. Mi hobby se convirtió en un negocio. Se me cayó el celular. Si tuviera más calma, me retiraría."], conceptIds: ["accidental-se", "convertirse-en", "present-perfect", "si-imperfect-subjunctive", "conditional"] },
-      { prompt: "¿El evento salió bien o mal?", accept: ["Salió bien.", "El evento salió bien."], conceptIds: ["salir"] },
-      { prompt: "¿Quieres retirarte?", accept: ["No, la verdad no quiero.", "Aunque tuviera más calma, no quiero retirarme."], conceptIds: ["present-perfect", "aunque", "aunque-subjunctive"] },
+      { prompt: "Describe tu experiencia de vivir en la Ciudad de México. Usa el presente perfecto para contar lo que has vivido hasta ahora. Escribe al menos dos oraciones.", accept: ["He vivido en la Ciudad de México durante cinco años y ha sido una experiencia increíble. He conocido a muchas personas interesantes y he aprendido mucho sobre la cultura mexicana.","He vivido aquí desde el 2018 y he disfrutado cada momento. He explorado muchos barrios y he probado una gran variedad de comida deliciosa."], rule: "Use 'he + participle' to describe past experiences.", conceptIds: ["present-perfect"] },
+      { prompt: "Cuenta cómo un pasatiempo tuyo se ha convertido en algo más. Usa el verbo convertirse en y escribe al menos dos oraciones.", accept: ["Mi pasatiempo de tocar la guitarra se ha convertido en una parte esencial de mi vida. Ahora, incluso doy clases a niños los fines de semana.","Lo que comenzó como un interés por la cocina se ha convertido en una pasión. Ahora, paso horas experimentando con recetas nuevas."], rule: "Use 'convertirse en' to show transformation.", conceptIds: ["convertirse-en"] },
+      { prompt: "Describe una situación en la que algo se te cayó o se te rompió. Usa el se accidental y escribe al menos dos oraciones.", accept: ["Se me cayó el teléfono y se rompió la pantalla. Ahora tengo que llevarlo a reparar.","Se me olvidaron las llaves en casa y tuve que llamar a un cerrajero. Fue un día muy complicado."], rule: "Focus on the thing as the subject, not the doer.", conceptIds: ["accidental-se"] },
+      { prompt: "Imagina que tienes más tiempo libre. Usa el condicional para describir qué harías con ese tiempo. Escribe al menos dos oraciones.", accept: ["Si tuviera más tiempo libre, viajaría por todo México. También dedicaría más tiempo a aprender a pintar.","Con más tiempo libre, leería todos los libros que tengo pendientes. Además, tomaría clases de yoga para relajarme."], rule: "Use 'would' to express hypothetical actions.", conceptIds: ["conditional"] },
     ],
   },
 }

@@ -19,15 +19,15 @@ export const MODULE_3: Record<number, LessonDef> = {
       { es: "Si pudiera, lo haría.", en: "If I could, I would do it.", conceptIds: ["si-imperfect-subjunctive", "conditional"] },
     ],
     talk: [
-      { prompt: "El salón no está libre. Di qué harías si lo estuviera.", accept: ["Si estuviera libre, lo apartaría.", "Si el salón estuviera libre, lo apartaría hoy."], conceptIds: ["apartar", "si-imperfect-subjunctive", "conditional"] },
-      { prompt: "¿Quieres cancelar?", accept: ["No es que quiera cancelar."], conceptIds: ["no-es-que"] },
-      { prompt: "¿Qué ojalá pudieras hacer hoy?", accept: ["Ojalá pudiera decidirlo hoy."], conceptIds: ["decidir", "ojala"] },
+      { prompt: "Imagina que estás en una playa paradisíaca. Describe qué harías si estuvieras ahí en este momento. Escribe al menos dos oraciones usando 'si + imperfecto de subjuntivo'.", accept: ["Si estuviera en una playa paradisíaca, me relajaría bajo el sol. También nadaría en el mar y disfrutaría del paisaje.","Si tuviera la oportunidad de estar en una playa paradisíaca, leería un buen libro. Además, caminaría por la orilla del mar sintiendo la brisa."], rule: "Use 'si' with imperfect subjunctive, then conditional.", conceptIds: ["si-imperfect-subjunctive"] },
+      { prompt: "Piensa en algo que te gustaría que fuera diferente en tu vida. Escribe al menos dos oraciones usando 'ojalá' para expresar ese deseo.", accept: ["Ojalá tuviera más tiempo libre para viajar. Me encantaría conocer nuevos lugares.","Ojalá viviera más cerca de mis amigos. Así podríamos vernos con más frecuencia."], rule: "Use 'ojalá' with imperfect subjunctive for unreal wishes.", conceptIds: ["ojala"] },
+      { prompt: "Piensa en una situación donde necesitas explicar algo que no es como parece. Escribe al menos dos oraciones usando 'no es que'.", accept: ["No es que no quiera ir a la fiesta, es que tengo mucho trabajo. Espero que entiendan mi situación.","No es que no me guste el cine, pero prefiero ver películas en casa. Me siento más cómodo así."], rule: "Use 'no es que' with subjunctive for explanations.", conceptIds: ["no-es-que"] },
     ],
   },
   30: {
     dialogue: "Si hubiera sabido que ibas a venir, me habría quedado en casa. Si hubiera sabido el precio, no lo habría comprado. No es un reclamo. Es que no me di cuenta a tiempo.",
     dialogueEn: "If I had known you were going to come, I would have stayed home. If I had known the price, I wouldn't have bought it. It's not a complaint. I just didn't realize in time.",
-    grammarRule: "Si hubiera + participle, then habría + participle. The pronoun goes before habría: no lo habría comprado. After hubiera sabido, the next verb is iba a or the imperfect, not a present subjunctive.",
+    grammarRule: "Si hubiera + participle is the if-clause. Habría + participle is the result. The pronoun goes before habría: no lo habría comprado. After hubiera sabido, the next verb is iba a or the imperfect, not a present subjunctive.",
     pairs: [
       { es: "Si hubiera sabido que venías, me habría quedado.", en: "If I had known you were coming, I would have stayed.", conceptIds: ["conditional-perfect", "pronoun-habria"] },
       { es: "No lo habría comprado.", en: "I wouldn't have bought it.", rule: "Not habría comprarlo.", conceptIds: ["conditional-perfect", "pronoun-habria"] },
@@ -42,18 +42,17 @@ export const MODULE_3: Record<number, LessonDef> = {
       { es: "Habríamos llegado temprano.", en: "We would have arrived early.", conceptIds: ["conditional-perfect"] },
     ],
     talk: [
-      { prompt: "Tu amigo llegó y tú saliste. ¿Qué habrías hecho si hubieras sabido?", accept: ["Me habría quedado en casa.", "Si hubiera sabido que venías, me habría quedado."], conceptIds: ["conditional-perfect", "pronoun-habria"] },
-      { prompt: "El precio era altísimo. ¿Lo habrías comprado?", accept: ["No lo habría comprado."], conceptIds: ["conditional-perfect", "pronoun-habria"] },
-      { prompt: "¿Qué pensabas que iba a pasar?", accept: ["Pensé que iba a ser más fácil."], conceptIds: ["future-in-the-past"] },
+      { prompt: "Imagina que llegaste tarde a una reunión importante porque no te enteraste del cambio de hora. Escribe al menos dos oraciones sobre qué habrías hecho diferente si hubieras sabido del cambio con anticipación.", accept: ["Si hubiera sabido del cambio de hora, habría salido de casa más temprano. No habría perdido la reunión importante.","Si me hubieran avisado antes, habría ajustado mi horario. Habría llegado a tiempo a la reunión."], rule: "Use 'si hubiera + participle' to express regrets.", conceptIds: ["conditional-perfect"] },
+      { prompt: "Piensa en un día en que olvidaste llevar un paraguas y te mojaste. Escribe al menos dos oraciones sobre qué habrías hecho con el paraguas si lo hubieras llevado. Recuerda usar el pronombre antes de 'habría'.", accept: ["Lo habría usado para protegerme de la lluvia. No me habría mojado tanto.","Me habría cubierto con el paraguas. Lo habría tenido siempre a mano."], rule: "Place the pronoun before 'habría' in your sentences.", conceptIds: ["pronoun-habria"] },
     ],
   },
   31: {
-    dialogue: "Por un lado, vender una parte nos daría aire. Por otro, perderíamos el control. Dicho esto, el margen ya mejoró. Aun así, no firmaría sin una cláusula de salida.",
-    dialogueEn: "On one hand, selling a share would give us room. On the other, we'd lose control. That said, the margin has already improved. Even so, I wouldn't sign without an exit clause.",
-    grammarRule: "Stack the argument: por un lado, por otro, dicho esto, aun así. The conditional keeps the options hypothetical.",
+    dialogue: "Por un lado, vender una parte nos daría aire. Por otro lado, perderíamos el control. Dicho esto, el margen ya mejoró. Aun así, no firmaría sin una cláusula de salida.",
+    dialogueEn: "On one hand, selling a share would give us room. On the other hand, we'd lose control. That said, the margin has already improved. Even so, I wouldn't sign without an exit clause.",
+    grammarRule: "Stack the argument: por un lado, por otro lado, dicho esto, aun así. The conditional keeps the options hypothetical.",
     pairs: [
       { es: "Por un lado, nos daría aire.", en: "On one hand, it would give us room.", conceptIds: ["por-un-lado"] },
-      { es: "Por otro, perderíamos el control.", en: "On the other, we'd lose control.", conceptIds: ["por-otro"] },
+      { es: "Por otro lado, perderíamos el control.", en: "On the other hand, we'd lose control.", conceptIds: ["por-otro"] },
       { es: "Dicho esto, el margen mejoró.", en: "That said, the margin improved.", conceptIds: ["dicho-esto"] },
       { es: "Aun así, no firmaría.", en: "Even so, I wouldn't sign.", conceptIds: ["aun-asi"] },
       { es: "Sin una cláusula de salida, no.", en: "Not without an exit clause.", conceptIds: ["clausula-de-salida"] },
@@ -61,13 +60,14 @@ export const MODULE_3: Record<number, LessonDef> = {
     ],
     grammar: [
       { es: "Por un lado, es más barato.", en: "On one hand, it's cheaper.", conceptIds: ["por-un-lado"] },
-      { es: "Por otro, es más lento.", en: "On the other, it's slower.", conceptIds: ["por-otro"] },
+      { es: "Por otro lado, es más lento.", en: "On the other hand, it's slower.", conceptIds: ["por-otro"] },
       { es: "Aun así, lo intentaría.", en: "Even so, I would try it.", conceptIds: ["intentar", "aun-asi"] },
     ],
     talk: [
-      { prompt: "Un socio quiere vender una parte. Da los dos lados.", accept: ["Por un lado, nos daría aire. Por otro, perderíamos el control."], conceptIds: ["por-un-lado", "por-otro"] },
-      { prompt: "¿Firmarías hoy?", accept: ["Aun así, no firmaría.", "No firmaría sin una cláusula de salida."], conceptIds: ["aun-asi", "clausula-de-salida"] },
-      { prompt: "¿El margen mejoró o no?", accept: ["Sí, el margen mejoró.", "Dicho esto, el margen ya mejoró."], conceptIds: ["por-un-lado", "dicho-esto"] },
+      { prompt: "Estás considerando abrir una nueva sucursal de tu empresa en otra ciudad. Explica los beneficios de esta decisión usando 'por un lado' y escribe al menos dos oraciones.", accept: ["Por un lado, abrir una nueva sucursal nos permitirá llegar a más clientes. También aumentará nuestra presencia en el mercado.","Por un lado, esto podría incrementar nuestras ventas significativamente. Además, nos posicionaremos mejor frente a la competencia."], rule: "Use 'por un lado' to introduce one perspective.", conceptIds: ["por-un-lado"] },
+      { prompt: "Continuando con la apertura de la nueva sucursal, ahora menciona las desventajas o riesgos usando 'por otro lado' y escribe al menos dos oraciones.", accept: ["Por otro lado, los costos iniciales de abrir una nueva sucursal son bastante altos. Además, existe el riesgo de que no logremos atraer suficientes clientes.","Por otro lado, podríamos enfrentar problemas de logística al manejar más ubicaciones. También hay incertidumbre sobre la demanda en esa nueva ciudad."], rule: "Use 'por otro lado' to introduce a contrasting perspective.", conceptIds: ["por-otro"] },
+      { prompt: "Has explicado los pros y los contras de abrir una nueva sucursal. Ahora, concluye con una reflexión usando 'dicho esto' y escribe al menos dos oraciones.", accept: ["Dicho esto, debemos analizar cuidadosamente si los beneficios superan los riesgos. Es importante tomar una decisión informada.","Dicho esto, es crucial considerar todos los factores antes de avanzar. La decisión final debe basarse en un análisis detallado."], rule: "Use 'dicho esto' to transition to a conclusion or summary.", conceptIds: ["dicho-esto"] },
+      { prompt: "Finalmente, a pesar de los riesgos, decides seguir adelante con el plan. Expresa esta decisión usando 'aun así' y escribe al menos dos oraciones.", accept: ["Aun así, creo que abrir la sucursal es una oportunidad que no podemos dejar pasar. Con un buen plan, podemos mitigar los riesgos.","Aun así, estoy decidido a avanzar con el proyecto. La posibilidad de crecimiento es demasiado atractiva para ignorarla."], rule: "Use 'aun así' to express a decision despite previous concerns.", conceptIds: ["aun-asi"] },
     ],
   },
   32: {
@@ -88,9 +88,10 @@ export const MODULE_3: Record<number, LessonDef> = {
       { es: "Se arrepiente rápido.", en: "He regrets it quickly.", conceptIds: ["arrepentirse"] },
     ],
     talk: [
-      { prompt: "Alguien dice que tu socio es frío. Matiza.", accept: ["No es que sea frío. Se cierra cuando hay presión."], conceptIds: ["no-es-que", "cerrarse"] },
-      { prompt: "¿Cómo decides tú?", accept: ["Me acelero y después me arrepiento."], conceptIds: ["arrepentirse"] },
-      { prompt: "¿Él duda o decide de golpe?", accept: ["Tiende a dudar y luego decide de golpe."], conceptIds: ["decidir", "luego", "tender-a"] },
+      { prompt: "Piensa en una situación en la que una persona parece distante, pero sabes que hay una razón detrás de su comportamiento. Escribe al menos dos oraciones usando 'no es que' para explicar que no es una cuestión de falta de interés.", accept: ["No es que no le importe, es que está pasando por un momento difícil. No es que no quiera salir, es que necesita tiempo para sí misma.","No es que sea antipático, es que es muy tímido. No es que no quiera hablar contigo, es que está concentrado en su trabajo."], rule: "Use 'no es que' to deny an explanation without attacking.", conceptIds: ["no-es-que"] },
+      { prompt: "Describe cómo alguien que conoces tiende a reaccionar en situaciones de estrés. Escribe al menos dos oraciones usando 'tender a'.", accept: ["Mi amigo tiende a ponerse muy nervioso cuando hay mucho trabajo. También tiende a hablar rápido cuando está estresado.","Ella tiende a buscar soluciones rápidamente en momentos de crisis. Además, tiende a organizar todo para sentirse en control."], rule: "Use 'tender a' to describe habitual reactions.", conceptIds: ["tender-a"] },
+      { prompt: "Imagina que estás describiendo a una persona que se cierra emocionalmente cuando está bajo presión. Escribe al menos dos oraciones usando 'cerrarse'.", accept: ["Cuando está bajo presión, se cierra y no habla con nadie. A veces se cierra tanto que es difícil saber qué está pensando.","En situaciones difíciles, tiende a cerrarse y evita discutir sus sentimientos. Se cierra para protegerse de más estrés."], rule: "Use 'cerrarse' to describe shutting down emotionally.", conceptIds: ["cerrarse"] },
+      { prompt: "Piensa en una situación en la que alguien se arrepiente de una decisión que tomó. Escribe al menos dos oraciones usando 'arrepentirse'.", accept: ["Se arrepiente de haber dejado su trabajo anterior, ya que ahora no está satisfecho con el nuevo. También se arrepiente de no haber tomado vacaciones antes.","Ella se arrepiente de no haber estudiado más para el examen. Además, se arrepiente de no haber escuchado los consejos de sus amigos."], rule: "Use 'arrepentirse' to describe feelings of regret.", conceptIds: ["arrepentirse"] },
     ],
   },
   33: {
@@ -111,9 +112,9 @@ export const MODULE_3: Record<number, LessonDef> = {
       { es: "Me pidió que no llegara tarde.", en: "He asked me not to arrive late.", conceptIds: ["pidio-que"] },
     ],
     talk: [
-      { prompt: "Reporta lo que te dijo sobre el contrato.", accept: ["Me dijo que ya lo había mandado.", "Me dijo que ya había mandado el contrato."], conceptIds: ["past-perfect", "dijo-que"] },
-      { prompt: "¿Qué le preguntaste?", accept: ["Le pregunté si podía esperar.", "Le pregunté si podía esperar al viernes."], conceptIds: ["pregunte-si"] },
-      { prompt: "¿Qué le contestaste?", accept: ["Le dije que lo haría esa tarde."], conceptIds: ["dijo-que"] },
+      { prompt: "Imagina que tu jefe te dijo algo importante sobre el proyecto en el que estás trabajando. Escribe al menos dos oraciones para reportar lo que te dijo, usando 'dijo que'.", accept: ["Mi jefe dijo que el proyecto tiene que estar listo para el viernes. También dijo que debemos trabajar más horas esta semana.","El jefe dijo que los resultados eran excelentes. Además, dijo que recibiríamos un bono por nuestro esfuerzo."], rule: "Use 'dijo que' to report what someone said.", conceptIds: ["dijo-que"] },
+      { prompt: "Pensando en una reunión reciente, escribe al menos dos oraciones sobre una pregunta que le hiciste a un compañero, usando 'pregunté si'.", accept: ["Pregunté si el informe estaba completo. También pregunté si necesitaban mi ayuda para terminarlo.","Le pregunté si asistiría a la reunión de la tarde. Pregunté si había algún cambio en la agenda."], rule: "Use 'pregunté si' to report a yes/no question.", conceptIds: ["pregunte-si"] },
+      { prompt: "Recuerda una situación en la que alguien te pidió que hicieras algo. Escribe al menos dos oraciones usando 'pidió que'.", accept: ["Mi madre pidió que la llamara cuando llegara a casa. También pidió que le avisara si necesitaba algo del supermercado.","El profesor pidió que entregáramos la tarea antes del viernes. Además, pidió que revisáramos bien las instrucciones."], rule: "Use 'pidió que' followed by the subjunctive to report a request.", conceptIds: ["pidio-que"] },
     ],
   },
   34: {
@@ -134,9 +135,9 @@ export const MODULE_3: Record<number, LessonDef> = {
       { es: "Aun así, lo haría de otra forma.", en: "Even so, I would do it differently.", conceptIds: ["aun-asi"] },
     ],
     talk: [
-      { prompt: "Alguien propone vender. Reconoce el costo y marca dónde no coinciden.", accept: ["Tiene razón en el costo. Donde no coincido es en la solución."], conceptIds: ["tiene-razon-en", "donde-no-coincido"] },
-      { prompt: "¿Te convence?", accept: ["Aun así, no me convence.", "No, no me convence."], conceptIds: ["aun-asi", "tiene-razon-en"] },
-      { prompt: "¿Puedes ver el problema y rechazar la salida?", accept: ["Sí, se puede reconocer el problema sin aceptar esa salida."], conceptIds: ["reconocer"] },
+      { prompt: "Tu amigo te dice que deberíamos invertir más en educación pública porque es esencial para el desarrollo del país. Escribe al menos dos oraciones usando 'tiene razón en' para reconocer su punto de vista.", accept: ["Tiene razón en que invertir en educación es crucial para el desarrollo. También considero que es una inversión a largo plazo que beneficiará a todos.","Mi amigo tiene razón en que el sistema educativo necesita mejoras. Sin embargo, también creo que deberíamos equilibrarlo con otras prioridades."], rule: "Use 'tiene razón en' to acknowledge a valid point.", conceptIds: ["tiene-razon-en"] },
+      { prompt: "Alguien argumenta que el gobierno debería reducir los impuestos a las grandes empresas para estimular la economía. Escribe al menos dos oraciones usando 'donde no coincido' para señalar en qué no estás de acuerdo.", accept: ["Donde no coincido es en la idea de que solo las grandes empresas se beneficien de los recortes fiscales. Creo que también deberíamos apoyar a las pequeñas empresas.","Entiendo el argumento, pero donde no coincido es en la falta de beneficios para los trabajadores. Me parece que las medidas deberían ser más inclusivas."], rule: "Use 'donde no coincido' to point out the disagreement.", conceptIds: ["donde-no-coincido"] },
+      { prompt: "En un debate, alguien menciona que el cambio climático es un problema grave, pero que es muy costoso combatirlo. Escribe al menos dos oraciones usando 'aun así' para mantener tu posición a pesar de reconocer el problema.", accept: ["El cambio climático es un problema grave y entiendo que combatirlo es costoso. Aun así, creo que es una inversión necesaria para el futuro del planeta.","Sé que las soluciones son caras, pero aun así, no podemos ignorar el impacto ambiental. Es crucial actuar ahora para evitar consecuencias peores."], rule: "Use 'aun así' to maintain your stance after acknowledging an issue.", conceptIds: ["aun-asi"] },
     ],
   },
   35: {
@@ -157,9 +158,9 @@ export const MODULE_3: Record<number, LessonDef> = {
       { es: "Estás bromeando.", en: "You're joking.", conceptIds: ["era-broma"] },
     ],
     talk: [
-      { prompt: "Tu amigo dice: «El tráfico de las diez es un spa». ¿Qué quiere decir? Contesta en español, en serio.", accept: ["Quiere decir que está horrible.", "No, en serio, el tráfico está cañón.", "Está bromeando. El tráfico está pesado."], conceptIds: ["que-relax", "canon", "no-en-serio", "era-broma"] },
-      { prompt: "Propón la hora de verdad.", accept: ["Salimos a las ocho.", "Salimos a las ocho o llegamos a la una."], conceptIds: ["salir-leave"] },
-      { prompt: "Ciérralo: ya entendiste la broma.", accept: ["Ya, ya entendí.", "Era broma, ya entendí."], conceptIds: ["ya-entendi", "era-broma"] },
+      { prompt: "Estás en una fiesta llena de gente y muy ruidosa. Un amigo se acerca y te dice que el ambiente está súper relajado. Responde usando 'qué relax' en al menos dos oraciones.", accept: ["¡Qué relax, no se escucha ni mis propios pensamientos! Esta fiesta es la definición de tranquilidad.","¡Qué relax, puedo sentir la paz interior! No hay nada como una fiesta tan calmada."], rule: "Use 'qué relax' as sarcasm.", conceptIds: ["que-relax"] },
+      { prompt: "Estás en un restaurante y tu amigo hace un comentario gracioso sobre el postre que parece una obra de arte. Responde con 'no, en serio' para aclarar que hablas en serio. Escribe al menos dos oraciones.", accept: ["¡No, en serio, este postre es una obra maestra! Creo que merece estar en un museo.","No, en serio, nunca había visto un postre tan impresionante. Es casi demasiado bonito para comerlo."], rule: "Use 'no, en serio' to switch from joking to serious.", conceptIds: ["no-en-serio"] },
+      { prompt: "Le dijiste a tu amigo que habías ganado la lotería, pero no es cierto. Ahora quieres aclarar que solo estabas bromeando. Usa 'era broma' en al menos dos oraciones para explicarlo.", accept: ["Era broma, no gané la lotería. Solo estaba jugando contigo.","Era broma, no te preocupes. Ojalá fuera verdad, pero no lo es."], rule: "Use 'era broma' to clarify a joke.", conceptIds: ["era-broma"] },
     ],
   },
   36: {
@@ -180,9 +181,9 @@ export const MODULE_3: Record<number, LessonDef> = {
       { es: "Quedo al pendiente.", en: "I'll keep an eye on it.", rule: "Professional.", conceptIds: ["quedo-al-pendiente"] },
     ],
     talk: [
-      { prompt: "Dile a un amigo que el traslado está difícil, en su registro.", accept: ["Está cañón, pero sale.", "Está cañón el traslado."], conceptIds: ["canon", "sale", "friend-register"] },
-      { prompt: "Ahora díselo a un cliente.", accept: ["El traslado está complicado. Prefiero confirmar la hora."], conceptIds: ["client-register"] },
-      { prompt: "¿Puedes mezclar no manches con un cliente nuevo?", accept: ["No, no se los mezcles.", "No."], conceptIds: ["double-object-pronouns", "object-pronouns", "friend-register"] },
+      { prompt: "Imagina que estás hablando con tu amigo sobre cómo estuvo el tráfico hoy por la mañana. Usa las palabras \"cañón\" y \"sale\" en tu respuesta. Escribe al menos dos oraciones.", accept: ["El tráfico estuvo cañón hoy, casi no llego. Sale, nos vemos mañana para el café.","Hoy el tráfico estuvo cañón, me tardé una hora más. Sale, luego te cuento más."], rule: "Use casual terms like \"cañón\" and \"sale\" with friends.", conceptIds: ["friend-register"] },
+      { prompt: "Imagina que estás hablando con un cliente sobre un problema que se presentó en el proyecto. Usa las palabras \"complicado\" y \"prefiero\" en tu respuesta. Escribe al menos dos oraciones.", accept: ["La situación se ha vuelto complicada, pero estamos trabajando en una solución. Prefiero mantenerlo informado de los avances.","El problema es complicado, pero estamos en ello. Prefiero que me llame si tiene alguna duda."], rule: "Use formal terms like \"complicado\" and \"prefiero\" with clients.", conceptIds: ["client-register"] },
+      { prompt: "Estás terminando un correo profesional a un cliente sobre un proyecto en curso. Usa la frase \"quedo al pendiente\" en tu cierre. Escribe al menos dos oraciones.", accept: ["Quedo al pendiente de cualquier comentario adicional que tenga. Agradezco su atención y quedo a sus órdenes.","Si necesita más información, quedo al pendiente para asistirle. Gracias por su confianza en nuestro trabajo."], rule: "\"Quedo al pendiente\" is a formal closing statement.", conceptIds: ["quedo-al-pendiente"] },
     ],
   },
   37: {
@@ -203,9 +204,9 @@ export const MODULE_3: Record<number, LessonDef> = {
       { es: "Me fui a pie.", en: "I left on foot.", conceptIds: ["irse-caminando"] },
     ],
     talk: [
-      { prompt: "¿Por qué te fuiste caminando?", accept: ["Porque ya se habían ido y no contestaron.", "Ya se habían ido. Les marqué y no contestaron."], conceptIds: ["past-perfect", "contestar"] },
-      { prompt: "¿Estabas enojado?", accept: ["No, no estaba enojado. Estaba hambriento.", "No estaba enojado."], conceptIds: ["tener-hambre", "enojarse"] },
-      { prompt: "¿Qué hizo el camión?", accept: ["Se tardó.", "El camión se tardó."], conceptIds: ["se-tardo"] },
+      { prompt: "Imagina que estás esperando a un amigo que llega tarde a una reunión. Escribe un mensaje para contarle a otro amigo lo que pasó. Usa la forma 'se tardó' y escribe al menos dos oraciones.", accept: ["Mi amigo se tardó mucho en llegar a la reunión. Al final llegó, pero ya habíamos empezado sin él.","Se tardó tanto que pensé que no vendría. Llegó justo cuando estábamos por irnos."], rule: "Use 'se tardó' to describe someone being late.", conceptIds: ["se-tardo"] },
+      { prompt: "Te vas de vacaciones y regresas a tu casa solo para darte cuenta de que tus amigos ya se habían ido de la fiesta que organizaste. Escribe un mensaje contando lo que pasó. Usa la forma 'ya se habían ido' y escribe al menos dos oraciones.", accept: ["Cuando llegué a casa, mis amigos ya se habían ido. Me quedé con toda la comida y la música lista, pero sin fiesta.","Entré a la casa y me di cuenta de que ya se habían ido. No pude despedirme de nadie."], rule: "Use 'ya se habían ido' to describe an action completed before another past point.", conceptIds: ["past-perfect"] },
+      { prompt: "Estás esperando noticias de un amigo y decides llamarlo para saber cómo está. Escribe un mensaje contando que planeas hacerlo. Usa la forma 'marcar' y escribe al menos dos oraciones.", accept: ["Voy a marcarle a mi amigo para saber cómo está. Espero que me conteste rápido.","Decidí marcarle porque no supe nada de él todo el día. Espero que esté bien."], rule: "Use 'marcar' to refer to calling someone informally.", conceptIds: ["marcar"] },
     ],
   },
   38: {
@@ -214,7 +215,7 @@ export const MODULE_3: Record<number, LessonDef> = {
     grammarRule: "Había dicho is before the night. Conté is the night. Ya se reían is the scene while he spoke. Si lo hubiera planeado, no habría salido is the unreal past.",
     pairs: [
       { es: "Había dicho que no iba a hablar.", en: "I had said I wasn't going to speak.", conceptIds: ["future-in-the-past", "past-perfect"] },
-      { es: "A la mitad conté la historia.", en: "Halfway through I told the story.", conceptIds: ["preterite"] },
+      { es: "En medio de la reunión, conté la historia.", en: "In the middle of the meeting, I told the story.", conceptIds: ["preterite"] },
       { es: "Para entonces ya se reían.", en: "By then they were already laughing.", conceptIds: ["imperfect"] },
       { es: "Se nos fue la luz.", en: "The power went out on us.", conceptIds: ["irse-la-luz"] },
       { es: "Si lo hubiera planeado, no habría salido tan bien.", en: "If I had planned it, it wouldn't have turned out so well.", conceptIds: ["conditional-perfect"] },
@@ -226,9 +227,10 @@ export const MODULE_3: Record<number, LessonDef> = {
       { es: "No lo habría contado.", en: "I wouldn't have told it.", conceptIds: ["conditional-perfect", "pronoun-habria"] },
     ],
     talk: [
-      { prompt: "¿Qué habías dicho antes de la noche?", accept: ["Había dicho que no iba a hablar."], conceptIds: ["future-in-the-past", "past-perfect"] },
-      { prompt: "¿Qué contaste a la mitad?", accept: ["La historia de cuando se nos fue la luz.", "Conté la historia de cuando se nos fue la luz."], conceptIds: ["irse-la-luz", "preterite"] },
-      { prompt: "Si lo hubieras planeado, ¿habría salido mejor?", accept: ["No, no habría salido tan bien.", "Si lo hubiera planeado, no habría salido tan bien."], conceptIds: ["conditional-perfect"] },
+      { prompt: "Imagina que estás contando una historia sobre un evento importante que ocurrió anoche. Antes de ese evento, ya habías compartido algunos detalles con tus amigos. Escribe al menos dos oraciones usando 'había dicho' para explicar qué información habías compartido antes de la noche del evento.", accept: ["Antes de la noche del evento, ya les había dicho a mis amigos que llegaría tarde. También les había mencionado que traería un postre especial.","Había dicho que la reunión sería en mi casa antes de que todos llegaran al lugar equivocado. Ya les había informado sobre la hora exacta del evento."], rule: "Use 'había dicho' to describe what you had already said before the night.", conceptIds: ["past-perfect"] },
+      { prompt: "Recuerda un evento emocionante que ocurrió anoche y que contaste a tus amigos. Escribe al menos dos oraciones sobre lo que sucedió usando 'conté'.", accept: ["Anoche conté la historia de cómo gané el concurso de baile. Mis amigos no podían parar de reírse con todos los detalles.","Conté a todos sobre el momento en que el perro de mi vecino se escapó y terminó en mi jardín. Fue una noche llena de risas."], rule: "Use 'conté' to describe what happened that night.", conceptIds: ["preterite"] },
+      { prompt: "Estás narrando una escena de cuando él hablaba y todos ya se reían. Describe la situación usando 'ya se reían'. Escribe al menos dos oraciones.", accept: ["Mientras él contaba su anécdota, todos ya se reían por lo gracioso que era. La risa se escuchaba en toda la sala.","Cuando él empezó a contar su chiste, ya se reían aunque no había terminado. Estaba claro que ya conocían la historia."], rule: "Use 'ya se reían' to describe the scene while he spoke.", conceptIds: ["imperfect"] },
+      { prompt: "Piensa en un evento que no salió como esperabas. Escribe al menos dos oraciones usando 'si lo hubiera planeado' para expresar cómo podría haber sido diferente, seguido de 'habría'.", accept: ["Si lo hubiera planeado mejor, habría llegado a tiempo al concierto. Ahora sé que debo organizarme con más antelación.","Habría tenido más éxito en la presentación si lo hubiera planeado con más cuidado. Aprendí que los detalles son importantes."], rule: "Use 'si lo hubiera planeado' followed by 'habría' to describe an unreal past scenario.", conceptIds: ["conditional-perfect"] },
     ],
   },
   39: {
@@ -249,18 +251,18 @@ export const MODULE_3: Record<number, LessonDef> = {
       { es: "Gracias por la paciencia.", en: "Thank you for your patience.", conceptIds: ["por", "por-vs-para"] },
     ],
     talk: [
-      { prompt: "Pídele a un amigo mover la junta.", accept: ["Oye, ¿le movemos la junta?"], conceptIds: ["oye-le-movemos"] },
-      { prompt: "Ahora pídeselo a un cliente.", accept: ["¿Podríamos recorrer la reunión al jueves?"], conceptIds: ["podriamos-recorrer"] },
-      { prompt: "Cierra el correo en una frase profesional.", accept: ["Quedo al pendiente.", "Gracias. Quedo al pendiente."], conceptIds: ["quedo-al-pendiente"] },
+      { prompt: "Estás conversando con un amigo cercano sobre la posibilidad de cambiar la fecha de una reunión que tenían planeada. Escribe un mensaje informal donde le pides mover la junta utilizando la frase \"oye, ¿le movemos?\" Asegúrate de escribir al menos dos oraciones.", accept: ["Oye, ¿le movemos la junta al viernes? Creo que sería más conveniente para ambos.","Oye, ¿le movemos la fecha de la reunión? El lunes estoy más libre."], rule: "Use it in a casual request to a friend.", conceptIds: ["oye-le-movemos"] },
+      { prompt: "Estás escribiendo un correo a un cliente importante para sugerirle cambiar la fecha de una reunión. Utiliza la frase \"¿podríamos recorrer…?\" para formular tu propuesta. Asegúrate de escribir al menos dos oraciones.", accept: ["Estimado cliente, ¿podríamos recorrer la reunión al miércoles de la próxima semana? Espero que esta nueva fecha sea conveniente para usted.","Buenas tardes, ¿podríamos recorrer la sesión al jueves? Por favor, hágamelo saber a la brevedad posible."], rule: "Use it in a formal suggestion to a client.", conceptIds: ["podriamos-recorrer"] },
+      { prompt: "Has enviado un correo a un colega sobre un proyecto y quieres cerrar el mensaje de manera profesional indicando que estarás atento a cualquier novedad. Utiliza la frase \"quedo al pendiente\" para terminar el correo. Asegúrate de escribir al menos dos oraciones.", accept: ["Gracias por tu atención al proyecto. Quedo al pendiente de cualquier actualización.","Espero tus comentarios sobre la propuesta. Quedo al pendiente de lo que necesites."], rule: "Use it to express attentiveness at the end of a professional email.", conceptIds: ["quedo-al-pendiente"] },
     ],
   },
   40: {
     dialogue: "Concedo que el costo importa. Ahora bien, el costo no es el único criterio. En cambio, perder el control sí cambia el negocio. Por lo tanto, no vendería la mayoría.",
-    dialogueEn: "I grant that cost matters. Now, cost is not the only criterion. By contrast, losing control does change the business. Therefore I would not sell the majority.",
+    dialogueEn: "I grant that cost matters. That said, cost is not the only criterion. By contrast, losing control does change the business. Therefore I would not sell the majority.",
     grammarRule: "Concedo que opens the other side. Ahora bien turns. En cambio contrasts. Por lo tanto lands the conclusion. Keep each connector to one job.",
     pairs: [
       { es: "Concedo que el costo importa.", en: "I grant that cost matters.", conceptIds: ["concedo-que"] },
-      { es: "Ahora bien, no es el único criterio.", en: "Now, it is not the only criterion.", conceptIds: ["ahora-bien"] },
+      { es: "Ahora bien, no es el único criterio.", en: "That said, it is not the only criterion.", conceptIds: ["ahora-bien"] },
       { es: "En cambio, el control sí cambia el negocio.", en: "By contrast, control does change the business.", conceptIds: ["en-cambio"] },
       { es: "Por lo tanto, no vendería la mayoría.", en: "Therefore I would not sell the majority.", conceptIds: ["por-lo-tanto"] },
       { es: "Dicho de otro modo, el precio no decide solo.", en: "In other words, price doesn't decide alone.", conceptIds: ["decidir"] },
@@ -268,13 +270,14 @@ export const MODULE_3: Record<number, LessonDef> = {
     ],
     grammar: [
       { es: "Concedo el punto.", en: "I grant the point.", conceptIds: ["concedo-que"] },
-      { es: "Ahora bien, falta el plazo.", en: "Now, the timeline is still missing.", conceptIds: ["ahora-bien"] },
+      { es: "Ahora bien, falta el plazo.", en: "That said, the timeline is still missing.", conceptIds: ["ahora-bien"] },
       { es: "Por lo tanto, esperaría.", en: "Therefore I would wait.", conceptIds: ["por-lo-tanto"] },
     ],
     talk: [
-      { prompt: "Alguien dice que hay que vender porque está caro operar. Concede y concluye.", accept: ["Concedo que el costo importa. Por lo tanto, no vendería la mayoría.", "Concedo que el costo importa. Aun así, no vendería la mayoría."], conceptIds: ["concedo-que", "por-lo-tanto", "aun-asi"] },
-      { prompt: "¿Qué cambia el negocio, en tu frase?", accept: ["Perder el control.", "En cambio, perder el control sí cambia el negocio."], conceptIds: ["perder", "en-cambio"] },
-      { prompt: "¿Cierras la puerta del todo?", accept: ["No. Aun así, escucho la otra propuesta."], conceptIds: ["aun-asi"] },
+      { prompt: "Estás en una reunión de trabajo y un compañero sugiere que el proyecto es demasiado costoso. Usa 'concedo que' para reconocer su punto, pero luego justifica por qué el proyecto debe continuar. Escribe al menos dos oraciones.", accept: ["Concedo que el proyecto es costoso, pero los beneficios a largo plazo son significativos. Además, el retorno de inversión justifica el gasto inicial.","Concedo que hay un alto costo inicial, sin embargo, las oportunidades de crecimiento que se presentan son únicas. Los resultados futuros compensarán la inversión."], rule: "Use 'concedo que' to acknowledge a point.", conceptIds: ["concedo-que"] },
+      { prompt: "Estás discutiendo con un amigo sobre el clima. Usa 'ahora bien' para señalar un cambio en el argumento. Escribe al menos dos oraciones.", accept: ["El clima ha estado muy lluvioso últimamente. Ahora bien, eso no significa que no podamos disfrutar de actividades al aire libre de vez en cuando.","Es cierto que ha hecho mucho calor este verano. Ahora bien, es importante recordar que también hemos tenido días frescos y agradables."], rule: "Use 'ahora bien' to shift the argument.", conceptIds: ["ahora-bien"] },
+      { prompt: "Estás hablando con un familiar sobre la comida en restaurantes. Usa 'en cambio' para contrastar dos opiniones. Escribe al menos dos oraciones.", accept: ["Me encanta la comida italiana porque siempre es deliciosa. En cambio, la comida rápida no me parece tan saludable ni sabrosa.","Los platillos mexicanos son muy variados y llenos de sabor. En cambio, la comida estadounidense suele ser más monótona y grasosa."], rule: "Use 'en cambio' to show a contrast.", conceptIds: ["en-cambio"] },
+      { prompt: "Estás explicando por qué decidiste mudarte de ciudad. Usa 'por lo tanto' para concluir tu explicación. Escribe al menos dos oraciones.", accept: ["La ciudad donde vivía era muy ruidosa y congestionada. Por lo tanto, decidí mudarme a un lugar más tranquilo.","El costo de vida en mi antigua ciudad era demasiado alto. Por lo tanto, busqué un lugar más económico para vivir."], rule: "Use 'por lo tanto' to draw a conclusion.", conceptIds: ["por-lo-tanto"] },
     ],
   },
   41: {
@@ -295,9 +298,7 @@ export const MODULE_3: Record<number, LessonDef> = {
       { es: "Sí, valió la pena.", en: "Yes, it was worth it.", conceptIds: ["vale-la-pena", "follow-up-answers"] },
     ],
     talk: [
-      { prompt: "¿Y luego qué hiciste?", accept: ["Me fui caminando.", "Me fui caminando a la Juárez."], conceptIds: ["irse-caminando", "follow-up-answers"] },
-      { prompt: "¿No te enojaste?", accept: ["No. Tenía hambre.", "No me enojé. Tenía hambre."], conceptIds: ["tener-hambre", "follow-up-answers", "enojarse"] },
-      { prompt: "¿La junta fue con el cliente o con tus amigos?", accept: ["Con el cliente, por correo. Con mis amigos, por mensaje."], conceptIds: ["follow-up-answers"] },
+      { prompt: "Imagina que estás contando una anécdota sobre un viaje que hiciste. Alguien te pregunta: \"¿Qué fue lo más divertido que te pasó?\" Contesta la pregunta con al menos dos oraciones.", accept: ["Lo más divertido fue cuando nos perdimos y terminamos en una fiesta local. Conocimos a muchas personas y nos divertimos muchísimo.","Sin duda, lo más divertido fue cuando decidimos hacer un recorrido en bicicleta. Nos caímos varias veces, pero no podíamos parar de reírnos."], rule: "Answer the question you were asked, in one or two sentences, then stop.", conceptIds: ["follow-up-answers"] },
     ],
   },
   42: {
@@ -318,9 +319,9 @@ export const MODULE_3: Record<number, LessonDef> = {
       { es: "Quedo al pendiente.", en: "I'll keep an eye on it.", conceptIds: ["quedo-al-pendiente"] },
     ],
     talk: [
-      { prompt: "Cierra el día en tres frases: el tráfico, la junta, y la decisión del negocio.", accept: ["Si hubiera sabido el tráfico, habría salido antes. La junta salió bien. No vendo la mayoría."], conceptIds: ["salir", "conditional-perfect", "vender-mayoria"] },
-      { prompt: "¿Cómo se lo dijiste al cliente?", accept: ["Le dije que podíamos recorrerla.", "En un correo, le dije que podíamos recorrer la reunión."], conceptIds: ["dijo-que", "register"] },
-      { prompt: "¿Y a tus amigos?", accept: ["Les dije que estaba cañón."], conceptIds: ["canon", "dijo-que", "register", "friend-register"] },
+      { prompt: "Piensa en un momento en el que tomaste una decisión y después te diste cuenta de que había otra opción mejor. Usa el condicional perfecto para expresar lo que habrías hecho diferente. Escribe al menos dos oraciones empezando con 'si hubiera sabido'.", accept: ["Si hubiera sabido que el tráfico iba a estar tan pesado, habría salido de casa más temprano. Si hubiera sabido que la reunión se cancelaría, habría aprovechado para adelantar trabajo.","Si hubiera sabido que la película era tan mala, no habría comprado los boletos. Si hubiera sabido que llovería tanto, habría llevado un paraguas."], rule: "Use 'si hubiera sabido' followed by 'habría'.", conceptIds: ["conditional-perfect"] },
+      { prompt: "Piensa en una situación en la que sabías que algo iba a ser difícil o complicado, pero decidiste seguir adelante. Usa la frase 'aun así' para describirlo. Escribe al menos dos oraciones.", accept: ["Sabía que el examen iba a ser difícil, pero aun así decidí presentarlo. Quería demostrarme a mí mismo que podía hacerlo.","Me dijeron que la película era aburrida, pero aun así quise verla. Quería formar mi propia opinión."], rule: "Use 'aun así' to express contrast or determination.", conceptIds: ["aun-asi"] },
+      { prompt: "Describe un día típico en tu vida laboral usando dos registros diferentes: uno informal y otro formal. Usa 'tú' para el informal y 'usted' para el formal. Escribe al menos dos oraciones para cada registro.", accept: ["Informal: En mi trabajo, llego a la oficina a las 9 y tomo un café antes de empezar. Luego, me pongo al corriente con los correos y platico con mis compañeros.","Formal: En mi oficina, usted llega a las 9 de la mañana y comienza con un café. Posteriormente, se pone al corriente con los correos electrónicos y conversa con sus colegas."], rule: "Use 'tú' for informal and 'usted' for formal.", conceptIds: ["register"] },
     ],
   },
 }

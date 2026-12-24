@@ -7,7 +7,7 @@ import { ConceptStatusLabel } from "./ConceptStatus"
 import { BackLink, Card, LinkCard, PhraseTable } from "@/components/atoms"
 import { Button } from "@/components/ui/button"
 import { Headline, Muted, Paragraph, StatusText } from "@/components/ui/typography"
-import { childConcepts, getConcept } from "@/lib/tutor/concepts"
+import { getConcept, relatedConcepts } from "@/lib/tutor/concepts"
 import { isConceptDue, recentConceptAttempts } from "@/lib/tutor/concept-mastery"
 import { getLessonMeta } from "@/lib/tutor/curriculum"
 import type { ConceptMastery } from "@/lib/tutor/types"
@@ -50,8 +50,7 @@ export function ConceptView({ id }: { id: string }) {
   }
 
   const mastery = state.conceptMastery ? state.conceptMastery[concept.id] : undefined
-  const parent = concept.parentId ? getConcept(concept.parentId) : undefined
-  const children = childConcepts(concept.id)
+  const related = relatedConcepts(concept.id)
   const attempts = recentConceptAttempts(state, concept.id)
   const lesson = getLessonMeta(concept.introducedIn)
 
@@ -104,19 +103,16 @@ export function ConceptView({ id }: { id: string }) {
         <PhraseTable examples={concept.examples} />
       </Card>
 
-      {parent || children.length > 0 ? (
+      {related.length > 0 ? (
         <Card className="mt-5" spacing="default" title="Related" titleLevel={2}>
           <div className="space-y-2">
-            {parent ? (
-              <LinkCard href={"/concepts/" + parent.id} title={parent.label} description={parent.meaning} />
-            ) : null}
-            {children.map(function (child) {
+            {related.map(function (item) {
               return (
                 <LinkCard
-                  key={child.id}
-                  href={"/concepts/" + child.id}
-                  title={child.label}
-                  description={child.meaning}
+                  key={item.id}
+                  href={"/concepts/" + item.id}
+                  title={item.label}
+                  description={item.meaning}
                 />
               )
             })}

@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Lesson structure
 
-gueyU is a Mexican Spanish tutor. The path is 74 themes. Assessment lessons are 7, 14, 28, 42, 55, 67, and 74. Module 4, lessons 43–55, teaches high-frequency everyday words that the earlier themes did not cover: common adjectives, family, greetings, everyday verbs, home nouns, and small words such as demasiado and todavía. Lesson 54 teaches passing people and apologizing: con permiso, perdón, disculpe, and lo siento. Module 5, lessons 56–74, teaches the idiom and set-phrase lessons from the Accelerated Spanish workbooks for lessons 7–11. Lesson 67 is the first Module 5 assessment. Lesson 68 teaches the self forms subject by subject. It first explains the four jobs—form with the verb, emphasis with mismo, form after a preposition, and form after con—then gives the same ordered row for yo, tú, él/ella/usted, nosotros/as, and ellos/ellas/ustedes. Each other is a separate final contrast. Lessons 69–73 teach workbook phrases the first Module 5 pass skipped, including hubiera, habría tenido que, de veras, de hecho, ni bien, sea lo que sea, and es que. Lesson 74 is the workbook catch-up check.
+gueyU is a Mexican Spanish tutor. Always write Mexican Spanish (es-MX): Mexico City everyday usage, Mexican vocabulary, and Mexican phrasing. Do not use Spain/Castilian forms such as vosotros, ordenador, or vale as the default yes. The path is 74 themes. Assessment lessons are 7, 14, 28, 42, 55, 67, and 74. Module 4, lessons 43–55, teaches high-frequency everyday words that the earlier themes did not cover: common adjectives, family, greetings, everyday verbs, home nouns, and small words such as demasiado and todavía. Lesson 54 teaches passing people and apologizing: con permiso, perdón, disculpe, and lo siento. Module 5, lessons 56–74, teaches the idiom and set-phrase lessons from the Accelerated Spanish workbooks for lessons 7–11. Lesson 67 is the first Module 5 assessment. Lesson 68 teaches the self forms subject by subject. It first explains the four jobs—form with the verb, emphasis with mismo, form after a preposition, and form after con—then gives the same ordered row for yo, tú, él/ella/usted, nosotros/as, and ellos/ellas/ustedes. Each other is a separate final contrast. Lessons 69–73 teach workbook phrases the first Module 5 pass skipped, including hubiera, habría tenido que, de veras, de hecho, ni bien, sea lo que sea, and es que. Lesson 74 is the workbook catch-up check.
 
 When the user changes how a lesson is built, what a section shows, or how a word is explained, update this rule in the same turn so later chats follow the new structure.
 
@@ -18,6 +18,8 @@ When the user changes how a lesson is built, what a section shows, or how a word
 | Concept mastery engine | `lib/tutor/concept-mastery.ts` |
 | Dialogue, pairs, grammar drills, talk turns | `lib/tutor/packs/module1.ts`, `module2.ts`, `module3.ts`, `module4.ts`, `module5.ts` |
 | Listening scenes | `lib/tutor/listening.ts` |
+| Listening scene writer | `scripts/write-listening-scenes.ts` |
+| Lesson accuracy review | `scripts/review-lessons.ts` |
 | Overview word blocks | `lib/tutor/overviews.ts` |
 | Types for pairs, talk, overview words | `lib/tutor/lesson-types.ts` |
 | Node order and exercise assembly | `lib/tutor/nodes.ts` |
@@ -32,6 +34,16 @@ Every lesson number needs a curriculum row, a pack `LessonDef`, and a `LESSON_OV
 Every overview word and every related form points at a stable `conceptId` from `lib/tutor/concepts.ts`. Reuse an existing concept when the same word, phrase, or pattern already exists. Do not create a second id for the same idea in a later lesson.
 
 A concept is one word, phrase, pattern, or contrast that can be practiced on its own. Related idioms that can stand alone become their own concepts with `parentId`. Conjugations stay examples of the parent.
+
+Every concept needs at least two examples in `lib/tutor/concepts.ts`. The matching overview word or related form needs the same two examples. Review uses those sentences, so one example is not enough to test mastery.
+
+If the form changes, show more than one real form. Verbs need more than one tense or person when the concept is the verb itself. Adjectives and similar words need masculine and feminine, and plural when the ending changes.
+
+If a trigger can take the subjunctive and the indicative, give an example of each and say when to use each mood.
+
+Prefer the most common Mexican phrases and everyday uses. Exceptions, frozen phrases, and nearby idioms need a short note and examples.
+
+When the same word is reflexive, or two words have similar meanings, link them with `relatedIds` so the concept page Related card can open the other concept. Keep them as separate concepts. Example family: `parecer`, `parecerse-a`, and `parece-que`.
 
 Every graded practice item must carry authored `conceptIds: string[]`:
 
@@ -56,8 +68,8 @@ Each word card, in this order:
 
 1. A header band: the Spanish word or pattern as a large heading, then the short meaning gloss on the next line. The block's `conceptId` names the catalog concept. Do not put the word and its definition on the same line unless they are in separate columns or otherwise clearly differentiated by alignment or styling.
 2. An optional `note` under that header: one or two anecdotal explanation sentences when the gloss is not enough. Use this for contrasts, false friends, register, and idioms that are easy to take literally. Keep the note visually quieter than the gloss.
-3. A bordered Spanish / English example table (`PhraseTable`).
-4. A shaded Related forms section. Each related idiom, conjugation, or reflexive form gets its own form, meaning gloss, optional `note`, and examples, separated from the next related form.
+3. A bordered Spanish / English example table (`PhraseTable`) with at least two examples.
+4. A shaded Related forms section. Each related idiom, conjugation, or reflexive form gets its own form, meaning gloss, optional `note`, and at least two examples, separated from the next related form.
 
 A short row of word links above the cards lets the learner jump to an entry.
 
@@ -70,13 +82,17 @@ Skip `note` when the gloss and examples already teach the word. Prefer a concret
   note: "Parecer is an impression, and the impression can be wrong. Pareces cansado is a vibe, not a family resemblance.",
   examples: [
     { es: "Pareces más joven.", en: "You seem younger." },
+    { es: "Parezco enojado, pero no lo estoy.", en: "I seem angry, but I’m not." },
   ],
   related: [
     {
       form: "parece que…",
       meaning: "It looks like… / it seems that…",
       note: "Use this for a prediction or a general impression, such as weather or what someone is about to do.",
-      examples: [{ es: "Parece que va a llover.", en: "It looks like it’s going to rain." }],
+      examples: [
+        { es: "Parece que va a llover.", en: "It looks like it’s going to rain." },
+        { es: "Parece que ya llegaron.", en: "It looks like they already arrived." },
+      ],
     },
   ],
 }
@@ -90,7 +106,7 @@ Assessment overviews review earlier words. Keep the same block shape.
 - `pairs`: the chunk phrases. Each pair needs `es`, `en`, a `rule` the learner can use after a miss, and `conceptIds`.
 - `grammarRule`: one or two sentences naming the core contrast. The overview, not this string, is where words are taught one by one.
 - `grammar`: production drills for the core patterns and the idioms that matter. Each drill needs `conceptIds`.
-- `talk`: conversation turns. `prompt` is the situation, `accept` is the allowed answers, `rule` is the tip after a miss, and `conceptIds` names the concepts the turn practices.
+- `talk`: conversation turns. Write one situated prompt for each overview concept, including related forms. Each prompt names the Spanish form, asks the learner to invent a reply, and includes `al menos dos oraciones`. `accept` is two sample replies of at least two sentences, not extra required content. `rule` is the hint the learner can open, and `conceptIds` names the one concept the turn practices. If a turn has no hint, hide the Hint button. Write these turns with `yarn write-talk`.
 - `focusNotes`: extra watch-outs shown on the overview. Keep them short. Do not repeat the whole overview.
 
 Idioms listed anywhere in the lesson must have a meaning. Never leave a form like `parece mentira que…` unexplained.
@@ -107,7 +123,9 @@ The overview stays at the front of the lesson and is where the words and pattern
 
 ## Listening
 
-Use a new two-speaker scene from `lib/tutor/listening.ts`. Do not replay the Chunks dialogue. The scene is a longer conversation at a natural pace, with a slower playback option.
+Use a new two-speaker scene from `lib/tutor/listening.ts`. Do not replay the Chunks dialogue. The scene is a longer conversation at a natural pace, with a slower playback option. Write listening scenes with ChatGPT through `yarn write-listening`. Give the model the lesson theme, practiced phrases, and concept ids. Require Mexican Spanish, one continuous situation, and replies that follow the previous line. Do not pad a scene with extra theme phrases that change the subject. After generation, keep the gist, detail, inference, ear, meaning, and dictation questions aligned with the new lines.
+
+Every listening line needs both `es` and `en`. When the learner opens **See transcript** after a graded answer, show the English translation under each Spanish line, the same way the closing transcript page does.
 
 Order:
 
@@ -120,21 +138,35 @@ Order:
 7. Dictation of a line from this scene.
 8. Transcript.
 
-The learner answers before opening the transcript. After a graded answer, a small **See transcript** control reveals the scene. The closing step shows the transcript. Every graded listening question carries authored `conceptIds`.
+The learner answers before opening the transcript. After a graded answer, a small **See transcript** control reveals the scene with Spanish and English under each line. The closing step shows the transcript with English. Every graded listening question carries authored `conceptIds`.
 
 ## Conversation
 
 Each `talk` turn is a situation the learner answers in Spanish. Missed or partial turns can queue a short corrected phrase into Review.
 
-Conversation feedback corrects the learner's own Spanish sentence, keeping their meaning and opinion. Do not require positive or neutral language. The feedback explains why the verdict was given and lists the language mistakes. The corrected reply is Spanish, not a restatement or English translation of the prompt. Show that correction even when the reply answers the prompt.
+Cover every overview word and related form in the lesson. Give each one its own turn, even when a related form reuses a concept id for a different person, as in the self-forms lesson. Do not use a bare drill such as “write three sentences using X.” Put the learner in a real situation, name the form they must use, and ask for at least two original sentences. Write the turns with ChatGPT through `yarn write-talk`.
+
+The visible prompt must list every requirement the grade will check. Do not hide an extra task in the sample replies, the hint, or the concept tags. Grade only what the prompt asks. A correct reply needs the named form and at least two sentences. One sentence is partial even when the idea is right.
+
+Every conversation turn needs a hint. Prefer an authored `rule`. If `rule` is missing, `nodes.ts` builds a hint from the turn's concept labels and meanings. Show the Hint button only when a hint exists.
+
+Conversation feedback corrects the learner's own Spanish sentences, keeping their meaning and opinion. Do not require positive or neutral language. The feedback explains why the verdict was given and lists the language mistakes. The corrected reply is Spanish, not a restatement or English translation of the prompt. Show that correction even when the reply answers the prompt.
 
 ## Recap
 
-Produce up to the first six pairs again, English prompt to Spanish.
+Produce every pair from the lesson again, English prompt to Spanish. Do not stop after the first six phrases.
+
+## Accuracy review
+
+After a lesson is written or revised, run it through ChatGPT with `yarn review-lessons --lesson N`. Review the overview, concept catalog, pairs, grammar drills, listening scene, and conversation turns. Fix every accuracy error before treating the lesson as finished: false grammar rules, wrong translations, unnatural or non-Mexican Spanish, and oversimplifications that teach the wrong contrast. Warnings can wait unless they would confuse the learner. Keep the review habit for new lessons and for later edits to an existing lesson.
+
+Quise means I wanted to, referring to a specific past occasion or period. Quería means I wanted to, describing a past desire without emphasizing when it began or ended. The contrast is preterite versus imperfect. Quise can imply an attempt, and intenté is the precise verb for I tried. Do not teach quise as always meaning I tried, or quería as a wish you did not act on. No quise often implies a decision and does not always mean a hard refusal. The preterite can cover a longer completed period, as in Durante años, no quise hablar con él.
 
 ## Voice and register
 
-Write Mexican Spanish. Mark informal slang and tell the learner when a client register is safer. Keep explanations in plain English.
+Always write Mexican Spanish in dialogues, listening scenes, pairs, talk prompts, sample replies, and examples. Prefer Mexico City wording such as celular, platicar, rentar, departamento, and ahorita when those words fit. Mark informal slang and tell the learner when a client register is safer. Keep explanations in plain English.
+
+In Mexico, thank someone in advance with gracias de antemano. Desde ya, muchas gracias is the same idea and is more common in Argentina and Uruguay. Teach the Mexican form for production, and mark the regional phrase when a workbook lesson includes it.
 
 ## UI
 

@@ -39,5 +39,14 @@ next-env.d.ts
 # extracted data
 /data/extracted
 
+# local study progress
+/data/progress.json
+/data/progress.json.tmp
+
+# ChatGPT listening-scene, talk-prompt, and lesson-review drafts
+/data/listening-drafts
+/data/talk-drafts
+/data/lesson-reviews
+
 # large local Accelerated Spanish sources (keep on disk, not in git)
 /pdfs

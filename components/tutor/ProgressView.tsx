@@ -159,12 +159,13 @@ export function ProgressView() {
       </Card>
 
       <Button
-        variant="ghost"
-        className="mt-10 w-full text-muted-foreground"
+        variant="muted"
+        width="full"
+        className="mt-10"
           onClick={function () {
             if (
               window.confirm(
-                "Reset all lesson progress and review history on this device?"
+                "Reset all lesson progress and review history on this device and in the local progress file?"
               )
             ) {
               update(resetState())
@@ -174,7 +175,7 @@ export function ProgressView() {
         Reset progress on this device
       </Button>
       <Subtle as="p" className="mt-2 text-center">
-        This only clears localStorage for this browser.
+        This clears progress in this browser and in data/progress.json.
       </Subtle>
     </Shell>
   )
