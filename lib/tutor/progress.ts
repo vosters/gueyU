@@ -257,11 +257,7 @@ export function isNodeComplete(state: TutorState, lessonNumber: number, kind: No
 }
 
 export function lessonIsComplete(state: TutorState, lessonNumber: number): boolean {
-  if (state.accomplished[lessonNumber]) return true
-  for (let i = 0; i < NODE_ORDER.length; i++) {
-    if (!isNodeComplete(state, lessonNumber, NODE_ORDER[i])) return false
-  }
-  return true
+  return Boolean(state.accomplished[lessonNumber])
 }
 
 /** Earliest lesson that still has unfinished nodes (or isn’t marked accomplished). */
@@ -288,7 +284,11 @@ export function nextLessonNode(state: TutorState): { lessonNumber: number; kind:
       return { lessonNumber, kind }
     }
   }
-  return null
+  // Every node can be recorded as visited even when the recap score did not
+  // accomplish the lesson. Send the learner back through recap until it passes.
+  return lessonIsComplete(state, lessonNumber)
+    ? null
+    : { lessonNumber, kind: "recap" }
 }
 
 export function lessonProductionScore(state: TutorState, lessonNumber: number): number | null {
@@ -329,7 +329,7 @@ export function checklistComplete(state: TutorState, lessonNumber: number): bool
 }
 
 export function displayStatus(state: TutorState, lessonNumber: number): LessonStatus {
-  if (state.accomplished[lessonNumber] || lessonIsComplete(state, lessonNumber)) {
+  if (lessonIsComplete(state, lessonNumber)) {
     return "accomplished"
   }
   const started = state.completedNodes.some(function (id) {

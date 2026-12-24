@@ -5,6 +5,7 @@ import { Check as CheckIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useEffect } from "react"
 import { Shell } from "./Shell"
+import { isInteractiveTarget } from "./keyboard"
 import { useTutor } from "./useTutor"
 import { getLessonMeta, LAST_LESSON, NODE_LABELS } from "@/lib/tutor/curriculum"
 import { reviewConceptCount } from "@/lib/tutor/review"
@@ -57,12 +58,7 @@ export function TutorHome() {
       function onKeyDown(event: KeyboardEvent) {
         if (event.key !== "Enter" || event.repeat) return
         if (event.metaKey || event.ctrlKey || event.altKey) return
-        const target = event.target as HTMLElement | null
-        if (target) {
-          const tag = target.tagName
-          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return
-          if (target.isContentEditable) return
-        }
+        if (isInteractiveTarget(event.target)) return
         event.preventDefault()
         router.push(href)
       }

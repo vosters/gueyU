@@ -17,6 +17,7 @@ import {
 } from "@/components/atoms"
 import type { Exercise } from "@/lib/tutor/types"
 import type { ListeningScene } from "@/lib/tutor/lesson-types"
+import { isTextEntryTarget } from "./keyboard"
 import { speakSequence, stopSpeaking } from "./speak"
 
 type Pace = "natural" | "slower"
@@ -144,16 +145,11 @@ export function ListeningExercise({
     function () {
       function onKeyDown(event: KeyboardEvent) {
         if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
+        if (isTextEntryTarget(event.target)) return
         const key = event.key.length === 1 ? event.key.toLowerCase() : ""
         const isP = event.code === "KeyP" || key === "p"
         const isS = event.code === "KeyS" || key === "s"
         if (isS) {
-          const target = event.target as HTMLElement | null
-          if (target) {
-            const tag = target.tagName
-            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return
-            if (target.isContentEditable) return
-          }
           event.preventDefault()
           event.stopPropagation()
           stopSpeaking()

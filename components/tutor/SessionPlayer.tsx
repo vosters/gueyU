@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Shell } from "./Shell"
+import { isTextEntryTarget } from "./keyboard"
 import { speakSpanish, stopSpeaking } from "./speak"
 import { playCelebrationSound, playGradeSound } from "./sounds"
 import { lessonStepsDone, SessionCelebration } from "./SessionCelebration"
@@ -82,6 +83,7 @@ export function SessionPlayer({
   const backRef = useRef<(() => void) | null>(null)
   const hintRef = useRef<(() => void) | null>(null)
   const choiceSelectRef = useRef<((letterIndex: number) => void) | null>(null)
+  const talkGradeRequestRef = useRef(0)
   useEffect(
     function () {
       latest.current = state
@@ -107,6 +109,7 @@ export function SessionPlayer({
 
   useEffect(
     function () {
+      talkGradeRequestRef.current += 1
       setIndex(0)
       setDraft("")
       setHint(false)
@@ -129,12 +132,7 @@ export function SessionPlayer({
       function onKeyDown(event: KeyboardEvent) {
         if (event.repeat) return
         if (event.metaKey || event.ctrlKey || event.altKey) return
-        const target = event.target as HTMLElement | null
-        if (target) {
-          const tag = target.tagName
-          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return
-          if (target.isContentEditable) return
-        }
+        if (isTextEntryTarget(event.target)) return
 
         if (event.key === "ArrowLeft") {
           if (!backRef.current) return
@@ -320,6 +318,8 @@ export function SessionPlayer({
     if (!exercise || grading) return
 
     if (exercise.kind === "talk") {
+      const requestId = talkGradeRequestRef.current + 1
+      talkGradeRequestRef.current = requestId
       setGrading(true)
       try {
         const result = await gradeTalkAnswer({
@@ -328,6 +328,7 @@ export function SessionPlayer({
           rule: exercise.rule,
           samples: exercise.accept || [],
         })
+        if (talkGradeRequestRef.current !== requestId) return
         const capped =
           hint && result.score > 0.5
             ? { ...result, score: 0.5, verdict: "partial" as const }
@@ -363,7 +364,7 @@ export function SessionPlayer({
         playGradeSound(captured.grade.verdict)
         setGrade(captured.grade)
       } finally {
-        setGrading(false)
+        if (talkGradeRequestRef.current === requestId) setGrading(false)
       }
       return
     }
@@ -401,6 +402,8 @@ export function SessionPlayer({
   }
 
   function goBack() {
+    talkGradeRequestRef.current += 1
+    setGrading(false)
     stopSpeaking()
     if (summary) return
     if (batchGrades) {
@@ -439,7 +442,7 @@ export function SessionPlayer({
   }
 
   function canGoBack() {
-    if (summary) return false
+    if (summary || grading) return false
     if (batchGrades) return resultIndex > 0
     return true
   }
@@ -1015,6 +1018,7 @@ function PlayAgainButton({
       function onKeyDown(event: KeyboardEvent) {
         if (event.repeat) return
         if (event.metaKey || event.ctrlKey || event.altKey) return
+        if (isTextEntryTarget(event.target)) return
         const isP =
           event.code === "KeyP" ||
           (event.key.length === 1 && event.key.toLowerCase() === "p")
